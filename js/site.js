@@ -187,30 +187,23 @@ const room = createRoom($('.hz'));
 function createRoom(el) {
   if (!el) return null;
   const track = $('.tr', el), view = $('.vp', el);
-  let length = 0, rest = 0;
+  let length = 0, bend = 0;
   const on = () => has('hzl');
 
-  /* Two fingers on a trackpad: every small movement counts for itself, in the direction it mostly goes, passed on one to one.
-     Nothing is remembered from the start of the gesture, so a crooked first touch can never lock the page. A gesture that began in
-     the room is carried on out of it. The steps of a mouse wheel are left to the browser, which already smooths them */
-  let since = 0, ours = false, held = null;
+  /* All scrolling is the browser's own. This only listens, and is not able to stop anything: a swipe that goes mostly sideways,
+     which the browser has no use for here, is added to the scroll */
+  let held = null;
   const move = (d) => scrollTo({ top: clamp(scrollY + d, 0, Math.max(length, scrollY)), behavior: 'instant' });
   addEventListener('wheel', (e) => {
-    if (!on() || e.ctrlKey || has('open') || !e.cancelable) return;
-    if (e.timeStamp - since > 180) ours = scrollY <= length + rest;
-    since = e.timeStamp;
-    const x = e.deltaX, y = e.deltaY, sideways = Math.abs(x) > Math.abs(y);
-    if (!ours || e.deltaMode || (!x && Math.abs(y) >= 100)) return;
-    e.preventDefault();
-    if (!sideways) scrollTo({ top: scrollY + y, behavior: 'instant' });
-    else if (scrollY <= length + rest) move(Math.min(x, Math.max(0, length - scrollY)));
-  }, { passive: false });
+    if (!on() || e.ctrlKey || has('open') || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || scrollY > length) return;
+    move(Math.min(e.deltaX * (e.deltaMode ? 16 : 1), Math.max(0, length - scrollY)));
+  }, { passive: true });
   view.addEventListener('pointerdown', (e) => { held = on() && e.pointerType === 'touch' ? e.clientX : null; });
   view.addEventListener('pointermove', (e) => { if (held === null) return; move(Math.min(held - e.clientX, Math.max(0, length - scrollY))); held = e.clientX; });
   ['pointerup', 'pointercancel'].forEach((n) => view.addEventListener(n, () => { held = null; }));
   document.addEventListener('keydown', (e) => {
     const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!way || !on() || scrollY > length + rest || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!way || !on() || scrollY > length || e.metaKey || e.ctrlKey || e.altKey) return;
     e.preventDefault();
     scrollTo({ top: clamp(scrollY + way * innerWidth * 0.4, 0, length), behavior: 'smooth' });
   });
@@ -225,12 +218,18 @@ function createRoom(el) {
       set('hzl', has('live') && !phone.matches && !touch.matches && innerHeight >= 520);
       if (!on()) { track.style.transform = ''; return; }
       length = Math.max(0, track.scrollWidth - root.clientWidth);
-      rest = innerHeight * 0.3; /* it comes to a stop before the page starts moving down again */
-      el.style.setProperty('--hh', `${length + rest + innerHeight}px`);
+      bend = Math.min(innerHeight * 0.45, length / 2);
+      el.style.setProperty('--hh', `${length + innerHeight}px`);
     },
-    walk(y) { if (on()) track.style.transform = `translate3d(${-clamp(y, 0, length).toFixed(1)}px,0,0)`; },
+/* the way turns softly: the last steps sideways grow shorter while the page has already begun to move down */
+    walk(y) {
+      if (!on()) return;
+      const past = clamp(y - length + bend, 0, bend * 2);
+      const x = Math.min(y, length + bend) - past * past / (bend * 4 || 1);
+      track.style.transform = `translate3d(${-clamp(x, 0, length).toFixed(1)}px,0,0)`;
+    },
     wide: on,
-    holds: (y) => on() && y <= length + rest,
+    holds: (y) => on() && y <= length,
   };
 }
 
@@ -448,15 +447,15 @@ if (thread) import('./threads.js').then(({ createThreads }) => {
       { y: end.top - H * 0.05, cx: W * (wide ? 0.87 : 0.9), cy: H * (wide ? 0.62 : 0.5), r: H * (wide ? 0.2 : 0.16), open: 0, ink: wide ? 0.22 : 0.12 },
     ];
     if (room?.wide()) {
-      const story = place('.p2').left, me = place('.p4'), film = place('.p3').left;
+      const story = place('.p2').left, me = place('.p4').left, film = place('.p3');
       return [
         { y: 0, cx: W * 0.133, cy: H * 0.66, r: Math.min(H * 0.2, W * 0.112), open: 0, ink: 0.5 },
         { y: W * 0.22, cx: W * 0.16, cy: H * 0.62, r: H * 0.27, open: 0, ink: 0.42 },
         { y: story - W * 0.25, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.2 },
-        { y: me.left - W * 0.75, cx: W * 0.6, cy: H * 0.5, r: H * 0.42, open: 0.86, ink: 0.24 },
-        { y: me.left, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.13 },
-        { y: film - W * 0.75, cx: W * 0.6, cy: H * 0.5, r: H * 0.56, open: 0.9, ink: 0.2 },
-        { y: film - W * 0.1, cx: W * 0.58, cy: H * 0.5, r: H * 0.62, open: 0, ink: 0.36 },
+        { y: me - W * 0.75, cx: W * 0.6, cy: H * 0.5, r: H * 0.42, open: 0.86, ink: 0.24 },
+        { y: me - W * 0.1, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.13 },
+        { y: film.top - H * 0.85, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.15 },
+        { y: film.top + film.height * 0.5 - H * 0.5, cx: W * 0.59, cy: H * 0.5, r: H * 0.6, open: 0, ink: 0.34 },
         ...down(true),
       ];
     }
