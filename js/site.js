@@ -5,8 +5,9 @@ const $$ = (q, el = page) => [...el.querySelectorAll(q)];
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = matchMedia('(max-width: 800px)');
-/* on touch screens the soft edges are part of the page itself (see .ed in site.css) */
+/* on touch screens the browser moves the soft edges itself (see the end of site.css) */
 const touch = matchMedia('(max-width: 800px), (pointer: coarse)');
+const scrollDriven = CSS.supports('animation-timeline: view()');
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -266,7 +267,8 @@ function placeEdges(h, y) {
   for (const { el, light, over, under } of parts) {
     const top = el.getBoundingClientRect().top;
     if (!over || !has('live')) { if (top <= menu) tone = light; continue; }
-    if (touch.matches) { tone += (light - tone) * smooth((menu - top) / parseFloat(getComputedStyle(el).getPropertyValue('--bandpx') || h * 0.3)); continue; }
+    if (el.classList.contains('band')) { tone += (light - tone) * smoother((menu - top) / over.offsetHeight); continue; }
+    if (touch.matches) { tone += (light - tone) * smoother((menu - h + clamp((h - top) / (h * 0.45)) * h * (1 + EDGE)) / (h * EDGE)); continue; }
     const last = Math.min(h * 0.8, (top + y) * 0.6, Math.max(h * 0.2, top + y - end));
     const first = Math.min(h, top + y), x = clamp((first - top) / Math.max(1, first - last));
     /* a seam that shows before anyone has scrolled starts narrow and widens on the way up */
@@ -300,7 +302,13 @@ function update() {
 }
 const queue = () => { queued ||= requestAnimationFrame(update); };
 
+/* the edge can only travel if its seam starts below the screen. Otherwise it rests in the page */
+function restEdges() {
+  for (const { el, over } of parts) if (over) el.classList.toggle('band', touch.matches && (!scrollDriven || !has('live') || el.offsetTop < innerHeight));
+}
+
 function measure() {
+  restEdges();
   page.style.setProperty('--sb', `${innerWidth - root.clientWidth}px`);
   room?.fit();
   lines.forEach((l) => { l.words = null; });

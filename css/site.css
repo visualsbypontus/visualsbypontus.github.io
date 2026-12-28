@@ -2101,26 +2101,48 @@ button.ul::after {
   }
 }
 @media (max-width: 800px), (pointer: coarse) {
+  @supports (animation-timeline:view()) {
+    .live .s.ed:not(.band) {
+      view-timeline: --seam block;
+    }
+    .live .ed:not(.band) > :is(.eu, .en) {
+      visibility: visible;
+      height: 120lvh;
+    }
+    .ed:not(.band) > .eu > i {
+      height: 260lvh;
+    }
+    .ed:not(.band) > .en > i {
+      height: 240lvh;
+    }
+    .live .ed:not(.band) > :is(.eu, .en) > i {
+      animation: eu linear both;
+      animation-timeline: --seam;
+      animation-range: entry-crossing 0px entry-crossing 45lvh;
+    }
+    .live .ed:not(.band) > .en > i {
+      animation-name: en;
+    }
+  }
   .pg {
     --band:clamp(190px,34svh,300px);
   }
-  .live .en,
-  .eu > i {
-    display: none;
+  .band > .en,
+  .band > .eu > i {
+    display: none !important;
   }
-  .eu,
-  .live .eu {
+  .pg .band > .eu {
     display: block;
     visibility: visible;
+    position: absolute;
     top: 0;
     bottom: auto;
-    position: absolute;
     left: 0;
     right: 0;
     height: var(--band);
     z-index: -1;
   }
-  .w > .eu {
+  .w.band > .eu {
     background:
       linear-gradient(
         rgb(6, 6, 6) 0.0%,
@@ -2141,7 +2163,7 @@ button.ul::after {
         rgb(254, 254, 254) 93.8%,
         rgb(255, 255, 255) 100.0%);
   }
-  .k > .eu {
+  .k.band > .eu {
     background:
       linear-gradient(
         rgb(255, 255, 255) 0.0%,
@@ -2162,21 +2184,37 @@ button.ul::after {
         rgb(7, 7, 7) 93.8%,
         rgb(6, 6, 6) 100.0%);
   }
-  .s.ed {
+  .s.band {
     isolation: isolate;
     padding-top: calc(var(--band) + 6px);
   }
-  .s.ed.sk {
+  .s.band.sk {
     padding-top: calc(var(--band) + 12vw);
   }
-  .s.ed.rd {
+  .s.band.rd {
     padding-top: calc(var(--band)*.8);
   }
-  .s:has(+ .s.ed),
-  main:has(+ .s.ed) > .s:last-child {
+  .s:has(+ .s.band),
+  main:has(+ .s.band) > .s:last-child {
     padding-bottom: 26px;
   }
-  .s.fu:has(+ .s.ed) {
+  .s.fu:has(+ .s.band) {
     padding-bottom: 0;
+  }
+}
+@keyframes eu {
+  0% {
+    transform: translateY(120lvh);
+  }
+  100% {
+    transform: translateY(-3lvh);
+  }
+}
+@keyframes en {
+  0% {
+    transform: translateY(-172lvh);
+  }
+  100% {
+    transform: translateY(-295lvh);
   }
 }
