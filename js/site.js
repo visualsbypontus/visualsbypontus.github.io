@@ -229,6 +229,7 @@ function createRoom(el) {
       el.style.setProperty('--hh', `${length + rest + innerHeight}px`);
     },
     walk(y) { if (on()) track.style.transform = `translate3d(${-clamp(y, 0, length).toFixed(1)}px,0,0)`; },
+    wide: on,
     holds: (y) => on() && y <= length + rest,
   };
 }
@@ -256,6 +257,7 @@ let queued = 0, lastY = 0, lastTime = 0, lastTone = -1, lastLogo = -1;
 
 /* everything is measured here, once, and again only when the page changes its size. Scrolling itself measures nothing */
 const size = { h: 0, screen: 0, end: 0, logo: null };
+let threads = null;
 function measure() {
   page.style.setProperty('--sb', `${innerWidth - root.clientWidth}px`);
   room?.fit();
@@ -272,6 +274,7 @@ function measure() {
     seam.first = Math.min(size.screen, seam.top);
     seam.last = Math.max(seam.first - Math.min(travel, next ? (next.top - seam.top) * 0.95 : travel), seam.first * 0.25, Math.min(seam.first - 1, seam.top - size.end));
   });
+  threads?.measure();
   queue();
 }
 
@@ -430,6 +433,47 @@ const time = new Intl.DateTimeFormat('sv-SE', { hour: '2-digit', minute: '2-digi
 const tellTime = () => $$('.clk').forEach((e) => { e.textContent = time.format(new Date()); });
 tellTime();
 setInterval(tellTime, 30000);
+
+/* the threads behind the about page: where the flower rests, and where it lets go */
+const thread = $('.thr');
+if (thread) import('./threads.js').then(({ createThreads }) => {
+  const place = (q) => { const r = $(q).getBoundingClientRect(); return { left: r.left - $('.tr').getBoundingClientRect().left, top: r.top + scrollY, width: r.width, height: r.height }; };
+  const stops = (W, H) => {
+    const over = place('.ov'), tools = place('.tb'), end = place('.con');
+    const down = (wide) => [
+      { y: over.top - H * 0.35, cx: W * (wide ? 0.79 : 0.86), cy: H * (wide ? 0.34 : 0.3), r: H * (wide ? 0.27 : 0.2), open: 0, ink: 0.3 },
+      { y: over.top + over.height * 0.45, cx: W * (wide ? 0.82 : 0.9), cy: H * 0.3, r: H * (wide ? 0.3 : 0.22), open: 0.1, ink: 0.2 },
+      { y: tools.top - H * 0.1, cx: W * 0.5, cy: H * 0.5, r: H * 0.4, open: 1, ink: 0.13 },
+      { y: end.top - H * 0.55, cx: W * 0.5, cy: H * 0.5, r: H * 0.4, open: 1, ink: 0.1 },
+      { y: end.top - H * 0.05, cx: W * (wide ? 0.87 : 0.9), cy: H * (wide ? 0.62 : 0.5), r: H * (wide ? 0.2 : 0.16), open: 0, ink: wide ? 0.22 : 0.12 },
+    ];
+    if (room?.wide()) {
+      const story = place('.p2').left, me = place('.p4'), film = place('.p3').left;
+      return [
+        { y: 0, cx: W * 0.133, cy: H * 0.66, r: Math.min(H * 0.2, W * 0.112), open: 0, ink: 0.5 },
+        { y: W * 0.22, cx: W * 0.16, cy: H * 0.62, r: H * 0.27, open: 0, ink: 0.42 },
+        { y: story - W * 0.25, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.2 },
+        { y: me.left - W * 0.75, cx: W * 0.6, cy: H * 0.5, r: H * 0.42, open: 0.86, ink: 0.24 },
+        { y: me.left, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.13 },
+        { y: film - W * 0.75, cx: W * 0.6, cy: H * 0.5, r: H * 0.56, open: 0.9, ink: 0.2 },
+        { y: film - W * 0.1, cx: W * 0.58, cy: H * 0.5, r: H * 0.62, open: 0, ink: 0.36 },
+        ...down(true),
+      ];
+    }
+    const story = place('.p2'), me = place('.p4'), film = place('.p3');
+    return [
+      { y: 0, cx: W * 0.84, cy: H * 0.2, r: W * 0.2, open: 0, ink: 0.4 },
+      { y: story.top - H * 0.75, cx: W * 0.8, cy: H * 0.3, r: W * 0.4, open: 0, ink: 0.3 },
+      { y: story.top - H * 0.15, cx: W * 0.5, cy: H * 0.5, r: W * 0.6, open: 1, ink: 0.15 },
+      { y: me.top - H * 0.6, cx: W * 0.8, cy: H * 0.4, r: W * 0.55, open: 0.6, ink: 0.24 },
+      { y: me.top, cx: W * 0.5, cy: H * 0.5, r: W * 0.6, open: 1, ink: 0.13 },
+      { y: film.top - H * 0.9, cx: W * 0.5, cy: H * 0.5, r: W * 0.6, open: 1, ink: 0.14 },
+      { y: film.top - H * 0.32, cx: W * 0.5, cy: H * 0.52, r: W * 0.62, open: 0, ink: 0.34 },
+      ...down(false),
+    ];
+  };
+  threads = createThreads(thread, { stops, tone: () => lastTone, isStill: () => paused });
+});
 
 const model = $('#w3d');
 if (model) {

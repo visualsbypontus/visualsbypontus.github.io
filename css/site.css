@@ -73,6 +73,7 @@ body {
 }
 .pg h1,
 .pg h2,
+.pg h3,
 .pg p,
 .pg dl,
 .pg dd,
@@ -1194,6 +1195,99 @@ button.ul::after {
 .cy .fw img.on {
   visibility: visible;
 }
+.tt .big {
+  text-indent: 0;
+  font-size: 1.32em;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.tt .big .se {
+  font-size: 1.06em;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 3vw, 60px);
+  font-size: clamp(17px, 1.35vw, 24px);
+  line-height: 1.38;
+  letter-spacing: -.012em;
+  margin-top: .9em;
+}
+.tt .two p {
+  text-indent: 0;
+}
+.tt .two .lb2 {
+  position: static;
+  display: block;
+  margin-bottom: .5em;
+  font-size: max(14px, .8em);
+}
+.hzl .tt .two {
+  font-size: clamp(16px, min(1.32vw, 2.35svh), 25px);
+}
+.p4 {
+  padding: var(--sp) var(--m);
+}
+.p4 .st {
+  margin-bottom: clamp(28px, 3vw, 60px);
+}
+.me {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(34px, 3.4vw, 70px) clamp(28px, 4vw, 84px);
+}
+.me h3 {
+  font-size: clamp(25px, 2.3vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -.038em;
+  font-weight: 500;
+  margin-bottom: .5em;
+}
+.me h3 .se {
+  font-size: 1.07em;
+}
+.me p {
+  font-size: clamp(17px, 1.32vw, 24px);
+  line-height: 1.42;
+  max-width: 30em;
+  text-wrap: pretty;
+  opacity: .86;
+}
+.hzl .p4 {
+  flex: none;
+  width: 98vw;
+  height: 100%;
+  padding: 64px 7vw 0 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hzl .p4 .st {
+  font-size: clamp(34px, min(5vw, 8.2svh), 104px);
+  margin-bottom: min(3vw, 4.6svh);
+}
+.hzl .me {
+  gap: min(3vw, 5svh) 4vw;
+}
+.hzl .me h3 {
+  font-size: clamp(21px, min(2.15vw, 3.9svh), 42px);
+}
+.hzl .me p {
+  font-size: clamp(15px, min(1.28vw, 2.3svh), 24px);
+}
+.thr {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  display: none;
+}
+.live .thr {
+  display: block;
+}
 .p3 {
   position: relative;
 }
@@ -1950,6 +2044,24 @@ button.ul::after {
     width: 78vw;
     gap: 18px;
     align-self: flex-end;
+  }
+  .tt .big {
+    font-size: 1.28em;
+  }
+  .two {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 0;
+  }
+  .p4 {
+    padding-top: 12px;
+  }
+  .me {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .me h3 {
+    font-size: 29px;
   }
   .p3 video {
     aspect-ratio: 4/3;
