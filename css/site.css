@@ -178,134 +178,8 @@ button.ul::after {
   background: var(--w0);
   color: var(--k);
 }
-.s.w + .s.w {
-  margin-top: -1px;
-  padding-top: 1px;
-}
-.eu,
-.en {
-  display: none;
-}
-.live .eu,
-.live .en {
-  display: block;
-  visibility: hidden;
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  height: 120vh;
-  overflow: hidden;
-  pointer-events: none;
-}
-.live .eu {
-  bottom: calc(100% - 1px);
-}
-.live .en {
-  top: 0;
-}
-.live .eu.a,
-.live .en.a {
-  visibility: visible;
-}
-.eu > i,
-.en > i {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  transform-origin: 0 0;
-  will-change: transform;
-}
-.eu > i {
-  height: 260vh;
-}
-.en > i {
-  height: 240vh;
-}
-.w > .eu > i {
-  background:
-    linear-gradient(
-      rgba(255, 255, 255, 0.000) 0.00%,
-      rgba(255, 255, 255, 0.002) 1.63%,
-      rgba(255, 255, 255, 0.016) 3.27%,
-      rgba(255, 255, 255, 0.049) 4.90%,
-      rgba(255, 255, 255, 0.104) 6.54%,
-      rgba(255, 255, 255, 0.180) 8.17%,
-      rgba(255, 255, 255, 0.275) 9.81%,
-      rgba(255, 255, 255, 0.384) 11.44%,
-      rgba(255, 255, 255, 0.500) 13.08%,
-      rgba(255, 255, 255, 0.616) 14.71%,
-      rgba(255, 255, 255, 0.725) 16.35%,
-      rgba(255, 255, 255, 0.820) 17.98%,
-      rgba(255, 255, 255, 0.896) 19.62%,
-      rgba(255, 255, 255, 0.951) 21.25%,
-      rgba(255, 255, 255, 0.984) 22.88%,
-      rgba(255, 255, 255, 0.998) 24.52%,
-      rgba(255, 255, 255, 1.000) 26.15%);
-}
-.k > .eu > i {
-  background:
-    linear-gradient(
-      rgba(6, 6, 6, 0.000) 0.00%,
-      rgba(6, 6, 6, 0.002) 1.63%,
-      rgba(6, 6, 6, 0.016) 3.27%,
-      rgba(6, 6, 6, 0.049) 4.90%,
-      rgba(6, 6, 6, 0.104) 6.54%,
-      rgba(6, 6, 6, 0.180) 8.17%,
-      rgba(6, 6, 6, 0.275) 9.81%,
-      rgba(6, 6, 6, 0.384) 11.44%,
-      rgba(6, 6, 6, 0.500) 13.08%,
-      rgba(6, 6, 6, 0.616) 14.71%,
-      rgba(6, 6, 6, 0.725) 16.35%,
-      rgba(6, 6, 6, 0.820) 17.98%,
-      rgba(6, 6, 6, 0.896) 19.62%,
-      rgba(6, 6, 6, 0.951) 21.25%,
-      rgba(6, 6, 6, 0.984) 22.88%,
-      rgba(6, 6, 6, 0.998) 24.52%,
-      rgba(6, 6, 6, 1.000) 26.15%);
-}
-.w > .en > i {
-  background:
-    linear-gradient(
-      rgba(6, 6, 6, 1.000) 71.67%,
-      rgba(6, 6, 6, 0.998) 73.44%,
-      rgba(6, 6, 6, 0.984) 75.21%,
-      rgba(6, 6, 6, 0.951) 76.98%,
-      rgba(6, 6, 6, 0.896) 78.75%,
-      rgba(6, 6, 6, 0.820) 80.52%,
-      rgba(6, 6, 6, 0.725) 82.29%,
-      rgba(6, 6, 6, 0.616) 84.06%,
-      rgba(6, 6, 6, 0.500) 85.83%,
-      rgba(6, 6, 6, 0.384) 87.60%,
-      rgba(6, 6, 6, 0.275) 89.38%,
-      rgba(6, 6, 6, 0.180) 91.15%,
-      rgba(6, 6, 6, 0.104) 92.92%,
-      rgba(6, 6, 6, 0.049) 94.69%,
-      rgba(6, 6, 6, 0.016) 96.46%,
-      rgba(6, 6, 6, 0.002) 98.23%,
-      rgba(6, 6, 6, 0.000) 100.00%);
-}
-.k > .en > i {
-  background:
-    linear-gradient(
-      rgba(255, 255, 255, 1.000) 71.67%,
-      rgba(255, 255, 255, 0.998) 73.44%,
-      rgba(255, 255, 255, 0.984) 75.21%,
-      rgba(255, 255, 255, 0.951) 76.98%,
-      rgba(255, 255, 255, 0.896) 78.75%,
-      rgba(255, 255, 255, 0.820) 80.52%,
-      rgba(255, 255, 255, 0.725) 82.29%,
-      rgba(255, 255, 255, 0.616) 84.06%,
-      rgba(255, 255, 255, 0.500) 85.83%,
-      rgba(255, 255, 255, 0.384) 87.60%,
-      rgba(255, 255, 255, 0.275) 89.38%,
-      rgba(255, 255, 255, 0.180) 91.15%,
-      rgba(255, 255, 255, 0.104) 92.92%,
-      rgba(255, 255, 255, 0.049) 94.69%,
-      rgba(255, 255, 255, 0.016) 96.46%,
-      rgba(255, 255, 255, 0.002) 98.23%,
-      rgba(255, 255, 255, 0.000) 100.00%);
+.live .s {
+  background: none;
 }
 .gnd {
   display: none;
@@ -317,6 +191,10 @@ button.ul::after {
   overflow: hidden;
   pointer-events: none;
   background: #060606;
+  contain: strict;
+}
+.live .gnd {
+  display: block;
 }
 .gnd.w {
   background: #fff;
@@ -380,28 +258,10 @@ button.ul::after {
 .gnd.w b {
   background: #060606;
 }
-.live.glide .gnd {
-  display: block;
-}
-.live.glide .s,
-.live.glide .dx {
-  background: none;
-}
-.live.glide :is(.eu, .en) {
-  display: none;
-}
-.live.glide .dx h2 {
-  color: var(--k);
-  mix-blend-mode: normal;
-}
-.live.glide .dx .on1 {
-  display: block;
-  color: #fff;
-}
-.live.glide .cr {
+.cr {
   transition: color .25s ease;
 }
-.live.glide .cr.ink {
+.live .cr.ink {
   color: var(--k);
 }
 .mk {
@@ -517,13 +377,13 @@ button.ul::after {
   justify-content: space-between;
   visibility: hidden;
   clip-path: inset(0 0 100% 0);
-  transition: clip-path .55s var(--ez), visibility 0s .55s;
+  transition: clip-path .4s var(--ez), visibility 0s .4s;
   overflow: auto;
 }
 .open .mn {
   visibility: visible;
   clip-path: inset(0);
-  transition: clip-path .55s var(--ez);
+  transition: clip-path .4s var(--ez);
 }
 .open.open .nav {
   background: var(--k);
@@ -576,9 +436,6 @@ button.ul::after {
 .st i {
   font-style: inherit;
 }
-.live .st i {
-  opacity: var(--o,1);
-}
 .gi {
   font-size: 27vw;
   font-weight: 500;
@@ -605,7 +462,7 @@ button.ul::after {
 }
 .live .fr .fw {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.2s var(--eo);
+  transition: clip-path .95s var(--eo);
 }
 .live .fr.on .fw {
   clip-path: inset(0);
@@ -631,7 +488,7 @@ button.ul::after {
 }
 .live .wm > * {
   transform: translateY(104%);
-  transition: transform 1.15s var(--eo);
+  transition: transform .9s var(--eo);
 }
 .live .wm.on > * {
   transform: none;
@@ -1096,11 +953,10 @@ button.ul::after {
   letter-spacing: -.065em;
   line-height: .88;
   text-align: center;
-  color: #FFFFFF;
-  mix-blend-mode: difference;
+  color: var(--k);
 }
 .dx .on1 {
-  display: none;
+  color: #fff;
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -1108,11 +964,11 @@ button.ul::after {
   opacity: 0;
   transition: opacity .5s .35s ease;
 }
-.dx:has(.fr.on) .on1 {
+.dx:has(.fr.on) .on1,
+.pg:not(.live) .on1 {
   opacity: 1;
 }
 .dx {
-  background: #FFFFFF;
   padding-bottom: 2.6vw;
 }
 .sk .ls {
@@ -1811,7 +1667,7 @@ button.ul::after {
 .cur.gox {
   visibility: visible;
   clip-path: inset(0);
-  transition: clip-path .55s var(--ez);
+  transition: clip-path .34s var(--ez);
 }
 @media (max-width: 1100px) {
   .ov .pi1 .fw {
@@ -2232,5 +2088,17 @@ button.ul::after {
   .pg {
     transition-duration: .01s !important;
     animation: none !important;
+  }
+}
+@supports (animation-timeline:scroll()) {
+  .hzl .tr {
+    animation: walk linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--len,100vh);
+  }
+}
+@keyframes walk {
+  to {
+    transform: translate3d(calc(var(--len,0px)*-1), 0, 0);
   }
 }

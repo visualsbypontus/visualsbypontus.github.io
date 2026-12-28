@@ -16,7 +16,6 @@ const save = (area, key, value) => { try { window[area].setItem(key, value); } c
 
 let paused = calm.matches;
 set('live', !calm.matches);
-set('glide', phone.matches || touch.matches);
 
 /* ---------- language ---------- */
 
@@ -44,13 +43,13 @@ const watching = new IntersectionObserver((entries) => entries.forEach(({ target
 }), { threshold: 0.2 });
 const fetching = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
   if (isIntersecting) { target.preload = 'auto'; fetching.unobserve(target); }
-}), { rootMargin: '600px 0px' });
+}), { rootMargin: '900px 0px' });
 films.forEach((v) => { watching.observe(v); fetching.observe(v); });
 
 /* pictures and large words open when they are reached */
 const opening = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
   if (isIntersecting) { target.classList.add('on'); opening.unobserve(target); }
-}), { rootMargin: '0px 0px -8% 0px' });
+}), { rootMargin: '0px 0px -3% 0px' });
 $$('.fr, .wm').forEach((e) => opening.observe(e));
 
 /* ---------- the reel on the start page ---------- */
@@ -179,38 +178,6 @@ function intro(canvas, film) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && has('ldg')) end(); });
 }
 
-/* ---------- a calm scroll for wheel and trackpad ---------- */
-
-/* a little shorter than the browser's own, and it settles softly instead of stopping. Phones, keys and the scroll bar are left alone */
-const calmScroll = (() => {
-  const PACE = 0.82, SETTLE = 105; /* share of the distance, and milliseconds */
-  let goal = 0, now = 0, last = 0, frame = 0;
-  const end = () => root.scrollHeight - innerHeight;
-  const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-  function step(time) {
-    if (Math.abs(scrollY - now) > 3) { frame = 0; return; } /* something else has moved the page: let it */
-    now += (goal - now) * (1 - Math.exp(-clamp(time - last, 4, 50) / SETTLE));
-    last = time;
-    const there = Math.abs(goal - now) < 0.4;
-    if (there) now = goal;
-    scrollTo({ top: now, behavior: 'instant' });
-    now = Math.abs(scrollY - now) < 1.5 ? now : scrollY;
-    frame = there ? 0 : requestAnimationFrame(step);
-  }
-  function by(delta, max = end()) {
-    if (!frame) { now = goal = scrollY; last = performance.now(); frame = requestAnimationFrame(step); }
-    goal = clamp(goal + delta * PACE, 0, max);
-  }
-  addEventListener('wheel', (e) => {
-    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !has('live') || has('glide') || has('open') || has('ldg')) return;
-    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-    e.preventDefault();
-    by(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode ? innerHeight : 1));
-  }, { passive: false });
-  ['pointerdown', 'keydown'].forEach((n) => addEventListener(n, stop));
-  return { by };
-})();
-
 /* ---------- about: a room you walk through sideways ---------- */
 
 const room = createRoom($('.hz'));
@@ -221,23 +188,21 @@ function createRoom(el) {
   let length = 0, rest = 0;
   const on = () => has('hzl');
 
-  /* Two fingers on a trackpad, any direction: the room follows whichever way they mostly move. The first move of a
-     gesture decides, so it never changes its mind half way. A gesture that began in the room is carried out of it too */
-  let axis = '', since = 0;
+  /* up and down is always the browser's own scroll. A swipe sideways is passed straight on, one to one.
+     The first move of a gesture decides which it is */
+  let axis = '', since = 0, held = null;
+  const move = (d) => scrollTo({ top: clamp(scrollY + d, 0, Math.max(length, scrollY)), behavior: 'instant' });
   addEventListener('wheel', (e) => {
     if (!on() || e.ctrlKey || has('open')) return;
-    const x = Math.abs(e.deltaX), y = Math.abs(e.deltaY);
     if (e.timeStamp - since > 180) axis = '';
     since = e.timeStamp;
-    if (!axis) { if (scrollY > length + rest) axis = 'page'; else if (x + y >= 2) axis = x > y ? 'x' : 'y'; }
-    if (axis !== 'x') return; /* up and down is the calm scroll's */
+    axis ||= Math.abs(e.deltaX) > Math.abs(e.deltaY) && scrollY <= length + rest ? 'x' : 'y';
+    if (axis === 'y') return;
     e.preventDefault();
-    calmScroll.by(e.deltaX * (e.deltaMode ? 16 : 1), Math.max(length, Math.min(scrollY, length + rest)));
-  }, { passive: false, capture: true }); /* before the calm scroll */
-  /* a finger on a touch screen: up and down is the browser's own, sideways is ours */
-  let held = null;
+    move(Math.min(e.deltaX * (e.deltaMode ? 16 : 1), Math.max(0, length - scrollY)));
+  }, { passive: false });
   view.addEventListener('pointerdown', (e) => { held = on() && e.pointerType === 'touch' ? e.clientX : null; });
-  view.addEventListener('pointermove', (e) => { if (held === null) return; calmScroll.by((held - e.clientX) * 1.6, length); held = e.clientX; });
+  view.addEventListener('pointermove', (e) => { if (held === null) return; move(Math.min(held - e.clientX, Math.max(0, length - scrollY))); held = e.clientX; });
   ['pointerup', 'pointercancel'].forEach((n) => view.addEventListener(n, () => { held = null; }));
   document.addEventListener('keydown', (e) => {
     const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -258,8 +223,10 @@ function createRoom(el) {
       length = Math.max(0, track.scrollWidth - root.clientWidth);
       rest = innerHeight * 0.3; /* it comes to a stop before the page starts moving down again */
       el.style.setProperty('--hh', `${length + rest + innerHeight}px`);
+      el.style.setProperty('--len', `${length}px`);
     },
-    walk(y) { if (on()) track.style.transform = `translate3d(${-clamp(y, 0, length).toFixed(1)}px,0,0)`; },
+    /* where it can, the browser moves the room itself (see .hzl .tr) */
+    walk(y) { if (on() && !CSS.supports('animation-timeline: scroll()')) track.style.transform = `translate3d(${-clamp(y, 0, length).toFixed(1)}px,0,0)`; },
     holds: (y) => on() && y <= length + rest,
   };
 }
@@ -278,100 +245,87 @@ if (photos.length) {
 
 /* ---------- everything that answers to the scroll ---------- */
 
-const nav = $('.nav'), logo = $('.hd');
+const nav = $('.nav'), logo = $('.hd'), ground = $('.gnd'), [edge, beyond] = ground.children;
 const lines = $$('.st').map((el) => ({ el, words: null }));
-const parts = $$('.s').map((el) => ({ el, light: +el.classList.contains('w'), over: $('.eu', el), under: $('.en', el) }));
-const EDGE = 0.68; /* height of the soft edge between light and dark, in screens */
-let queued = 0, lastY = 0, lastTone = -1, lastLogo = -1;
+const parts = $$('.s').map((el) => ({ el, light: el.classList.contains('w') }));
+const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
+const controls = $$('.s.k .cr').map((el) => ({ el }));
+let queued = 0, lastY = 0, lastTime = 0, lastTone = -1, lastLogo = -1;
+
+/* everything is measured here, once, and again only when the page changes its size. Scrolling itself measures nothing */
+const size = { h: 0, screen: 0, end: 0, logo: null };
+function measure() {
+  page.style.setProperty('--sb', `${innerWidth - root.clientWidth}px`);
+  room?.fit();
+  const y = scrollY, place = (el) => { const r = el.getBoundingClientRect(); return { top: r.top + y, height: r.height }; };
+  size.h = innerHeight;
+  size.screen = ground.offsetHeight - 240 || innerHeight; /* the whole screen, the same whether a phone's address bar is there or not */
+  size.end = root.scrollHeight - innerHeight;
+  size.logo = logo && place(logo);
+  for (const p of [...parts, ...lines, ...controls]) Object.assign(p, place(p.el));
+  for (const l of lines) l.words = $$('i', l.el).filter((w) => w.offsetParent);
+  const travel = size.screen * (phone.matches || touch.matches ? 0.62 : 0.5); /* how far you scroll while the edge crosses the screen */
+  seams.forEach((seam, i) => {
+    const next = seams[i + 1];
+    seam.first = Math.min(size.screen, seam.top);
+    seam.last = Math.max(seam.first - Math.min(travel, next ? (next.top - seam.top) * 0.95 : travel), seam.first * 0.25, Math.min(seam.first - 1, seam.top - size.end));
+  });
+  queue();
+}
 
 /* statements light up word by word */
-function lightWords(h) {
-  for (const line of lines) {
-    const r = line.el.getBoundingClientRect();
-    if (r.top > h * 1.1 || r.bottom < -h * 0.4) continue;
-    line.words ||= $$('i', line.el).filter((w) => w.offsetParent);
-    const p = clamp((h * 0.94 - r.top) / (h * 0.42 + r.height * 0.45)), n = line.words.length;
-    line.words.forEach((w, i) => {
+function lightWords(y, h) {
+  for (const { top, height, words } of lines) {
+    const t = top - y;
+    if (t > h * 1.1 || t + height < -h * 0.4) continue;
+    const p = clamp((h * 0.94 - t) / (h * 0.42 + height * 0.45)), n = words.length;
+    words.forEach((w, i) => {
       const o = clamp((p * (n + 3) - i) / 3, 0.16).toFixed(2);
-      if (w.o !== o) { w.o = o; w.style.setProperty('--o', o); }
+      if (w.o !== o) { w.o = o; w.style.opacity = o; }
     });
   }
 }
 
-/* Where light meets dark, a wide soft edge travels up the screen while the seam passes.
-   Worked out from the scroll alone. Returns the tone behind the menu, 0 dark to 1 light */
-function placeEdges(h, y) {
-  const place = (strip, top, k) => {
-    strip.classList.toggle('a', top !== null);
-    if (top !== null) strip.firstChild.style.transform = `translate3d(0,${top.toFixed(1)}px,0) scaleY(${k.toFixed(3)})`;
-  };
-  const menu = 30, end = root.scrollHeight - h;
-  let tone = parts[0].light;
-  for (const { el, light, over, under } of parts) {
-    const top = el.getBoundingClientRect().top;
-    if (!over || !has('live')) { if (top <= menu) tone = light; continue; }
-    const last = Math.min(h * 0.8, (top + y) * 0.6, Math.max(h * 0.2, top + y - end));
-    const first = Math.min(h, top + y), x = clamp((first - top) / Math.max(1, first - last));
-    /* a seam that shows before anyone has scrolled starts narrow and widens on the way up */
-    const early = first < h, size = early ? 0.16 + (EDGE - 0.16) * smooth(x * 2.5) : EDGE;
-    const from = early ? first - h * 0.05 : h, edge = from - x * (from + h * size), k = size / EDGE, on = early || x > 0;
-    place(over, on && top > 0 ? edge - top + 1.2 * h - 1 : null, k);
-    place(under, on && x < 1 ? edge - top - h * 1.72 * k : null, k);
-    if (on) tone += (light - tone) * smoother((menu - edge) / (h * size));
-  }
-  return tone;
-}
-
-/* Touch screens. The ground stands still behind the page, and the scroll only decides how far the edge has come through it.
-   "at" counts the seams: 1.3 means the first is done and the second has come 30 % of the way. It glides after the scroll */
-const ground = $('.gnd'), [edge, beyond] = ground.children, controls = $$('.s.k .cr');
-const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
-const TRAVEL = 0.62; /* in screens: how far you scroll while the edge crosses the screen */
-let at = -1, lastTime = 0;
-
+/* One ground stands still behind the page. Where light meets dark, a wide soft edge sweeps up through it while the seam passes;
+   the scroll only decides how far it has come. "at" counts the seams: 1.3 means the first is done and the second has come
+   30 % of the way. It glides a little after the scroll. Returns the tone behind the menu, 0 dark to 1 light */
+const EDGE = 0.68; /* height of the edge, in screens */
+let at = -1;
 function paintGround(y, now) {
-  /* the height of the whole screen, the same whether the address bar is there or not */
-  const h = ground.offsetHeight - 240, end = root.scrollHeight - innerHeight;
-  const tops = seams.map((seam) => seam.el.getBoundingClientRect().top);
-  let goal = 0;
-  seams.forEach((seam, n) => {
-    const top = tops[n], room = n + 1 < tops.length ? (tops[n + 1] - top) * 0.95 : h;
-    seam.first = Math.min(h, top + y);
-    const last = Math.max(seam.first - Math.min(h * TRAVEL, room), seam.first * 0.25, Math.min(seam.first - 1, top + y - end));
-    goal += clamp((seam.first - top) / (seam.first - last));
-  });
+  const h = size.screen, goal = seams.reduce((sum, s) => sum + clamp((s.first - s.top + y) / (s.first - s.last)), 0);
   const gap = Math.abs(goal - at), dt = clamp(now - lastTime, 4, 50);
-  lastTime = now;
   at = at < 0 || gap < 0.002 || gap > 1.5 ? goal : at + (goal - at) * (1 - Math.exp(-dt / 85));
   if (at !== goal) queue();
 
-  const i = Math.min(Math.floor(at), seams.length - 1), light = i < 0 ? !!parts[0].light : !seams[i].light;
+  const i = Math.min(Math.floor(at), seams.length - 1), light = i < 0 ? parts[0].light : !seams[i].light;
   ground.classList.toggle('w', light);
-  if (i < 0) { edge.style.transform = beyond.style.transform = 'translate3d(0,200lvh,0)'; return +light; }
+  if (i < 0) { edge.style.transform = beyond.style.transform = 'translate3d(0,200vh,0)'; return +light; }
   /* a seam that is on the screen from the start begins narrow, just above its part, and widens on the way */
   const x = at - i, { first } = seams[i], early = first < h;
-  const size = h * (early ? 0.16 + (EDGE - 0.16) * smooth(x * 2.5) : EDGE);
-  const from = early ? first - h * 0.05 : h, top = from - x * (from + size);
-  edge.style.transform = `translate3d(0,${(top + 120).toFixed(1)}px,0) scaleY(${(size / 200).toFixed(4)})`;
+  const tall = h * (early ? 0.16 + (EDGE - 0.16) * smooth(x * 2.5) : EDGE);
+  const from = early ? first - h * 0.05 : h, top = from - x * (from + tall);
+  edge.style.transform = `translate3d(0,${(top + 120).toFixed(1)}px,0) scaleY(${(tall / 200).toFixed(4)})`;
   /* overlaps the end of the edge, where it is already solid, so no line can show between them */
-  beyond.style.transform = `translate3d(0,${(top + 120 + size * 0.96).toFixed(1)}px,0)`;
-  const toneAt = (p) => { const mix = smoother((p - top) / size); return light ? 1 - mix : mix; };
+  beyond.style.transform = `translate3d(0,${(top + 120 + tall * 0.96).toFixed(1)}px,0)`;
+  const toneAt = (p) => { const mix = smoother((p - top) / tall); return light ? 1 - mix : mix; };
   /* the buttons under a film stay readable while the ground changes behind them */
-  controls.forEach((c) => { const r = c.getBoundingClientRect(); c.classList.toggle('ink', toneAt(r.top + r.height / 2) > 0.45); });
+  for (const c of controls) c.el.classList.toggle('ink', toneAt(c.top - y + c.height / 2) > 0.45);
   return toneAt(30);
 }
 
 function update(now = performance.now()) {
   queued = 0;
-  const h = innerHeight, y = Math.max(0, scrollY);
-  if (!h || !page.offsetHeight) return;
-  const tone = Math.round((has('glide') && has('live') ? paintGround(y, now) : placeEdges(h, y)) * 100) / 100;
+  const y = Math.max(0, scrollY), { h } = size;
+  if (!h) return;
+  const live = has('live'), under = parts.findLast((p) => p.top - y <= 30) || parts[0];
+  const tone = live ? Math.round(paintGround(y, now) * 100) / 100 : +under.light;
+  lastTime = now;
   if (tone !== lastTone) { lastTone = tone; nav.style.setProperty('--t', tone); set('tw', tone >= 0.5); set('tk', tone < 0.5); }
-  if (!has('live')) return;
+  if (!live) return;
   room?.walk(y);
-  lightWords(h);
+  lightWords(y, h);
   if (logo) {
-    const r = logo.getBoundingClientRect(), g = Math.round(clamp((h * 0.96 - r.top) / (r.height * 0.95)) * 1000) / 1000;
+    const g = Math.round(clamp((h * 0.96 - size.logo.top + y) / (size.logo.height * 0.95)) * 1000) / 1000;
     if (g !== lastLogo) { lastLogo = g; logo.style.setProperty('--g', g); }
   }
   /* the menu steps aside on the way down and comes back on the way up. In the room it stays put */
@@ -380,20 +334,14 @@ function update(now = performance.now()) {
   set('zero', y < 24);
   if (inside) { set('down', false); lastY = y; } else if (moved > 14 || moved < -4 || y < 120) { set('down', moved > 0 && y > 160); lastY = y; }
 }
-const queue = () => { queued ||= requestAnimationFrame(update); };
+function queue() { queued ||= requestAnimationFrame(update); }
 
-function measure() {
-  set('glide', phone.matches || touch.matches);
-  page.style.setProperty('--sb', `${innerWidth - root.clientWidth}px`);
-  room?.fit();
-  lines.forEach((l) => { l.words = null; });
-  queue();
-}
 measure();
 update();
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', measure);
 new ResizeObserver(measure).observe(root);
+document.fonts.ready.then(measure);
 addEventListener('pointermove', (e) => { if (e.clientY < 130 && e.pointerType === 'mouse') set('down', false); }, { passive: true });
 
 /* ---------- pause, menu and buttons ---------- */
@@ -470,7 +418,7 @@ function stepIn(link, e) {
   for (const [k, v] of Object.entries(edges)) curtain.style.setProperty(k, `${Math.max(0, v).toFixed(0)}px`);
   void curtain.offsetWidth;
   curtain.classList.add('gox');
-  setTimeout(() => { location.href = link.href; }, 380);
+  setTimeout(() => { location.href = link.href; }, 240);
 }
 addEventListener('pageshow', () => { curtain.classList.remove('gox'); queue(); });
 
@@ -483,11 +431,16 @@ setInterval(tellTime, 30000);
 
 const model = $('#w3d');
 if (model) {
+  const code = new Promise((ok) => {
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 600));
+    const get = () => idle(() => ok(import('./viewer.js')));
+    if (document.readyState === 'complete') get(); else addEventListener('load', get);
+  });
   const near = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return;
     near.disconnect();
-    const { createViewer } = await import('./viewer.js');
+    const { createViewer } = await code;
     viewer = createViewer(model, { calm, isPaused: () => paused, isSwedish: () => page.dataset.l === 'sv' });
-  }, { rootMargin: '1400px 0px' });
+  }, { rootMargin: '2000px 0px' });
   near.observe(model);
 }
