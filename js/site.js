@@ -92,7 +92,6 @@ function createReel(el) {
 /* ---------- the way in: an engraved flower that opens onto the first film ---------- */
 
 if (has('ldg')) intro($('.ldr canvas'), $('.reel video'));
-else save('sessionStorage', 'vbp-inne', '1');
 
 function intro(canvas, film) {
   const g = canvas.getContext('2d');
@@ -107,6 +106,8 @@ function intro(canvas, film) {
   measure();
   addEventListener('resize', measure);
   root.style.overflow = 'hidden';
+  history.scrollRestoration = 'manual'; /* it always opens onto the first film */
+  scrollTo(0, 0);
 
   /* it only waits for what the first picture needs. The film goes on loading behind it */
   const still = new Image(); still.src = film.poster;
@@ -171,6 +172,7 @@ function intro(canvas, film) {
     cancelAnimationFrame(frame);
     removeEventListener('resize', measure);
     page.classList.remove('ldg', 'ldo');
+    history.scrollRestoration = 'auto';
     root.style.overflow = '';
     reel.start();
   }
