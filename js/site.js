@@ -5,9 +5,7 @@ const $$ = (q, el = page) => [...el.querySelectorAll(q)];
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = matchMedia('(max-width: 800px)');
-/* on touch screens the browser moves the soft edges itself (see the end of site.css) */
-const touch = matchMedia('(max-width: 800px), (pointer: coarse)');
-const scrollDriven = CSS.supports('animation-timeline: view()');
+const touch = matchMedia('(pointer: coarse)');
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -210,7 +208,7 @@ function createRoom(el) {
   });
   return {
     fit() {
-      set('hzl', has('live') && !touch.matches && innerHeight >= 520);
+      set('hzl', has('live') && !phone.matches && !touch.matches && innerHeight >= 520);
       if (!on()) { track.style.transform = ''; return; }
       length = Math.max(0, track.scrollWidth - root.clientWidth);
       rest = innerHeight * 0.3; /* it comes to a stop before the page starts moving down again */
@@ -237,8 +235,7 @@ if (photos.length) {
 
 const nav = $('.nav'), logo = $('.hd');
 const lines = $$('.st').map((el) => ({ el, words: null }));
-const parts = $$('.s').map((el) => ({ el, light: +el.classList.contains('w'), over: $('.eu', el), under: $('.en', el) }));
-const EDGE = 0.68; /* height of the soft edge between light and dark, in screens */
+const ground = $('.gnd'), [edge, beyond] = ground.children;
 let queued = 0, lastY = 0, lastTone = -1, lastLogo = -1;
 
 /* statements light up word by word */
@@ -255,37 +252,58 @@ function lightWords(h) {
   }
 }
 
-/* Where light meets dark, a wide soft edge travels up the screen while the seam passes.
-   Worked out from the scroll alone. Returns the tone behind the menu, 0 dark to 1 light */
-function placeEdges(h, y) {
-  const place = (strip, top, k) => {
-    strip.classList.toggle('a', top !== null);
-    if (top !== null) strip.firstChild.style.transform = `translate3d(0,${top.toFixed(1)}px,0) scaleY(${k.toFixed(3)})`;
-  };
-  const menu = 30, end = root.scrollHeight - h;
-  let tone = parts[0].light;
-  for (const { el, light, over, under } of parts) {
-    const top = el.getBoundingClientRect().top;
-    if (!over || !has('live')) { if (top <= menu) tone = light; continue; }
-    if (el.classList.contains('band')) { tone += (light - tone) * smoother((menu - top) / over.offsetHeight); continue; }
-    if (touch.matches) { tone += (light - tone) * smoother((menu - h + clamp((h - top) / (h * 0.45)) * h * (1 + EDGE)) / (h * EDGE)); continue; }
-    const last = Math.min(h * 0.8, (top + y) * 0.6, Math.max(h * 0.2, top + y - end));
-    const first = Math.min(h, top + y), x = clamp((first - top) / Math.max(1, first - last));
-    /* a seam that shows before anyone has scrolled starts narrow and widens on the way up */
-    const early = first < h, size = early ? 0.16 + (EDGE - 0.16) * smooth(x * 2.5) : EDGE;
-    const from = early ? first - h * 0.05 : h, edge = from - x * (from + h * size), k = size / EDGE, on = early || x > 0;
-    place(over, on && top > 0 ? edge - top + 1.2 * h - 1 : null, k);
-    place(under, on && x < 1 ? edge - top - h * 1.72 * k : null, k);
-    if (on) tone += (light - tone) * smoother((menu - edge) / (h * size));
+/* Where light meets dark, a wide soft edge sweeps up through the ground while the seam passes.
+   "at" counts the seams: 1.3 means the first is done and the second has come 30 % of the way.
+   It glides after the scroll, so a flick or a coarse wheel is just as soft as a slow finger */
+const EDGE = 0.68, TRAVEL = 0.45; /* in screens: the height of the edge, and the scroll it takes */
+const parts = $$('.s').map((el) => ({ el, light: el.classList.contains('w') }));
+const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
+const controls = $$('.s.k .cr');
+let at = -1, lastTime = 0;
+
+function readSeams(h, y) {
+  const end = root.scrollHeight - h;
+  let sum = 0;
+  for (const seam of seams) {
+    const top = seam.el.getBoundingClientRect().top;
+    seam.first = Math.min(h, top + y);
+    const last = Math.max(seam.first - h * TRAVEL, seam.first * 0.35, Math.min(seam.first - 1, top + y - end));
+    sum += clamp((seam.first - top) / (seam.first - last));
   }
-  return tone;
+  return sum;
+}
+/* paints the ground, and returns the tone at any height on the screen: 0 dark, 1 light */
+function paintGround(h) {
+  const i = Math.min(Math.floor(at), seams.length - 1), x = at - i;
+  const light = i < 0 ? parts[0].light : !seams[i].light;
+  ground.classList.toggle('w', light);
+  if (i < 0) { edge.style.transform = beyond.style.transform = 'translateY(200vh)'; return () => +light; }
+  /* a seam that is on the screen from the start begins narrow, just above its part, and widens on the way */
+  const { first } = seams[i], early = first < h;
+  const size = h * (early ? 0.16 + (EDGE - 0.16) * smooth(x * 2.5) : EDGE);
+  const from = early ? first - h * 0.05 : h, top = from - x * (from + size), off = -ground.offsetTop;
+  edge.style.transform = `translate3d(0,${(top + off).toFixed(1)}px,0) scaleY(${(size / 100).toFixed(4)})`;
+  /* overlaps the end of the edge, where it is already solid, so no line can show between them */
+  beyond.style.transform = `translate3d(0,${(top + off + size * 0.96).toFixed(1)}px,0)`;
+  return (y) => { const mix = smoother((y - top) / size); return light ? 1 - mix : mix; };
 }
 
-function update() {
+function update(now = performance.now()) {
   queued = 0;
   const h = innerHeight, y = Math.max(0, scrollY);
   if (!h || !page.offsetHeight) return;
-  const tone = Math.round(placeEdges(h, y) * 100) / 100;
+  let tone;
+  if (has('live')) {
+    const goal = readSeams(h, y), gap = Math.abs(goal - at), dt = clamp(now - lastTime, 8, 50);
+    lastTime = now;
+    at = at < 0 || gap < 0.002 || gap > 1.5 ? goal : at + (goal - at) * (1 - Math.exp(-dt / 70));
+    if (at !== goal) queue();
+    const toneAt = paintGround(h);
+    tone = toneAt(30);
+    /* the buttons under a film stay readable while the ground changes behind them */
+    controls.forEach((c) => { const r = c.getBoundingClientRect(); c.classList.toggle('ink', toneAt(r.top + r.height / 2) > 0.45); });
+  } else tone = +parts.reduce((t, p) => (p.el.getBoundingClientRect().top <= 30 ? p.light : t), parts[0].light);
+  tone = Math.round(tone * 100) / 100;
   if (tone !== lastTone) { lastTone = tone; nav.style.setProperty('--t', tone); set('tw', tone >= 0.5); set('tk', tone < 0.5); }
   if (!has('live')) return;
   room?.walk(y);
@@ -302,13 +320,7 @@ function update() {
 }
 const queue = () => { queued ||= requestAnimationFrame(update); };
 
-/* the edge can only travel if its seam starts below the screen. Otherwise it rests in the page */
-function restEdges() {
-  for (const { el, over } of parts) if (over) el.classList.toggle('band', touch.matches && (!scrollDriven || !has('live') || el.offsetTop < innerHeight));
-}
-
 function measure() {
-  restEdges();
   page.style.setProperty('--sb', `${innerWidth - root.clientWidth}px`);
   room?.fit();
   lines.forEach((l) => { l.words = null; });

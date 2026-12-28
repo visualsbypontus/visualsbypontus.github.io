@@ -175,134 +175,86 @@ button.ul::after {
   background: var(--w0);
   color: var(--k);
 }
-.s.w + .s.w {
-  margin-top: -1px;
-  padding-top: 1px;
+.live .s {
+  background: none;
 }
-.eu,
-.en {
+.gnd {
   display: none;
-}
-.live .eu,
-.live .en {
-  display: block;
-  visibility: hidden;
-  position: absolute;
-  z-index: 3;
+  position: fixed;
   left: 0;
   right: 0;
-  height: 120vh;
+  top: -12vh;
+  height: calc(100lvh + 24vh);
   overflow: hidden;
   pointer-events: none;
+  background: #060606;
 }
-.live .eu {
-  bottom: calc(100% - 1px);
+.live .gnd {
+  display: block;
 }
-.live .en {
-  top: 0;
+.gnd.w {
+  background: #fff;
 }
-.live .eu.a,
-.live .en.a {
-  visibility: visible;
-}
-.eu > i,
-.en > i {
+.gnd i {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
+  height: 100px;
   transform-origin: 0 0;
   will-change: transform;
-}
-.eu > i {
-  height: 260vh;
-}
-.en > i {
-  height: 240vh;
-}
-.w > .eu > i {
   background:
     linear-gradient(
-      rgba(255, 255, 255, 0.000) 0.00%,
-      rgba(255, 255, 255, 0.002) 1.63%,
-      rgba(255, 255, 255, 0.016) 3.27%,
-      rgba(255, 255, 255, 0.049) 4.90%,
-      rgba(255, 255, 255, 0.104) 6.54%,
-      rgba(255, 255, 255, 0.180) 8.17%,
-      rgba(255, 255, 255, 0.275) 9.81%,
-      rgba(255, 255, 255, 0.384) 11.44%,
-      rgba(255, 255, 255, 0.500) 13.08%,
-      rgba(255, 255, 255, 0.616) 14.71%,
-      rgba(255, 255, 255, 0.725) 16.35%,
-      rgba(255, 255, 255, 0.820) 17.98%,
-      rgba(255, 255, 255, 0.896) 19.62%,
-      rgba(255, 255, 255, 0.951) 21.25%,
-      rgba(255, 255, 255, 0.984) 22.88%,
-      rgba(255, 255, 255, 0.998) 24.52%,
-      rgba(255, 255, 255, 1.000) 26.15%);
+      rgba(255, 255, 255, 0.000) 0.0%,
+      rgba(255, 255, 255, 0.002) 6.2%,
+      rgba(255, 255, 255, 0.016) 12.5%,
+      rgba(255, 255, 255, 0.049) 18.8%,
+      rgba(255, 255, 255, 0.104) 25.0%,
+      rgba(255, 255, 255, 0.180) 31.2%,
+      rgba(255, 255, 255, 0.275) 37.5%,
+      rgba(255, 255, 255, 0.384) 43.8%,
+      rgba(255, 255, 255, 0.500) 50.0%,
+      rgba(255, 255, 255, 0.616) 56.2%,
+      rgba(255, 255, 255, 0.725) 62.5%,
+      rgba(255, 255, 255, 0.820) 68.8%,
+      rgba(255, 255, 255, 0.896) 75.0%,
+      rgba(255, 255, 255, 0.951) 81.2%,
+      rgba(255, 255, 255, 0.984) 87.5%,
+      rgba(255, 255, 255, 0.998) 93.8%,
+      rgba(255, 255, 255, 1.000) 100.0%);
 }
-.k > .eu > i {
+.gnd b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  will-change: transform;
+  background: #fff;
+}
+.gnd.w i {
   background:
     linear-gradient(
-      rgba(6, 6, 6, 0.000) 0.00%,
-      rgba(6, 6, 6, 0.002) 1.63%,
-      rgba(6, 6, 6, 0.016) 3.27%,
-      rgba(6, 6, 6, 0.049) 4.90%,
-      rgba(6, 6, 6, 0.104) 6.54%,
-      rgba(6, 6, 6, 0.180) 8.17%,
-      rgba(6, 6, 6, 0.275) 9.81%,
-      rgba(6, 6, 6, 0.384) 11.44%,
-      rgba(6, 6, 6, 0.500) 13.08%,
-      rgba(6, 6, 6, 0.616) 14.71%,
-      rgba(6, 6, 6, 0.725) 16.35%,
-      rgba(6, 6, 6, 0.820) 17.98%,
-      rgba(6, 6, 6, 0.896) 19.62%,
-      rgba(6, 6, 6, 0.951) 21.25%,
-      rgba(6, 6, 6, 0.984) 22.88%,
-      rgba(6, 6, 6, 0.998) 24.52%,
-      rgba(6, 6, 6, 1.000) 26.15%);
+      rgba(6, 6, 6, 0.000) 0.0%,
+      rgba(6, 6, 6, 0.002) 6.2%,
+      rgba(6, 6, 6, 0.016) 12.5%,
+      rgba(6, 6, 6, 0.049) 18.8%,
+      rgba(6, 6, 6, 0.104) 25.0%,
+      rgba(6, 6, 6, 0.180) 31.2%,
+      rgba(6, 6, 6, 0.275) 37.5%,
+      rgba(6, 6, 6, 0.384) 43.8%,
+      rgba(6, 6, 6, 0.500) 50.0%,
+      rgba(6, 6, 6, 0.616) 56.2%,
+      rgba(6, 6, 6, 0.725) 62.5%,
+      rgba(6, 6, 6, 0.820) 68.8%,
+      rgba(6, 6, 6, 0.896) 75.0%,
+      rgba(6, 6, 6, 0.951) 81.2%,
+      rgba(6, 6, 6, 0.984) 87.5%,
+      rgba(6, 6, 6, 0.998) 93.8%,
+      rgba(6, 6, 6, 1.000) 100.0%);
 }
-.w > .en > i {
-  background:
-    linear-gradient(
-      rgba(6, 6, 6, 1.000) 71.67%,
-      rgba(6, 6, 6, 0.998) 73.44%,
-      rgba(6, 6, 6, 0.984) 75.21%,
-      rgba(6, 6, 6, 0.951) 76.98%,
-      rgba(6, 6, 6, 0.896) 78.75%,
-      rgba(6, 6, 6, 0.820) 80.52%,
-      rgba(6, 6, 6, 0.725) 82.29%,
-      rgba(6, 6, 6, 0.616) 84.06%,
-      rgba(6, 6, 6, 0.500) 85.83%,
-      rgba(6, 6, 6, 0.384) 87.60%,
-      rgba(6, 6, 6, 0.275) 89.38%,
-      rgba(6, 6, 6, 0.180) 91.15%,
-      rgba(6, 6, 6, 0.104) 92.92%,
-      rgba(6, 6, 6, 0.049) 94.69%,
-      rgba(6, 6, 6, 0.016) 96.46%,
-      rgba(6, 6, 6, 0.002) 98.23%,
-      rgba(6, 6, 6, 0.000) 100.00%);
-}
-.k > .en > i {
-  background:
-    linear-gradient(
-      rgba(255, 255, 255, 1.000) 71.67%,
-      rgba(255, 255, 255, 0.998) 73.44%,
-      rgba(255, 255, 255, 0.984) 75.21%,
-      rgba(255, 255, 255, 0.951) 76.98%,
-      rgba(255, 255, 255, 0.896) 78.75%,
-      rgba(255, 255, 255, 0.820) 80.52%,
-      rgba(255, 255, 255, 0.725) 82.29%,
-      rgba(255, 255, 255, 0.616) 84.06%,
-      rgba(255, 255, 255, 0.500) 85.83%,
-      rgba(255, 255, 255, 0.384) 87.60%,
-      rgba(255, 255, 255, 0.275) 89.38%,
-      rgba(255, 255, 255, 0.180) 91.15%,
-      rgba(255, 255, 255, 0.104) 92.92%,
-      rgba(255, 255, 255, 0.049) 94.69%,
-      rgba(255, 255, 255, 0.016) 96.46%,
-      rgba(255, 255, 255, 0.002) 98.23%,
-      rgba(255, 255, 255, 0.000) 100.00%);
+.gnd.w b {
+  background: #060606;
 }
 .nav {
   position: fixed;
@@ -981,11 +933,22 @@ button.ul::after {
   letter-spacing: -.065em;
   line-height: .88;
   text-align: center;
+  color: var(--k);
+}
+.dx .on1 {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   color: #FFFFFF;
-  mix-blend-mode: difference;
+  clip-path: polygon(12vw -3.5vw, 36vw -3.5vw, 36vw 26.5vw, 12vw 26.5vw);
+  opacity: 0;
+  transition: opacity .5s .35s ease;
+}
+.dx:has(.fr.on) .on1,
+.pg:not(.live) .on1 {
+  opacity: 1;
 }
 .dx {
-  background: #FFFFFF;
   padding-bottom: 2.6vw;
 }
 .sk .ls {
@@ -1421,6 +1384,12 @@ button.ul::after {
   margin-top: 6px;
   padding-inline: var(--m);
 }
+.cr {
+  transition: color .25s ease;
+}
+.live .cr.ink {
+  color: var(--k);
+}
 .cr button {
   min-height: 44px;
   display: inline-flex;
@@ -1849,6 +1818,9 @@ button.ul::after {
     top: -12vw;
     width: 52vw;
   }
+  .dx .on1 {
+    clip-path: polygon(0 -12vw, 52vw -12vw, 52vw 53vw, 0 53vw);
+  }
   .dx h2 {
     font-size: 16.4vw;
     text-align: left;
@@ -2098,123 +2070,5 @@ button.ul::after {
   .pg {
     transition-duration: .01s !important;
     animation: none !important;
-  }
-}
-@media (max-width: 800px), (pointer: coarse) {
-  @supports (animation-timeline:view()) {
-    .live .s.ed:not(.band) {
-      view-timeline: --seam block;
-    }
-    .live .ed:not(.band) > :is(.eu, .en) {
-      visibility: visible;
-      height: 120lvh;
-    }
-    .ed:not(.band) > .eu > i {
-      height: 260lvh;
-    }
-    .ed:not(.band) > .en > i {
-      height: 240lvh;
-    }
-    .live .ed:not(.band) > :is(.eu, .en) > i {
-      animation: eu linear both;
-      animation-timeline: --seam;
-      animation-range: entry-crossing 0px entry-crossing 45lvh;
-    }
-    .live .ed:not(.band) > .en > i {
-      animation-name: en;
-    }
-  }
-  .pg {
-    --band:clamp(190px,34svh,300px);
-  }
-  .band > .en,
-  .band > .eu > i {
-    display: none !important;
-  }
-  .pg .band > .eu {
-    display: block;
-    visibility: visible;
-    position: absolute;
-    top: 0;
-    bottom: auto;
-    left: 0;
-    right: 0;
-    height: var(--band);
-    z-index: -1;
-  }
-  .w.band > .eu {
-    background:
-      linear-gradient(
-        rgb(6, 6, 6) 0.0%,
-        rgb(7, 7, 7) 6.2%,
-        rgb(10, 10, 10) 12.5%,
-        rgb(18, 18, 18) 18.8%,
-        rgb(32, 32, 32) 25.0%,
-        rgb(51, 51, 51) 31.2%,
-        rgb(75, 75, 75) 37.5%,
-        rgb(102, 102, 102) 43.8%,
-        rgb(130, 130, 130) 50.0%,
-        rgb(159, 159, 159) 56.2%,
-        rgb(186, 186, 186) 62.5%,
-        rgb(210, 210, 210) 68.8%,
-        rgb(229, 229, 229) 75.0%,
-        rgb(243, 243, 243) 81.2%,
-        rgb(251, 251, 251) 87.5%,
-        rgb(254, 254, 254) 93.8%,
-        rgb(255, 255, 255) 100.0%);
-  }
-  .k.band > .eu {
-    background:
-      linear-gradient(
-        rgb(255, 255, 255) 0.0%,
-        rgb(254, 254, 254) 6.2%,
-        rgb(251, 251, 251) 12.5%,
-        rgb(243, 243, 243) 18.8%,
-        rgb(229, 229, 229) 25.0%,
-        rgb(210, 210, 210) 31.2%,
-        rgb(186, 186, 186) 37.5%,
-        rgb(159, 159, 159) 43.8%,
-        rgb(130, 130, 130) 50.0%,
-        rgb(102, 102, 102) 56.2%,
-        rgb(75, 75, 75) 62.5%,
-        rgb(51, 51, 51) 68.8%,
-        rgb(32, 32, 32) 75.0%,
-        rgb(18, 18, 18) 81.2%,
-        rgb(10, 10, 10) 87.5%,
-        rgb(7, 7, 7) 93.8%,
-        rgb(6, 6, 6) 100.0%);
-  }
-  .s.band {
-    isolation: isolate;
-    padding-top: calc(var(--band) + 6px);
-  }
-  .s.band.sk {
-    padding-top: calc(var(--band) + 12vw);
-  }
-  .s.band.rd {
-    padding-top: calc(var(--band)*.8);
-  }
-  .s:has(+ .s.band),
-  main:has(+ .s.band) > .s:last-child {
-    padding-bottom: 26px;
-  }
-  .s.fu:has(+ .s.band) {
-    padding-bottom: 0;
-  }
-}
-@keyframes eu {
-  0% {
-    transform: translateY(120lvh);
-  }
-  100% {
-    transform: translateY(-3lvh);
-  }
-}
-@keyframes en {
-  0% {
-    transform: translateY(-172lvh);
-  }
-  100% {
-    transform: translateY(-295lvh);
   }
 }
