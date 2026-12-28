@@ -348,6 +348,20 @@ function pickColour(button) {
   $(`#${group.dataset.for}`).dataset.a = button.dataset.i;
   $$('button', group).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
 }
+function showPart(section, i) {
+  const dots = $$('.dot', section), dot = dots[i];
+  const again = dot.getAttribute('aria-pressed') === 'true' && section.classList.contains('in'); /* the same point once more: back to the whole picture */
+  dots.forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
+  $$('.dl > *', section).forEach((t, k) => t.classList.toggle('on', k === i));
+  $('.dn b', section).textContent = i + 1;
+  section.style.setProperty('--x', dot.style.left);
+  section.style.setProperty('--y', dot.style.top);
+  section.classList.toggle('in', !again);
+}
+function nextPart(button) {
+  const section = button.closest('.dt'), dots = $$('.dot', section);
+  showPart(section, (dots.findIndex((d) => d.getAttribute('aria-pressed') === 'true') + 1) % dots.length);
+}
 async function copyAddress(button) {
   try {
     await navigator.clipboard.writeText(button.dataset.copy);
@@ -365,6 +379,8 @@ const actions = {
   '.snd': toggleSound,
   '.snd-film': () => toggleSound($('.snd')), /* the film itself answers too */
   '.pks [data-i]': pickColour,
+  '.dot': (b) => showPart(b.closest('.dt'), +b.dataset.part),
+  '[data-next]': nextPart,
   '[data-copy]': copyAddress,
   '[data-turn]': (b) => viewer?.turn(+b.dataset.turn),
   'a[data-in]': stepIn,
