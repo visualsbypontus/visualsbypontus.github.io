@@ -188,18 +188,20 @@ function createRoom(el) {
   let length = 0, rest = 0;
   const on = () => has('hzl');
 
-  /* up and down is always the browser's own scroll. A swipe sideways is passed straight on, one to one.
-     The first move of a gesture decides which it is */
-  let axis = '', since = 0, held = null;
+  /* Two fingers on a trackpad: every small movement counts for itself, in the direction it mostly goes, passed on one to one.
+     Nothing is remembered from the start of the gesture, so a crooked first touch can never lock the page. A gesture that began in
+     the room is carried on out of it. The steps of a mouse wheel are left to the browser, which already smooths them */
+  let since = 0, ours = false, held = null;
   const move = (d) => scrollTo({ top: clamp(scrollY + d, 0, Math.max(length, scrollY)), behavior: 'instant' });
   addEventListener('wheel', (e) => {
-    if (!on() || e.ctrlKey || has('open')) return;
-    if (e.timeStamp - since > 180) axis = '';
+    if (!on() || e.ctrlKey || has('open') || !e.cancelable) return;
+    if (e.timeStamp - since > 180) ours = scrollY <= length + rest;
     since = e.timeStamp;
-    axis ||= Math.abs(e.deltaX) > Math.abs(e.deltaY) && scrollY <= length + rest ? 'x' : 'y';
-    if (axis === 'y') return;
+    const x = e.deltaX, y = e.deltaY, sideways = Math.abs(x) > Math.abs(y);
+    if (!ours || e.deltaMode || (!x && Math.abs(y) >= 100)) return;
     e.preventDefault();
-    move(Math.min(e.deltaX * (e.deltaMode ? 16 : 1), Math.max(0, length - scrollY)));
+    if (!sideways) scrollTo({ top: scrollY + y, behavior: 'instant' });
+    else if (scrollY <= length + rest) move(Math.min(x, Math.max(0, length - scrollY)));
   }, { passive: false });
   view.addEventListener('pointerdown', (e) => { held = on() && e.pointerType === 'touch' ? e.clientX : null; });
   view.addEventListener('pointermove', (e) => { if (held === null) return; move(Math.min(held - e.clientX, Math.max(0, length - scrollY))); held = e.clientX; });
@@ -223,10 +225,8 @@ function createRoom(el) {
       length = Math.max(0, track.scrollWidth - root.clientWidth);
       rest = innerHeight * 0.3; /* it comes to a stop before the page starts moving down again */
       el.style.setProperty('--hh', `${length + rest + innerHeight}px`);
-      el.style.setProperty('--len', `${length}px`);
     },
-    /* where it can, the browser moves the room itself (see .hzl .tr) */
-    walk(y) { if (on() && !CSS.supports('animation-timeline: scroll()')) track.style.transform = `translate3d(${-clamp(y, 0, length).toFixed(1)}px,0,0)`; },
+    walk(y) { if (on()) track.style.transform = `translate3d(${-clamp(y, 0, length).toFixed(1)}px,0,0)`; },
     holds: (y) => on() && y <= length + rest,
   };
 }

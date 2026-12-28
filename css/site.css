@@ -2090,15 +2090,3 @@ button.ul::after {
     animation: none !important;
   }
 }
-@supports (animation-timeline:scroll()) {
-  .hzl .tr {
-    animation: walk linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0px var(--len,100vh);
-  }
-}
-@keyframes walk {
-  to {
-    transform: translate3d(calc(var(--len,0px)*-1), 0, 0);
-  }
-}
