@@ -23,14 +23,16 @@ export function createThreads(canvas, { stops, tone, isStill }) {
   function pose(y) {
     let i = keys.findIndex((k) => k.y > y); if (i < 0) return keys.at(-1); if (!i) return keys[0];
     const a = keys[i - 1], b = keys[i], x = smooth((y - a.y) / (b.y - a.y)), p = {};
-    for (const k of ['cx', 'cy', 'r', 'open', 'ink']) p[k] = mix(a[k], b[k], x);
+    for (const k of ['cx', 'cy', 'r', 'open', 'ink', 'tilt']) p[k] = mix(a[k] || 0, b[k] || 0, x);
+    if (a.pin) p.cy = a.cy - (y - a.y);
     return p;
   }
   function draw() {
-    const p = pose(shown), light = tone(), side = Math.abs(light - 0.5) * 2;
+    const p = pose(shown), light = tone(), side = smooth(Math.abs(light - 0.5) * 4 - 1);
     g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
     if (p.ink * side < 0.004) return;
     g.strokeStyle = light > 0.5 ? '#060606' : '#fff'; g.lineWidth = 1.1; g.lineJoin = 'round';
+    const lean = (p.tilt || 0) * Math.PI / 2, co = Math.cos(lean), si = Math.sin(lean), along = W * co + H * si, across = H * co + W * si * 0.8;
     const turn = shown * 0.00075 + time * 0.05, drift = shown * 0.0022 + time * 0.22;
     for (let n = 0; n < RINGS; n++) {
       const k = n / (RINGS - 1), r = p.r * (0.13 + 0.87 * k);
@@ -44,8 +46,9 @@ export function createThreads(canvas, { stops, tone, isStill }) {
         const q = r * (1 - depth + depth * 1.25 * (0.512 - 0.488 * Math.cos(6 * (a - twist))) ** 0.85);
         const x = p.cx + q * Math.cos(a), y = p.cy + q * Math.sin(a);
         if (!open) return [x, y];
-        const tx = mix(-0.06, 1.06, s) * W, v = half * (0.02 + 0.98 * k);
-        const ty = H * (0.52 + v * 0.36 * (0.62 + 0.38 * Math.sin(s * 5.2 + drift * 0.6)) + (0.05 + 0.05 * swell) * Math.sin(s * 7.4 - drift + v * 2.2) + 0.022 * Math.sin(s * 15 + drift * 1.3 - v * 3));
+        const v = half * (0.02 + 0.98 * k), u = mix(-0.56, 0.56, s) * along;
+        const w = across * (0.02 + v * 0.36 * (0.62 + 0.38 * Math.sin(s * 5.2 + drift * 0.6)) + (0.05 + 0.05 * swell) * Math.sin(s * 7.4 - drift + v * 2.2) + 0.022 * Math.sin(s * 15 + drift * 1.3 - v * 3));
+        const tx = W / 2 + u * co - w * si, ty = H / 2 + u * si + w * co;
         return [mix(x, tx, open), mix(y, ty, open)];
       };
       g.beginPath();

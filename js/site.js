@@ -187,7 +187,7 @@ const room = createRoom($('.hz'));
 function createRoom(el) {
   if (!el) return null;
   const track = $('.tr', el), view = $('.vp', el);
-  let length = 0, bend = 0;
+  let length = 0, pause = 0;
   const on = () => has('hzl');
 
   /* All scrolling is the browser's own. This only listens, and is not able to stop anything: a swipe that goes mostly sideways,
@@ -218,18 +218,13 @@ function createRoom(el) {
       set('hzl', has('live') && !phone.matches && !touch.matches && innerHeight >= 520);
       if (!on()) { track.style.transform = ''; return; }
       length = Math.max(0, track.scrollWidth - root.clientWidth);
-      bend = Math.min(innerHeight * 0.45, length / 2);
-      el.style.setProperty('--hh', `${length + innerHeight}px`);
+      pause = innerHeight * 0.42; /* a short stop between sideways and down: the text rests while the threads turn */
+      el.style.setProperty('--hh', `${length + pause + innerHeight}px`);
     },
-/* the way turns softly: the last steps sideways grow shorter while the page has already begun to move down */
-    walk(y) {
-      if (!on()) return;
-      const past = clamp(y - length + bend, 0, bend * 2);
-      const x = Math.min(y, length + bend) - past * past / (bend * 4 || 1);
-      track.style.transform = `translate3d(${-clamp(x, 0, length).toFixed(1)}px,0,0)`;
-    },
+    walk(y) { if (on()) track.style.transform = `translate3d(${-clamp(y, 0, length).toFixed(1)}px,0,0)`; },
+    turn: () => [length, pause],
     wide: on,
-    holds: (y) => on() && y <= length,
+    holds: (y) => on() && y <= length + pause,
   };
 }
 
@@ -439,23 +434,25 @@ if (thread) import('./threads.js').then(({ createThreads }) => {
   const place = (q) => { const r = $(q).getBoundingClientRect(); return { left: r.left - $('.tr').getBoundingClientRect().left, top: r.top + scrollY, width: r.width, height: r.height }; };
   const stops = (W, H) => {
     const over = place('.ov'), tools = place('.tb'), end = place('.con');
+    /* one thing at a time: the flower leaves with the page and is gone before the light comes, and is drawn again when it is dark */
     const down = (wide) => [
-      { y: over.top - H * 0.35, cx: W * (wide ? 0.79 : 0.86), cy: H * (wide ? 0.34 : 0.3), r: H * (wide ? 0.27 : 0.2), open: 0, ink: 0.3 },
-      { y: over.top + over.height * 0.45, cx: W * (wide ? 0.82 : 0.9), cy: H * 0.3, r: H * (wide ? 0.3 : 0.22), open: 0.1, ink: 0.2 },
-      { y: tools.top - H * 0.1, cx: W * 0.5, cy: H * 0.5, r: H * 0.4, open: 1, ink: 0.13 },
-      { y: end.top - H * 0.55, cx: W * 0.5, cy: H * 0.5, r: H * 0.4, open: 1, ink: 0.1 },
-      { y: end.top - H * 0.05, cx: W * (wide ? 0.87 : 0.9), cy: H * (wide ? 0.62 : 0.5), r: H * (wide ? 0.2 : 0.16), open: 0, ink: wide ? 0.22 : 0.12 },
+      { y: over.top - H * 0.42, cx: W * (wide ? 0.79 : 0.86), cy: H * (wide ? 0.42 : 0.34), r: H * (wide ? 0.27 : 0.19), open: 0, ink: 0.32, tilt: 1, pin: true },
+      { y: Math.max(over.top - H * 0.1, tools.top - H * 1.02), cx: W * (wide ? 0.79 : 0.86), cy: 0, r: H * (wide ? 0.27 : 0.19), open: 0, ink: 0 },
+      { y: end.top - H * 0.46, cx: W * (wide ? 0.87 : 0.9), cy: H * (wide ? 0.62 : 0.5), r: H * (wide ? 0.13 : 0.1), open: 0, ink: 0 },
+      { y: end.top - H * 0.04, cx: W * (wide ? 0.87 : 0.9), cy: H * (wide ? 0.62 : 0.5), r: H * (wide ? 0.2 : 0.16), open: 0, ink: wide ? 0.24 : 0.12 },
     ];
     if (room?.wide()) {
-      const story = place('.p2').left, me = place('.p4').left, film = place('.p3');
+      const story = place('.p2').left, me = place('.p4').left, film = place('.p3'), [stop, pause] = room.turn();
       return [
         { y: 0, cx: W * 0.133, cy: H * 0.66, r: Math.min(H * 0.2, W * 0.112), open: 0, ink: 0.5 },
         { y: W * 0.22, cx: W * 0.16, cy: H * 0.62, r: H * 0.27, open: 0, ink: 0.42 },
         { y: story - W * 0.25, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.2 },
         { y: me - W * 0.75, cx: W * 0.6, cy: H * 0.5, r: H * 0.42, open: 0.86, ink: 0.24 },
         { y: me - W * 0.1, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.13 },
-        { y: film.top - H * 0.85, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.15 },
-        { y: film.top + film.height * 0.5 - H * 0.5, cx: W * 0.59, cy: H * 0.5, r: H * 0.6, open: 0, ink: 0.34 },
+        { y: stop - H * 0.12, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.15 },
+        { y: stop + pause, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.24, tilt: 1 },
+        { y: film.top - H * 0.62, cx: W * 0.59, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.18, tilt: 1 },
+        { y: film.top + film.height * 0.5 - H * 0.5, cx: W * 0.59, cy: H * 0.5, r: H * 0.6, open: 0, ink: 0.34, tilt: 1 },
         ...down(true),
       ];
     }
