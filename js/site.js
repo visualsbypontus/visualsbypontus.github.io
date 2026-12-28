@@ -1,3 +1,5 @@
+import { clamp, ink, petals, ring, smooth, smoother } from './flower.js';
+
 const page = document.querySelector('.pg');
 const root = document.documentElement;
 const $ = (q, el = page) => el.querySelector(q);
@@ -7,12 +9,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = matchMedia('(max-width: 800px)');
 const touch = matchMedia('(hover: none)');
 
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-const smoother = (x) => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
 const has = (c) => page.classList.contains(c);
 const set = (c, on) => page.classList.toggle(c, on);
-const save = (area, key, value) => { try { window[area].setItem(key, value); } catch { /* private mode */ } };
 
 let paused = calm.matches;
 set('live', !calm.matches);
@@ -95,7 +93,7 @@ if (has('ldg')) intro($('.ldr canvas'), $('.reel video'));
 
 function intro(canvas, film) {
   const g = canvas.getContext('2d');
-  const RINGS = phone.matches ? 24 : 34, STEPS = 288, TAU = Math.PI * 2, TOP = -Math.PI / 2;
+  const RINGS = phone.matches ? 24 : 34, STEPS = 288;
   const DRAWN = 1.15, REST = 0.12, OPEN = 1, LATEST = 3; /* seconds */
   let W, H, D, began = 0, leaving = 0, frame = 0, ready = false;
 
@@ -113,33 +111,7 @@ function intro(canvas, film) {
   const still = new Image(); still.src = film.poster;
   Promise.allSettled([still.decode(), document.fonts.ready]).then(() => { ready = true; });
 
-  /* one ring: a circle in the middle that turns into six petals further out. Always a closed, curved line */
-  function ring(i, t, radius, turn) {
-    const k = i / (RINGS - 1), r = radius * (0.13 + 0.87 * k);
-    const depth = 0.23 * k ** 1.25 * (1 + 0.16 * Math.sin(t * 1.1 - k * 4));
-    const twist = turn + 0.62 * Math.sin(t * 0.62 - k * 3.1) * (1 - k * 0.55);
-    const at = (j) => {
-      const a = TOP + TAU * j / STEPS;
-      const q = r * (1 - depth + depth * 1.25 * (0.512 - 0.488 * Math.cos(6 * (a - twist))) ** 0.85);
-      return [q * Math.cos(a), q * Math.sin(a)];
-    };
-    let [x, y] = at(0); const [lx, ly] = at(STEPS - 1);
-    g.beginPath(); g.moveTo((lx + x) / 2, (ly + y) / 2);
-    for (let j = 1; j <= STEPS; j++) { const [nx, ny] = at(j); g.quadraticCurveTo(x, y, (x + nx) / 2, (y + ny) / 2); x = nx; y = ny; }
-    g.closePath();
-  }
-  /* while it is drawn, both ends of the line fade out to the same strength, so it never shows a gap or a seam */
-  function ink(part) {
-    if (part >= 1 || !g.createConicGradient) return '#fff';
-    const c = g.createConicGradient(TOP, 0, 0), head = part * 1.35;
-    const white = (a) => `rgba(255,255,255,${clamp(a)})`, ends = white((head - 1) / 0.35), peak = white(head / 0.35);
-    c.addColorStop(0, ends);
-    c.addColorStop(Math.min(0.25, head / 2), peak);
-    c.addColorStop(clamp(head - 0.3, Math.min(0.25, head / 2)), peak);
-    c.addColorStop(clamp(head), ends);
-    c.addColorStop(1, ends);
-    return c;
-  }
+  const trace = (i, t, radius, turn) => ring(g, petals(i / (RINGS - 1), radius, { breathe: t * 1.1, sway: t * 0.62, turn }), STEPS);
   function draw(now) {
     began ||= now;
     const t = (now - began) / 1000;
@@ -153,7 +125,7 @@ function intro(canvas, film) {
     g.translate(W / 2, H * 0.47);
     if (z > 0) {
       g.globalCompositeOperation = 'destination-out';
-      ring(RINGS - 1, t, far * z + base * 0.13 * Math.min(1, x * 6), turn); g.fill();
+      trace(RINGS - 1, t, far * z + base * 0.13 * Math.min(1, x * 6), turn); g.fill();
       g.globalCompositeOperation = 'source-over';
     }
     g.lineWidth = phone.matches ? 1 : 1.15; g.lineJoin = 'round';
@@ -162,8 +134,8 @@ function intro(canvas, film) {
       if (part <= 0) continue;
       const wave = 0.5 + 0.5 * Math.sin(t * 1.9 - k * 7.5);
       g.globalAlpha = (0.3 + 0.7 * wave * wave) * (1 - z) ** 2;
-      g.strokeStyle = ink(part);
-      ring(i, t, z ? (base + far * z * (1 + 0.12 * k)) * (1 + 0.6 * z) : base, turn);
+      g.strokeStyle = ink(g, part);
+      trace(i, t, z ? (base + far * z * (1 + 0.12 * k)) * (1 + 0.6 * z) : base, turn);
       g.stroke();
     }
     if (x < 1) frame = requestAnimationFrame(draw); else end();
@@ -246,7 +218,6 @@ const nav = $('.nav'), logo = $('.hd'), ground = $('.gnd'), [edge, beyond] = gro
 const lines = $$('.st').map((el) => ({ el, words: null }));
 const parts = $$('.s').map((el) => ({ el, light: el.classList.contains('w') }));
 const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
-const controls = $$('.s.k .cr').map((el) => ({ el }));
 let queued = 0, lastY = 0, lastTime = 0, lastTone = -1, lastLogo = -1;
 
 /* everything is measured here, once, and again only when the page changes its size. Scrolling itself measures nothing */
@@ -260,7 +231,7 @@ function measure() {
   size.screen = ground.offsetHeight - 240 || innerHeight; /* the whole screen, the same whether a phone's address bar is there or not */
   size.end = root.scrollHeight - innerHeight;
   size.logo = logo && place(logo);
-  for (const p of [...parts, ...lines, ...controls]) Object.assign(p, place(p.el));
+  for (const p of [...parts, ...lines]) Object.assign(p, place(p.el));
   for (const l of lines) l.words = $$('i', l.el).filter((w) => w.offsetParent);
   const travel = size.screen * (phone.matches || touch.matches ? 0.62 : 0.5); /* how far you scroll while the edge crosses the screen */
   seams.forEach((seam, i) => {
@@ -306,10 +277,8 @@ function paintGround(y, now) {
   edge.style.transform = `translate3d(0,${(top + 120).toFixed(1)}px,0) scaleY(${(tall / 200).toFixed(4)})`;
   /* overlaps the end of the edge, where it is already solid, so no line can show between them */
   beyond.style.transform = `translate3d(0,${(top + 120 + tall * 0.96).toFixed(1)}px,0)`;
-  const toneAt = (p) => { const mix = smoother((p - top) / tall); return light ? 1 - mix : mix; };
-  /* the buttons under a film stay readable while the ground changes behind them */
-  for (const c of controls) c.el.classList.toggle('ink', toneAt(c.top - y + c.height / 2) > 0.45);
-  return toneAt(30);
+  const behindMenu = smoother((30 - top) / tall);
+  return light ? 1 - behindMenu : behindMenu;
 }
 
 function update(now = performance.now()) {
@@ -389,11 +358,12 @@ async function copyAddress(button) {
 
 let viewer = null;
 const actions = {
-  '.lg [data-l]': (b) => { setLanguage(b.dataset.l); save('localStorage', 'vbp-sprak', b.dataset.l); measure(); },
+  '.lg [data-l]': (b) => { setLanguage(b.dataset.l); try { localStorage.setItem('vbp-sprak', b.dataset.l); } catch { /* private mode */ } measure(); },
   '.mb': () => setMenu(!has('open')),
   '.mn a': () => setMenu(false),
   '[data-toggle]': () => setPaused(!paused),
   '.snd': toggleSound,
+  '.snd-film': () => toggleSound($('.snd')), /* the film itself answers too */
   '.pks [data-i]': pickColour,
   '[data-copy]': copyAddress,
   '[data-turn]': (b) => viewer?.turn(+b.dataset.turn),
@@ -428,61 +398,49 @@ const tellTime = () => $$('.clk').forEach((e) => { e.textContent = time.format(n
 tellTime();
 setInterval(tellTime, 30000);
 
-/* the threads behind the about page: where the flower rests, and where it lets go */
+/* the threads behind the about page */
 const thread = $('.thr');
 if (thread) import('./threads.js').then(({ createThreads }) => {
-  const place = (q) => { const r = $(q).getBoundingClientRect(); return { left: r.left - $('.tr').getBoundingClientRect().left, top: r.top + scrollY, width: r.width, height: r.height }; };
-  const stops = (W, H) => {
-    const over = place('.ov'), tools = place('.tb'), end = place('.con');
-    /* one thing at a time: the flower leaves with the page and is gone before the light comes, and is drawn again when it is dark */
-    const down = (wide) => [
-      { y: over.top - H * 0.42, cx: W * (wide ? 0.79 : 0.86), cy: H * (wide ? 0.42 : 0.34), r: H * (wide ? 0.27 : 0.19), open: 0, ink: 0.32, tilt: 1, pin: true },
-      { y: Math.max(over.top - H * 0.1, tools.top - H * 1.02), cx: W * (wide ? 0.79 : 0.86), cy: 0, r: H * (wide ? 0.27 : 0.19), open: 0, ink: 0 },
-      { y: end.top - H * 0.46, cx: W * (wide ? 0.87 : 0.9), cy: H * (wide ? 0.62 : 0.5), r: H * (wide ? 0.13 : 0.1), open: 0, ink: 0 },
-      { y: end.top - H * 0.04, cx: W * (wide ? 0.87 : 0.9), cy: H * (wide ? 0.62 : 0.5), r: H * (wide ? 0.2 : 0.16), open: 0, ink: wide ? 0.24 : 0.12 },
-    ];
-    if (room?.wide()) {
-      const story = place('.p2').left, me = place('.p4').left, film = place('.p3'), [stop, pause] = room.turn();
-      return [
-        { y: 0, cx: W * 0.133, cy: H * 0.66, r: Math.min(H * 0.2, W * 0.112), open: 0, ink: 0.5 },
-        { y: W * 0.22, cx: W * 0.16, cy: H * 0.62, r: H * 0.27, open: 0, ink: 0.42 },
-        { y: story - W * 0.25, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.2 },
-        { y: me - W * 0.75, cx: W * 0.6, cy: H * 0.5, r: H * 0.42, open: 0.86, ink: 0.24 },
-        { y: me - W * 0.1, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.13 },
-        { y: stop - H * 0.12, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.15 },
-        { y: stop + pause, cx: W * 0.5, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.24, tilt: 1 },
-        { y: film.top - H * 0.62, cx: W * 0.59, cy: H * 0.5, r: H * 0.5, open: 1, ink: 0.18, tilt: 1 },
-        { y: film.top + film.height * 0.5 - H * 0.5, cx: W * 0.59, cy: H * 0.5, r: H * 0.6, open: 0, ink: 0.34, tilt: 1 },
-        ...down(true),
-      ];
-    }
-    const story = place('.p2'), me = place('.p4'), film = place('.p3');
-    return [
-      { y: 0, cx: W * 0.84, cy: H * 0.2, r: W * 0.2, open: 0, ink: 0.4 },
-      { y: story.top - H * 0.75, cx: W * 0.8, cy: H * 0.3, r: W * 0.4, open: 0, ink: 0.3 },
-      { y: story.top - H * 0.15, cx: W * 0.5, cy: H * 0.5, r: W * 0.6, open: 1, ink: 0.15 },
-      { y: me.top - H * 0.6, cx: W * 0.8, cy: H * 0.4, r: W * 0.55, open: 0.6, ink: 0.24 },
-      { y: me.top, cx: W * 0.5, cy: H * 0.5, r: W * 0.6, open: 1, ink: 0.13 },
-      { y: film.top - H * 0.9, cx: W * 0.5, cy: H * 0.5, r: W * 0.6, open: 1, ink: 0.14 },
-      { y: film.top - H * 0.32, cx: W * 0.5, cy: H * 0.52, r: W * 0.62, open: 0, ink: 0.34 },
-      ...down(false),
-    ];
-  };
-  threads = createThreads(thread, { stops, tone: () => lastTone, isStill: () => paused });
+  threads = createThreads(thread, { room, tone: () => lastTone, isStill: () => paused });
 });
 
+/* The 3D model. Its file is fetched as soon as the page itself has loaded, long before anyone gets there, and the flower
+   shows how far it has come. It is built when it is getting close */
 const model = $('#w3d');
-if (model) {
-  const code = new Promise((ok) => {
-    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 600));
-    const get = () => idle(() => ok(import('./viewer.js')));
-    if (document.readyState === 'complete') get(); else addEventListener('load', get);
+if (model) prepareModel(model.closest('.d3'));
+
+async function prepareModel(host) {
+  const { createWaiting } = await import('./waiting.js');
+  const waiting = createWaiting(host, { isStill: () => paused });
+  const loaded = document.readyState === 'complete' ? null : new Promise((ok) => addEventListener('load', ok, { once: true }));
+  const near = new Promise((ok) => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); ok(); } }, { rootMargin: '2000px 0px' });
+    io.observe(host);
   });
-  const near = new IntersectionObserver(async ([e]) => {
-    if (!e.isIntersecting) return;
-    near.disconnect();
+  await (navigator.connection?.saveData ? near : loaded);
+  try {
+    const code = import('./viewer.js');
+    const file = await fetchModel((phone.matches && model.dataset.small) || model.dataset.src, (x) => waiting.progress(x * 0.86));
+    await near;
     const { createViewer } = await code;
-    viewer = createViewer(model, { calm, isPaused: () => paused, isSwedish: () => page.dataset.l === 'sv' });
-  }, { rootMargin: '2000px 0px' });
-  near.observe(model);
+    viewer = await createViewer(model, file, { calm, isPaused: () => paused, progress: waiting.progress });
+    waiting.done();
+    viewer.enter(calm.matches ? null : waiting.opened);
+  } catch (error) {
+    console.warn('3D model not available, keeping the still.', error);
+    waiting.fail();
+    host.classList.add('failed');
+  }
+}
+async function fetchModel(src, progress) {
+  const answer = await fetch(src, { priority: 'low' });
+  if (!answer.ok) throw new Error(`${answer.status} ${src}`);
+  const total = +answer.headers.get('content-length') || 9e6, pieces = [];
+  let got = 0;
+  for (const reader = answer.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    pieces.push(value); got += value.length; progress(Math.min(1, got / total));
+  }
+  return new Blob(pieces).arrayBuffer();
 }

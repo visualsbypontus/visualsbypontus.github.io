@@ -259,12 +259,6 @@ button.ul::after {
 .gnd.w b {
   background: #060606;
 }
-.cr {
-  transition: color .25s ease;
-}
-.live .cr.ink {
-  color: var(--k);
-}
 .mk {
   flex: none;
   width: 1.32em;
@@ -1497,6 +1491,43 @@ button.ul::after {
   margin-top: 6px;
   padding-inline: var(--m);
 }
+.fu:not(.wh1) {
+  padding-bottom: 62px;
+}
+.fu:not(.wh1) .cr {
+  gap: clamp(16px, 2vw, 32px);
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: -104px;
+  min-height: 104px;
+  align-items: flex-end;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  background: linear-gradient(rgba(6, 6, 6, 0), rgba(6, 6, 6, .5));
+  pointer-events: none;
+}
+.fu .cr button {
+  pointer-events: auto;
+}
+.fu .snd {
+  min-height: 48px;
+  padding: 0 22px 0 18px;
+  border-radius: 99px;
+  background: #fff;
+  color: #060606;
+  font-weight: 500;
+  transition: background .3s ease, color .3s ease;
+}
+.fu .snd.on {
+  background: rgba(6, 6, 6, .55);
+  color: #fff;
+}
+.snd-film {
+  cursor: pointer;
+}
+.cr:has(.snd) {
+  justify-content: flex-end;
+}
 .cr button {
   min-height: 44px;
   display: inline-flex;
@@ -1700,7 +1731,58 @@ button.ul::after {
   gap: 26px;
   white-space: nowrap;
 }
-#m3n:empty {
+.no {
+  display: none;
+}
+.failed .no {
+  display: block;
+}
+.failed [data-turn] {
+  display: none;
+}
+.wait {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wait canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(150%, 1500px);
+  aspect-ratio: 1;
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.wait p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  text-align: center;
+  transition: opacity .4s ease;
+}
+.wait b {
+  font-weight: inherit;
+  display: inline-block;
+  min-width: 1.9em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.wait span span {
+  white-space: nowrap;
+}
+.d3.open .wait p {
+  opacity: 0;
+}
+.live .d3:not(.open):not(.failed) .po {
+  opacity: .3;
+}
+.pg:not(.live) .wait {
   display: none;
 }
 .nx {
@@ -2173,7 +2255,7 @@ button.ul::after {
     flex-wrap: wrap;
     gap: 0 26px;
   }
-  #m3n {
+  .no {
     flex-basis: 100%;
     white-space: normal;
   }
