@@ -1680,6 +1680,7 @@ button.ul::after {
 }
 .dv {
   position: relative;
+  background: #060606;
   overflow: hidden;
   aspect-ratio: 16/9;
   -webkit-mask-image:
@@ -1708,6 +1709,47 @@ button.ul::after {
 }
 .dt.in .dz {
   transform: translate(calc(var(--x) * -.14), calc(var(--y) * -.14)) scale(1.14);
+}
+.dz video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.5s var(--ez);
+}
+.dz::after {
+  content: "";
+  position: absolute;
+  inset: 0 -2px 0 0;
+  border-right: 1px solid #fff;
+  transform: translateX(-100%);
+  transition: transform 1.5s var(--ez);
+  pointer-events: none;
+}
+.mesh .dz video {
+  clip-path: inset(0);
+}
+.mesh .dz::after {
+  transform: none;
+}
+.dot {
+  transition: opacity .3s ease 1.2s, visibility 0s 1.2s;
+}
+.mesh .dot {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility 0s .3s;
+}
+.pkm {
+  margin-left: -12px;
+}
+.dn {
+  transition: opacity .3s ease;
+}
+.mesh .dn {
+  opacity: 0;
+  visibility: hidden;
 }
 .dot {
   position: absolute;
@@ -2379,6 +2421,10 @@ button.ul::after {
     inset: 0 auto;
     width: 199.1vw;
     margin-left: -61.9vw;
+  }
+  .dt.mesh .dz {
+    transform: translate(16.9%, 15%) scale(.7);
+    transition-delay: .8s;
   }
   .dp {
     position: static;

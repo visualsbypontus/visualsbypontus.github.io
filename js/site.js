@@ -362,6 +362,28 @@ function nextPart(button) {
   const section = button.closest('.dt'), dots = $$('.dot', section);
   showPart(section, (dots.findIndex((d) => d.getAttribute('aria-pressed') === 'true') + 1) % dots.length);
 }
+/* the wireframe film starts in the very pose of the render, so the line can sweep one over into the other */
+const mesh = $('.dt video');
+function showMesh(button) {
+  const section = button.closest('.dt'), on = button.dataset.mesh === '1';
+  if (on === section.classList.contains('mesh')) return;
+  $$('[data-mesh]', section).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  section.classList.toggle('mesh', on);
+  section.classList.remove('in');
+  const part = on ? -1 : $$('.dot', section).findIndex((d) => d.getAttribute('aria-pressed') === 'true');
+  $$('.dl > *', section).forEach((t, k) => t.classList.toggle('on', on ? t.matches('.dm') : k === part));
+  clearTimeout(showMesh.later);
+  showMesh.later = setTimeout(() => { if (on) runMesh(); else { mesh.pause(); mesh.currentTime = 0; } }, on ? 1300 : 1600);
+}
+function runMesh() {
+  if (!mesh) return;
+  if (mesh.seen && !calm.matches && mesh.closest('.mesh')) mesh.play().catch(() => {}); else mesh.pause();
+}
+if (mesh) new IntersectionObserver(([e]) => {
+  mesh.seen = e.isIntersecting;
+  if (mesh.seen) mesh.preload = 'auto';
+  runMesh();
+}, { threshold: 0.15 }).observe(mesh.closest('.dt'));
 async function copyAddress(button) {
   try {
     await navigator.clipboard.writeText(button.dataset.copy);
@@ -381,6 +403,7 @@ const actions = {
   '.pks [data-i]': pickColour,
   '.dot': (b) => showPart(b.closest('.dt'), +b.dataset.part),
   '[data-next]': nextPart,
+  '[data-mesh]': showMesh,
   '[data-copy]': copyAddress,
   '[data-turn]': (b) => viewer?.turn(+b.dataset.turn),
   'a[data-in]': stepIn,
