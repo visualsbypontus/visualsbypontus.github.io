@@ -962,7 +962,7 @@ button.ul::after {
   z-index: 2;
   clip-path: polygon(12vw -3.5vw, 36vw -3.5vw, 36vw 26.5vw, 12vw 26.5vw);
   opacity: 0;
-  transition: opacity .5s .35s ease;
+  transition: opacity .22s .04s ease;
 }
 .dx:has(.fr.on) .on1,
 .pg:not(.live) .on1 {
