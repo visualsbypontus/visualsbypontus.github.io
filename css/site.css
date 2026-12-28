@@ -1678,8 +1678,23 @@ button.ul::after {
 .dt + .fg {
   padding-top: var(--sp);
 }
-.fa:has(+ .dt) {
-  padding-bottom: calc(var(--sp) + 20svh);
+.lng {
+  padding-block: calc(var(--sp) + 10svh) calc(var(--sp) + 36svh);
+}
+.lng > div {
+  position: sticky;
+  top: 12svh;
+}
+.lng::after {
+  content: "";
+  display: block;
+  height: 40svh;
+}
+.dt {
+  padding-bottom: 12svh;
+}
+.dt + .fg {
+  padding-bottom: calc(var(--sp) + 24svh);
 }
 .dv {
   position: relative;
@@ -2428,6 +2443,12 @@ button.ul::after {
   .dt.mesh .dz {
     transform: translate(16.9%, 15%) scale(.7);
     transition-delay: .8s;
+  }
+  .dt {
+    padding-bottom: 30svh;
+  }
+  .lng > div {
+    top: 84px;
   }
   .dp {
     position: static;

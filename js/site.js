@@ -217,6 +217,9 @@ if (photos.length) {
 const nav = $('.nav'), logo = $('.hd'), ground = $('.gnd'), [edge, beyond] = ground.children;
 const lines = $$('.st').map((el) => ({ el, words: null }));
 const parts = $$('.s').map((el) => ({ el, light: el.classList.contains('w') }));
+/* the page of the camera takes its time: a dark part waits for the text above it, and arrives early where pictures lead up to it */
+const slow = !!$('.dt');
+const PACE = slow ? [['.dt', 0.95, 0.1], ['.d3', 1.2, 0.3]] : [];
 const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
 let queued = 0, lastY = 0, lastTime = 0, lastTone = -1, lastLogo = -1;
 
@@ -236,9 +239,12 @@ function measure() {
   const travel = size.screen * (phone.matches || touch.matches ? 0.62 : 0.5); /* how far you scroll while the edge crosses the screen */
   seams.forEach((seam, i) => {
     const next = seams[i + 1];
-    seam.late = seam.el.matches('.dt'); /* the text above it gets to leave before the dark arrives */
-    seam.first = Math.min(size.screen * (seam.late ? 0.6 : 1), seam.top);
-    seam.last = Math.max(seam.first - Math.min(travel, next ? (next.top - seam.top) * 0.95 : travel), seam.first * 0.25, Math.min(seam.first - 1, seam.top - size.end));
+    /* where on the screen a new part stands when its colour starts to come, and when it is all there */
+    const pace = PACE.find(([part]) => seam.el.matches(part)) || (slow ? ['', 1, 0.2] : null);
+    seam.first = Math.min(size.screen * (pace?.[1] ?? 1), seam.top);
+    seam.late = !!pace && pace[1] < 1;
+    const way = pace ? seam.first - size.screen * pace[2] : travel;
+    seam.last = Math.max(seam.first - Math.min(way, next ? (next.top - seam.top) * 0.95 : way), pace ? -Infinity : seam.first * 0.25, Math.min(seam.first - 1, seam.top - size.end));
   });
   threads?.measure();
   queue();
