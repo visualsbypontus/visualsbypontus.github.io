@@ -28,6 +28,9 @@
 *::after {
   box-sizing: border-box;
 }
+:root {
+  color-scheme: light only;
+}
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -175,86 +178,134 @@ button.ul::after {
   background: var(--w0);
   color: var(--k);
 }
-.live .s {
-  background: none;
+.s.w + .s.w {
+  margin-top: -1px;
+  padding-top: 1px;
 }
-.gnd {
+.eu,
+.en {
   display: none;
-  position: fixed;
+}
+.live .eu,
+.live .en {
+  display: block;
+  visibility: hidden;
+  position: absolute;
+  z-index: 3;
   left: 0;
   right: 0;
-  top: -12vh;
-  height: calc(100lvh + 24vh);
+  height: 120vh;
   overflow: hidden;
   pointer-events: none;
-  background: #060606;
 }
-.live .gnd {
-  display: block;
+.live .eu {
+  bottom: calc(100% - 1px);
 }
-.gnd.w {
-  background: #fff;
+.live .en {
+  top: 0;
 }
-.gnd i {
+.live .eu.a,
+.live .en.a {
+  visibility: visible;
+}
+.eu > i,
+.en > i {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 100px;
   transform-origin: 0 0;
   will-change: transform;
+}
+.eu > i {
+  height: 260vh;
+}
+.en > i {
+  height: 240vh;
+}
+.w > .eu > i {
   background:
     linear-gradient(
-      rgba(255, 255, 255, 0.000) 0.0%,
-      rgba(255, 255, 255, 0.002) 6.2%,
-      rgba(255, 255, 255, 0.016) 12.5%,
-      rgba(255, 255, 255, 0.049) 18.8%,
-      rgba(255, 255, 255, 0.104) 25.0%,
-      rgba(255, 255, 255, 0.180) 31.2%,
-      rgba(255, 255, 255, 0.275) 37.5%,
-      rgba(255, 255, 255, 0.384) 43.8%,
-      rgba(255, 255, 255, 0.500) 50.0%,
-      rgba(255, 255, 255, 0.616) 56.2%,
-      rgba(255, 255, 255, 0.725) 62.5%,
-      rgba(255, 255, 255, 0.820) 68.8%,
-      rgba(255, 255, 255, 0.896) 75.0%,
-      rgba(255, 255, 255, 0.951) 81.2%,
-      rgba(255, 255, 255, 0.984) 87.5%,
-      rgba(255, 255, 255, 0.998) 93.8%,
-      rgba(255, 255, 255, 1.000) 100.0%);
+      rgba(255, 255, 255, 0.000) 0.00%,
+      rgba(255, 255, 255, 0.002) 1.63%,
+      rgba(255, 255, 255, 0.016) 3.27%,
+      rgba(255, 255, 255, 0.049) 4.90%,
+      rgba(255, 255, 255, 0.104) 6.54%,
+      rgba(255, 255, 255, 0.180) 8.17%,
+      rgba(255, 255, 255, 0.275) 9.81%,
+      rgba(255, 255, 255, 0.384) 11.44%,
+      rgba(255, 255, 255, 0.500) 13.08%,
+      rgba(255, 255, 255, 0.616) 14.71%,
+      rgba(255, 255, 255, 0.725) 16.35%,
+      rgba(255, 255, 255, 0.820) 17.98%,
+      rgba(255, 255, 255, 0.896) 19.62%,
+      rgba(255, 255, 255, 0.951) 21.25%,
+      rgba(255, 255, 255, 0.984) 22.88%,
+      rgba(255, 255, 255, 0.998) 24.52%,
+      rgba(255, 255, 255, 1.000) 26.15%);
 }
-.gnd b {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 100%;
-  will-change: transform;
-  background: #fff;
-}
-.gnd.w i {
+.k > .eu > i {
   background:
     linear-gradient(
-      rgba(6, 6, 6, 0.000) 0.0%,
-      rgba(6, 6, 6, 0.002) 6.2%,
-      rgba(6, 6, 6, 0.016) 12.5%,
-      rgba(6, 6, 6, 0.049) 18.8%,
-      rgba(6, 6, 6, 0.104) 25.0%,
-      rgba(6, 6, 6, 0.180) 31.2%,
-      rgba(6, 6, 6, 0.275) 37.5%,
-      rgba(6, 6, 6, 0.384) 43.8%,
-      rgba(6, 6, 6, 0.500) 50.0%,
-      rgba(6, 6, 6, 0.616) 56.2%,
-      rgba(6, 6, 6, 0.725) 62.5%,
-      rgba(6, 6, 6, 0.820) 68.8%,
-      rgba(6, 6, 6, 0.896) 75.0%,
-      rgba(6, 6, 6, 0.951) 81.2%,
-      rgba(6, 6, 6, 0.984) 87.5%,
-      rgba(6, 6, 6, 0.998) 93.8%,
-      rgba(6, 6, 6, 1.000) 100.0%);
+      rgba(6, 6, 6, 0.000) 0.00%,
+      rgba(6, 6, 6, 0.002) 1.63%,
+      rgba(6, 6, 6, 0.016) 3.27%,
+      rgba(6, 6, 6, 0.049) 4.90%,
+      rgba(6, 6, 6, 0.104) 6.54%,
+      rgba(6, 6, 6, 0.180) 8.17%,
+      rgba(6, 6, 6, 0.275) 9.81%,
+      rgba(6, 6, 6, 0.384) 11.44%,
+      rgba(6, 6, 6, 0.500) 13.08%,
+      rgba(6, 6, 6, 0.616) 14.71%,
+      rgba(6, 6, 6, 0.725) 16.35%,
+      rgba(6, 6, 6, 0.820) 17.98%,
+      rgba(6, 6, 6, 0.896) 19.62%,
+      rgba(6, 6, 6, 0.951) 21.25%,
+      rgba(6, 6, 6, 0.984) 22.88%,
+      rgba(6, 6, 6, 0.998) 24.52%,
+      rgba(6, 6, 6, 1.000) 26.15%);
 }
-.gnd.w b {
-  background: #060606;
+.w > .en > i {
+  background:
+    linear-gradient(
+      rgba(6, 6, 6, 1.000) 71.67%,
+      rgba(6, 6, 6, 0.998) 73.44%,
+      rgba(6, 6, 6, 0.984) 75.21%,
+      rgba(6, 6, 6, 0.951) 76.98%,
+      rgba(6, 6, 6, 0.896) 78.75%,
+      rgba(6, 6, 6, 0.820) 80.52%,
+      rgba(6, 6, 6, 0.725) 82.29%,
+      rgba(6, 6, 6, 0.616) 84.06%,
+      rgba(6, 6, 6, 0.500) 85.83%,
+      rgba(6, 6, 6, 0.384) 87.60%,
+      rgba(6, 6, 6, 0.275) 89.38%,
+      rgba(6, 6, 6, 0.180) 91.15%,
+      rgba(6, 6, 6, 0.104) 92.92%,
+      rgba(6, 6, 6, 0.049) 94.69%,
+      rgba(6, 6, 6, 0.016) 96.46%,
+      rgba(6, 6, 6, 0.002) 98.23%,
+      rgba(6, 6, 6, 0.000) 100.00%);
+}
+.k > .en > i {
+  background:
+    linear-gradient(
+      rgba(255, 255, 255, 1.000) 71.67%,
+      rgba(255, 255, 255, 0.998) 73.44%,
+      rgba(255, 255, 255, 0.984) 75.21%,
+      rgba(255, 255, 255, 0.951) 76.98%,
+      rgba(255, 255, 255, 0.896) 78.75%,
+      rgba(255, 255, 255, 0.820) 80.52%,
+      rgba(255, 255, 255, 0.725) 82.29%,
+      rgba(255, 255, 255, 0.616) 84.06%,
+      rgba(255, 255, 255, 0.500) 85.83%,
+      rgba(255, 255, 255, 0.384) 87.60%,
+      rgba(255, 255, 255, 0.275) 89.38%,
+      rgba(255, 255, 255, 0.180) 91.15%,
+      rgba(255, 255, 255, 0.104) 92.92%,
+      rgba(255, 255, 255, 0.049) 94.69%,
+      rgba(255, 255, 255, 0.016) 96.46%,
+      rgba(255, 255, 255, 0.002) 98.23%,
+      rgba(255, 255, 255, 0.000) 100.00%);
 }
 .nav {
   position: fixed;
@@ -933,22 +984,11 @@ button.ul::after {
   letter-spacing: -.065em;
   line-height: .88;
   text-align: center;
-  color: var(--k);
-}
-.dx .on1 {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
   color: #FFFFFF;
-  clip-path: polygon(12vw -3.5vw, 36vw -3.5vw, 36vw 26.5vw, 12vw 26.5vw);
-  opacity: 0;
-  transition: opacity .5s .35s ease;
-}
-.dx:has(.fr.on) .on1,
-.pg:not(.live) .on1 {
-  opacity: 1;
+  mix-blend-mode: difference;
 }
 .dx {
+  background: #FFFFFF;
   padding-bottom: 2.6vw;
 }
 .sk .ls {
@@ -1384,12 +1424,6 @@ button.ul::after {
   margin-top: 6px;
   padding-inline: var(--m);
 }
-.cr {
-  transition: color .25s ease;
-}
-.live .cr.ink {
-  color: var(--k);
-}
 .cr button {
   min-height: 44px;
   display: inline-flex;
@@ -1817,9 +1851,6 @@ button.ul::after {
     left: 0;
     top: -12vw;
     width: 52vw;
-  }
-  .dx .on1 {
-    clip-path: polygon(0 -12vw, 52vw -12vw, 52vw 53vw, 0 53vw);
   }
   .dx h2 {
     font-size: 16.4vw;
