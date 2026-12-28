@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://visualsbypontus.github.io/sitemap.xml
