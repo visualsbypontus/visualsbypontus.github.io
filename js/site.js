@@ -179,6 +179,38 @@ function intro(canvas, film) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && has('ldg')) end(); });
 }
 
+/* ---------- a calm scroll for wheel and trackpad ---------- */
+
+/* a little shorter than the browser's own, and it settles softly instead of stopping. Phones, keys and the scroll bar are left alone */
+const calmScroll = (() => {
+  const PACE = 0.82, SETTLE = 105; /* share of the distance, and milliseconds */
+  let goal = 0, now = 0, last = 0, frame = 0;
+  const end = () => root.scrollHeight - innerHeight;
+  const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+  function step(time) {
+    if (Math.abs(scrollY - now) > 3) { frame = 0; return; } /* something else has moved the page: let it */
+    now += (goal - now) * (1 - Math.exp(-clamp(time - last, 4, 50) / SETTLE));
+    last = time;
+    const there = Math.abs(goal - now) < 0.4;
+    if (there) now = goal;
+    scrollTo({ top: now, behavior: 'instant' });
+    now = Math.abs(scrollY - now) < 1.5 ? now : scrollY;
+    frame = there ? 0 : requestAnimationFrame(step);
+  }
+  function by(delta, max = end()) {
+    if (!frame) { now = goal = scrollY; last = performance.now(); frame = requestAnimationFrame(step); }
+    goal = clamp(goal + delta * PACE, 0, max);
+  }
+  addEventListener('wheel', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !has('live') || has('glide') || has('open') || has('ldg')) return;
+    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    by(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode ? innerHeight : 1));
+  }, { passive: false });
+  ['pointerdown', 'keydown'].forEach((n) => addEventListener(n, stop));
+  return { by };
+})();
+
 /* ---------- about: a room you walk through sideways ---------- */
 
 const room = createRoom($('.hz'));
@@ -191,29 +223,21 @@ function createRoom(el) {
 
   /* Two fingers on a trackpad, any direction: the room follows whichever way they mostly move. The first move of a
      gesture decides, so it never changes its mind half way. A gesture that began in the room is carried out of it too */
-  let axis = '', since = 0, goal = 0, frame = 0;
-  const step = () => {
-    const left = goal - scrollY;
-    frame = Math.abs(left) < 1 ? 0 : requestAnimationFrame(step);
-    scrollTo({ top: frame ? scrollY + (left > 0 ? Math.ceil : Math.floor)(left * 0.38) : goal, behavior: 'instant' });
-  };
-  const go = (d, max) => { goal = clamp((frame ? goal : scrollY) + d, 0, max); frame ||= requestAnimationFrame(step); };
+  let axis = '', since = 0;
   addEventListener('wheel', (e) => {
     if (!on() || e.ctrlKey || has('open')) return;
     const x = Math.abs(e.deltaX), y = Math.abs(e.deltaY);
     if (e.timeStamp - since > 180) axis = '';
     since = e.timeStamp;
     if (!axis) { if (scrollY > length + rest) axis = 'page'; else if (x + y >= 2) axis = x > y ? 'x' : 'y'; }
-    if (axis === 'page') return;
+    if (axis !== 'x') return; /* up and down is the calm scroll's */
     e.preventDefault();
-    const unit = e.deltaMode ? 16 : 1;
-    if (axis === 'x') go(e.deltaX * unit, Math.max(length, Math.min(scrollY, length + rest)));
-    else go((y ? e.deltaY : 0) * unit, root.scrollHeight - innerHeight);
-  }, { passive: false });
+    calmScroll.by(e.deltaX * (e.deltaMode ? 16 : 1), Math.max(length, Math.min(scrollY, length + rest)));
+  }, { passive: false, capture: true }); /* before the calm scroll */
   /* a finger on a touch screen: up and down is the browser's own, sideways is ours */
   let held = null;
   view.addEventListener('pointerdown', (e) => { held = on() && e.pointerType === 'touch' ? e.clientX : null; });
-  view.addEventListener('pointermove', (e) => { if (held === null) return; go((held - e.clientX) * 1.4, length); held = e.clientX; });
+  view.addEventListener('pointermove', (e) => { if (held === null) return; calmScroll.by((held - e.clientX) * 1.6, length); held = e.clientX; });
   ['pointerup', 'pointercancel'].forEach((n) => view.addEventListener(n, () => { held = null; }));
   document.addEventListener('keydown', (e) => {
     const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -302,21 +326,23 @@ function placeEdges(h, y) {
    "at" counts the seams: 1.3 means the first is done and the second has come 30 % of the way. It glides after the scroll */
 const ground = $('.gnd'), [edge, beyond] = ground.children, controls = $$('.s.k .cr');
 const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
+const TRAVEL = 0.62; /* in screens: how far you scroll while the edge crosses the screen */
 let at = -1, lastTime = 0;
 
 function paintGround(y, now) {
   /* the height of the whole screen, the same whether the address bar is there or not */
   const h = ground.offsetHeight - 240, end = root.scrollHeight - innerHeight;
+  const tops = seams.map((seam) => seam.el.getBoundingClientRect().top);
   let goal = 0;
-  for (const seam of seams) {
-    const top = seam.el.getBoundingClientRect().top;
+  seams.forEach((seam, n) => {
+    const top = tops[n], room = n + 1 < tops.length ? (tops[n + 1] - top) * 0.95 : h;
     seam.first = Math.min(h, top + y);
-    const last = Math.max(seam.first - h * 0.42, seam.first * 0.35, Math.min(seam.first - 1, top + y - end));
+    const last = Math.max(seam.first - Math.min(h * TRAVEL, room), seam.first * 0.25, Math.min(seam.first - 1, top + y - end));
     goal += clamp((seam.first - top) / (seam.first - last));
-  }
+  });
   const gap = Math.abs(goal - at), dt = clamp(now - lastTime, 4, 50);
   lastTime = now;
-  at = at < 0 || gap < 0.002 || gap > 1.5 ? goal : at + (goal - at) * (1 - Math.exp(-dt / 60));
+  at = at < 0 || gap < 0.002 || gap > 1.5 ? goal : at + (goal - at) * (1 - Math.exp(-dt / 85));
   if (at !== goal) queue();
 
   const i = Math.min(Math.floor(at), seams.length - 1), light = i < 0 ? !!parts[0].light : !seams[i].light;
