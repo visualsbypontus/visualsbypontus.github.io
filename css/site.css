@@ -1678,6 +1678,9 @@ button.ul::after {
 .dt + .fg {
   padding-top: var(--sp);
 }
+.fa:has(+ .dt) {
+  padding-bottom: calc(var(--sp) + 20svh);
+}
 .dv {
   position: relative;
   background: #060606;

@@ -236,7 +236,8 @@ function measure() {
   const travel = size.screen * (phone.matches || touch.matches ? 0.62 : 0.5); /* how far you scroll while the edge crosses the screen */
   seams.forEach((seam, i) => {
     const next = seams[i + 1];
-    seam.first = Math.min(size.screen, seam.top);
+    seam.late = seam.el.matches('.dt'); /* the text above it gets to leave before the dark arrives */
+    seam.first = Math.min(size.screen * (seam.late ? 0.6 : 1), seam.top);
     seam.last = Math.max(seam.first - Math.min(travel, next ? (next.top - seam.top) * 0.95 : travel), seam.first * 0.25, Math.min(seam.first - 1, seam.top - size.end));
   });
   threads?.measure();
@@ -271,7 +272,7 @@ function paintGround(y, now) {
   ground.classList.toggle('w', light);
   if (i < 0) { edge.style.transform = beyond.style.transform = 'translate3d(0,200vh,0)'; return +light; }
   /* a seam that is on the screen from the start begins narrow, just above its part, and widens on the way */
-  const x = at - i, { first } = seams[i], early = first < h;
+  const x = at - i, { first } = seams[i], early = first < h && !seams[i].late;
   const tall = h * (early ? 0.16 + (EDGE - 0.16) * smooth(x * 2.5) : EDGE);
   const from = early ? first - h * 0.05 : h, top = from - x * (from + tall);
   edge.style.transform = `translate3d(0,${(top + 120).toFixed(1)}px,0) scaleY(${(tall / 200).toFixed(4)})`;
