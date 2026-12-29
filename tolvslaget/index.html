@@ -114,6 +114,8 @@ textarea.in{height:auto;padding:10px 12px;resize:vertical}
 .ytmsg a{background:var(--c);color:var(--ink);font-weight:800;padding:.6em 1.1em;border-radius:10px;text-decoration:none}
 .ans{position:absolute;left:0;right:0;bottom:0;height:25cqh;background:var(--ink);color:var(--c);display:grid;place-items:center;text-align:center;padding:0 4cqw;font-size:min(5.6cqw,11cqh);transform:translateY(102%);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
 .ans.l{font-size:min(3.4cqw,7cqh)}
+.ans.ff{height:29cqh;align-content:center;gap:1.8cqh;font-size:min(5cqw,9.6cqh)}.ans.ff.l{font-size:min(3.2cqw,6.6cqh)}.open .cbody:has(~.ff){bottom:31cqh}
+.ans small{font:700 min(2.3cqw,4.3cqh)/1.2 var(--text);letter-spacing:0;color:#fff;max-width:44em;text-wrap:balance;opacity:0}.open .ans small{opacity:1;transition:opacity .6s 1.3s}
 .open .ans{transform:none}.open .cbody{bottom:28cqh}
 #dial{position:absolute;right:3cqw;top:2.6cqh;width:15cqh;height:15cqh;z-index:3;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .3s,opacity .3s}
 #dial.off{transform:scale(0);opacity:0}
@@ -227,13 +229,14 @@ textarea.in{height:auto;padding:10px 12px;resize:vertical}
 .rk{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:4cqw;position:relative}.rk svg{height:min(44cqh,30cqw);display:block}.rk>div:last-child{display:grid;gap:3cqh;justify-items:center}#act .rk h2{animation:none}
 .chips .klar{background:var(--ink);color:#fff}
 #stor{position:absolute;inset:0;overflow:hidden;pointer-events:none}#stor div{position:absolute;transform:rotate(var(--r));animation:stor .35s cubic-bezier(.2,1.6,.4,1) both}#stor .ord{background:var(--b);color:var(--ink);padding:.14em .4em .2em;font-size:min(4.6cqw,9cqh);white-space:nowrap}#stor img{height:18cqh;display:block}#stor .bild img{height:24cqh;border:.8cqh solid #fff}@keyframes stor{from{transform:scale(0) rotate(90deg)}}
+.nedr{position:relative;width:26cqh;height:26cqh;display:grid;place-items:center}.nedr svg{position:absolute;inset:0;transform:rotate(-90deg)}.nedr circle{fill:#fff;stroke:#e9b85a;stroke-width:9}.nedr #nedr{fill:none;stroke:var(--wine);stroke-dasharray:100}.nedr b{position:relative;font-size:11cqh;font-variant-numeric:tabular-nums}.nedr.hopp{animation:hopp .5s}@keyframes hopp{40%{transform:scale(1.18)}}
 .stoppa{position:relative;background:var(--bad);color:#fff;border-radius:99px;font-size:min(5cqw,9cqh);padding:.3em .9em .38em;border:.8cqh solid #fff}.stoppa:hover{filter:brightness(1.2)}
 .tider{display:grid;gap:.9cqh;width:min(70cqw,100%);position:relative}.tider div{display:flex;justify-content:space-between;align-items:center;background:#fff;height:min(9cqh,40cqh/var(--n));padding:0 2cqw;font-weight:800;line-height:1;font-size:min(3cqw,5.4cqh,28cqh/var(--n));animation:slam .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.45s)}.tider div{animation-name:tid}.tider .etta{background:var(--ink);color:var(--champ)}@keyframes tid{from{transform:translateX(-110cqw)}}
 #act.sf{display:block;padding:0;background:var(--ink)}#act .pst{position:absolute;left:0;right:0;top:0;height:34%;max-width:none;display:grid;place-items:center;background:var(--paper);padding:0 6cqw;font-size:min(4.2cqw,8cqh);z-index:2}
 .sida{position:absolute;top:34%;bottom:0;width:50%;display:grid;place-content:center;justify-items:center;gap:2cqh;font-weight:800;font-size:min(3.2cqw,6cqh);transition:width .7s cubic-bezier(.6,0,.2,1),filter .5s}.sida b{font-size:min(7.4cqw,14cqh)}.sida.v{left:0;background:#8fd0ff}.sida.h{right:0;background:#ff9fc6}
 .ja .v,.nej .h{width:68%}.ja .h,.nej .v{width:32%;filter:grayscale(1) brightness(.55)}.ja .h b,.nej .v b{font-size:min(5cqw,10cqh)}
 .sek{position:absolute;left:50%;top:67%;translate:-50% -50%;width:20cqh;height:20cqh;border-radius:50%;display:grid;place-items:center;background:#fff;border:1cqh solid var(--ink);font-size:9cqh;z-index:3}
-#act .fak{position:absolute;bottom:3cqh;left:50%;translate:-50% 0;background:#fff;padding:.4em 1em;border-radius:99px;z-index:3;width:max-content;max-width:90%;font-size:min(2.4cqw,4.4cqh)}
+#act .fak{position:absolute;inset:auto 0 0;background:var(--ink);color:#fff;padding:0 5cqw;z-index:3;max-width:none;height:24%;display:grid;place-items:center;font-size:min(2.7cqw,5cqh);animation:upp .5s .9s cubic-bezier(.2,1.1,.4,1) both}@keyframes upp{from{transform:translateY(102%)}}.ja .sida,.nej .sida{bottom:24%}
 .cnt{font-size:min(16cqw,30cqh);position:relative}
 
 /* svarsknappar */
@@ -828,6 +831,119 @@ const OURS = {
 // Frågor sparade i webbläsaren som bara är äldre versioner av våra egna byts mot de nya. Egna ändringar rörs inte.
 const OLDQ = new Set([4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 80734868, 2912782864, 1038534194, 3441833507, 3823769314, 1730443257, 3049470632, 2767812432, 3679677048, 3405802804, 3666997513, 1411279875, 196296626, 189703012, 442684102, 2451807817, 1422224996, 411782570, 2597160978, 1453321118, 556170162, 1791770786, 2078375809, 1338204791, 1739082901, 3721709611, 2360252904, 3179855907, 1603616701, 3640587872, 1714860257, 2165169792, 2681827939, 2355158027, 2177126668, 2620362279, 1239318751, 2547591542, 3095642623, 3850913306, 3837857309, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 2474219150, 1860162308, 3188420952, 4096107471, 1468724721, 591343686, 2333640472, 1491269419, 1261542025, 3931364690]);
 const hashQ = t => [...t].reduce((x, c) => (Math.imul(x, 33) + c.charCodeAt(0)) >>> 0, 5381);
+/* Fun facts som visas under svaret. Nyckeln är frågan, eller svaret för låtar och flaggor. Egna skrivs i fältet Fun fact när man redigerar. */
+const FACT = Object.fromEntries(`Vilken svartvit kortfilm visas i svensk tv varje nyårsafton? = Betjänten snubblar om och om igen över samma tigerhuvud.
+I vilket land äter man tolv vindruvor vid midnatt? = En för varje klockslag. Hinner man med alla får man tur hela året.
+Vilket land är först i världen med att gå in i det nya året? = Landet låg på båda sidor om datumgränsen tills de flyttade den 1995.
+På vilket torg i New York sänks en lysande kula vid midnatt? = Traditionen började redan 1907.
+I vilket land kastar man porslin mot vännernas dörrar på nyår? = Ju större hög skärvor utanför dörren, desto fler vänner har man.
+Vilken påve har gett namn åt kalendern vi använder? = När Sverige bytte 1753 kom 1 mars dagen efter 17 februari.
+Vad heter ståltråden som håller fast korken på en champagneflaska? = Den öppnas med sex halva varv.
+Vilken frukt är huvudingrediensen i guacamole? = Botaniskt sett är avokadon ett bär.
+Vilken krydda är dyrast i världen räknat per kilo? = Den plockas för hand, och det går åt runt 150 blommor till ett gram.
+Vilken liten fisk finns i Worcestershiresås? = Svensk ansjovis på burk är egentligen skarpsill.
+Vilken bulle har sin egen dag den 4 oktober? = Dagen hittades på så sent som 1999.
+Vilken fylld bulle äter man på fettisdagen? = Kung Adolf Fredrik dog 1771 efter en middag som slutade med just semla.
+Hur många sorters kakor ska det enligt traditionen vara på fatet? = Färre var snålt. Fler var skryt.
+Vilket datum äter man Gustav Adolfs-bakelse? = Dagen då kungen stupade vid Lützen år 1632.
+Vad hette prinsesstårtan när receptet först publicerades? = Tre prinsessor sägs ha älskat den så mycket att den fick byta namn.
+Vilken choklad ska man äta när man tar en paus? = I Japan har den sålts med smak av bland annat wasabi.
+Vilket berg syntes länge på Toblerones förpackning? = Titta noga på det gamla berget, så ser du en björn.
+Vilken tysk stad står bokstäverna Bo för i Haribo? = Resten är grundaren, Hans Riegel.
+Vilket är världens snabbaste djur på land? = Den kan inte ryta. Den spinner som en katt i stället.
+Hur många hjärtan har en bläckfisk? = Dessutom är blodet blått.
+Vilket australiskt djur bajsar kuber? = Kuberna rullar inte iväg, vilket är praktiskt när man markerar revir.
+Vilken färg har huden under en isbjörns päls? = Och pälsen är inte vit på riktigt. Hårstråna är genomskinliga.
+Vilket påhittat djur är Skottlands nationaldjur? = Den ansågs vara det enda som kunde stå emot ett lejon, Englands djur.
+Vilken hundras var Lassie? = På film spelades hon av hanhundar.
+Vilken hundras heter Dachshund på tyska? = Det betyder grävlingshund. Den avlades fram för att ta sig ner i gryt.
+Vad hette den första hunden i omloppsbana runt jorden? = Hon var en gatuhund från Moskva.
+Vilken afrikansk hundras är känd för att nästan aldrig skälla? = Den joddlar i stället.
+Vilken planet kallas den röda planeten? = Den röda färgen är rost.
+Vem var den första människan i rymden? = Hela resan tog 108 minuter.
+Vad heter Saturnus största måne? = Där finns sjöar, men av flytande metan.
+På vilken planet är ett dygn längre än ett år? = Ett varv runt sig själv tar 243 jorddygn. Ett varv runt solen tar 225.
+I vilken kroppsdel sitter det minsta benet? = Stigbygeln, ungefär tre millimeter lång.
+Hur många ben har en vuxen människa? = En nyfödd har närmare 300. En del växer ihop med tiden.
+Vem kom på relativitetsteorin? = Nobelpriset fick han för något helt annat, den fotoelektriska effekten.
+Vilket grundämne har beteckningen Au? = Det kommer från latinets aurum.
+Vilken gas finns det mest av i luften? = Ungefär 78 procent. Syret är bara en femtedel.
+Vilken svensk ort har gett namn åt fyra grundämnen? = Yttrium, terbium, erbium och ytterbium. Alla hittades i en gruva utanför Vaxholm.
+Vilket svenskt bilmärke uppfann trepunktsbältet? = De lät alla andra biltillverkare använda uppfinningen gratis.
+Vem uppfann World Wide Web? = Han gav bort uppfinningen gratis.
+Vilken filmstjärna tog patent på teknik som liknar den i wifi? = Tanken var att fienden inte skulle kunna störa ut torpeder.
+Vilket svenskt spel går ut på att bygga med block? = Det är världens mest sålda tv-spel.
+I vilket spel jagas man av Blinky, Pinky, Inky och Clyde? = Figuren sägs vara inspirerad av en pizza där en bit saknas.
+Från vilket land kommer Tetris? = Namnet är en blandning av tetra, fyra på grekiska, och tennis.
+I vilket spel dök Mario upp för första gången? = Där hette han Jumpman och var snickare, inte rörmokare.
+Vad hette Google från början? = Namnet syftade på bakåtlänkar, inte på ryggmassage.
+Var spelades den allra första videon på Youtube in? = Klippet är 19 sekunder långt och handlar om elefanternas snablar.
+Vad heter Australiens huvudstad? = Sydney och Melbourne kunde inte komma överens, så man byggde en ny stad.
+Jamaica = En av få flaggor i världen helt utan rött, vitt och blått.
+Botswana = Det svartvita bandet står för zebran, landets nationaldjur.
+Vilket är världens högsta berg över havet? = Det växer fortfarande, några millimeter om året.
+Vilket är världens minsta land? = Hela landet är mindre än en halv kvadratkilometer.
+Vilken är världens största öken, om man räknar med kalla? = En öken räknas efter hur lite det regnar, inte hur varmt det är.
+Vilket land har flest öar i världen? = Nästan 270 000 stycken. Färre än tusen är bebodda.
+I vilket land ligger Taj Mahal? = Det är en grav, byggd av en sörjande kejsare till hans fru.
+I vilket land ligger klippstaden Petra? = Det var hit Indiana Jones red för att hitta den heliga graalen.
+I vilket land ligger templet Angkor Wat? = Templet finns med på landets flagga.
+Vilken flod rinner genom fyra huvudstäder? = Wien, Bratislava, Budapest och Belgrad.
+Vilket land har den äldsta flaggan som fortfarande används? = Enligt sägnen föll den ner från himlen mitt i ett slag år 1219.
+Vilket land har flest tidszoner, räknat med områden utanför Europa? = Tolv stycken, tack vare öar över hela världen.
+Vilken är den enda delstaten som börjar på P? = Namnet betyder ungefär Penns skogsland.
+Vilken är Sveriges största sjö? = Den är också störst i hela EU.
+Vilket är Sveriges högsta berg? = Sydtoppen smälter, så sedan 2019 är det nordtoppen som är högst.
+I vilken stad står Turning Torso? = Huset vrider sig 90 grader från botten till toppen.
+Vad heter Göteborgs stora nöjespark? = Namnet betyder Lisas berg, efter markägarens fru.
+Vilket datum är Sveriges nationaldag? = Den blev röd dag först 2005.
+Vad heter regalskeppet som sjönk i Stockholm 1628? = Det låg på botten i 333 år innan det bärgades.
+Vilken drottning lämnade tronen och flyttade till Rom? = Hon ligger begravd i Peterskyrkan.
+Vilken fransk marskalk blev svensk kung 1818? = Han lärde sig aldrig svenska ordentligt.
+Vilket år föll Berlinmuren? = En talesman råkade säga på tv att gränsen öppnade direkt.
+Vilken ö utkämpade ett krig mot Storbritannien på under en timme? = Det var över på ungefär 38 minuter.
+Vilken sorts fisk är Nemo? = I verkligheten hade pappan bytt kön när mamman försvann.
+Vilken var Disneys första långfilm? = Walt Disney fick en stor Oscar och sju pyttesmå för den.
+Vilket djur skrämmer badgästerna i Steven Spielbergs film från 1975? = Den mekaniska hajen kallades Bruce och gick sönder hela tiden.
+Vilken sydkoreansk film vann Oscar för bästa film 2020? = Den första vinnaren någonsin på ett annat språk än engelska.
+Vem firar jul klockan 15 på julafton? = Programmet har visats varje julafton sedan 1960.
+Vad heter gården där Emil bor? = På riktigt heter filmgården Gibberyd, och det går att åka dit.
+Vem skrev om Sherlock Holmes? = Sherlock säger aldrig ”Elementärt, min käre Watson” i böckerna.
+Vem var första kvinnan att få Nobelpriset i litteratur? = Hon fick det 1909 och hamnade senare på tjugolappen.
+a-ha med Take On Me = Bandet är norskt.
+Toto med Africa = Han som skrev texten hade aldrig varit i Afrika.
+ABBA med Dancing Queen = ABBA:s enda etta på USA-listan.
+Rick Astley med Never Gonna Give You Up = Låten blev ett av internets största skämt, rickrollning.
+Med vilken låt vann ABBA Eurovision 1974? = Under arbetet hette den Honey Pie.
+Hur många tangenter har ett vanligt piano? = 52 vita och 36 svarta.
+Stefani Germanotta är mer känd som... = Namnet kommer från Queens låt Radio Ga Ga.
+Peter Gene Hernandez är mer känd som... = Pappa kallade honom Bruno efter en fribrottare.
+Vilket år hölls sommar-OS i Stockholm? = Då delade man även ut medaljer i konst och litteratur.
+Hur långt är ett maraton, på metern när? = Längden kommer från OS i London 1908, där loppet startade vid slottet i Windsor.
+Man slår på en fjäderboll. Vilken sport? = Bollen kan gå i över 400 kilometer i timmen.
+Man sopar framför en sten. Vilken sport? = OS-stenarna görs av granit från en liten ö utanför Skottland.
+Vad betyder isländska ”tölva”? = Ordet är en blandning av tal och spåkvinna. En sifferprofet, alltså.
+Hur många prickar har en tärning sammanlagt? = Motstående sidor blir alltid sju tillsammans.
+Vilket djur sitter på Lacostes tröjor? = Grundaren var tennisproffs och kallades Krokodilen.
+Vilket bilmärke har fyra ringar? = En ring för varje bilmärke som gick ihop 1932.
+Vilket sportmärke heter som segergudinnan? = Studenten som ritade loggan fick 35 dollar.
+Vilket år grundades IKEA? = Grundaren var bara 17 år.
+Vilket djur finns på Lamborghinis märke? = Företaget började med att bygga traktorer.
+Från vilket land kommer panamahatten? = Den blev känd när arbetarna vid Panamakanalen bar den.
+Vilken fransk stad har gett denim sitt namn? = Tyget hette serge de Nîmes. Säg de Nîmes snabbt.
+Vilket trädslag är Old Tjikko, ett av världens äldsta? = Rötterna är runt 9 500 år. Trädet är döpt efter upptäckarens hund.
+I vilken stad brukar en stor julbock brinna? = Den har brunnit fler gånger än den har fått stå kvar.
+Vem målade Mona Lisa? = Hon stals 1911 och var borta i två år.
+Vilken svensk konstnär målade Midvinterblot? = Museet sa nej tack. Tavlan ägdes ett tag i Japan innan den köptes hem 1997.
+Vilken är den bästa handen i poker? = Chansen att få den direkt är ungefär 1 på 650 000.
+Vad heter Odens häst? = Den har åtta ben.
+Vad heter Odens två korpar? = Namnen betyder ungefär tanke och minne.
+Vilken kung i kortleken saknar mustasch? = Han ser också ut att sticka ett svärd i huvudet på sig själv.
+Vilket torn skulle egentligen rivas efter tjugo år? = Det räddades av radion. Tornet var perfekt som antenn.
+Den här mannen skrev texten till Du gamla, du fria. = Ordet Sverige finns inte med i hans text, bara Norden.
+Ungefär så här långt hann regalskeppet Vasa innan det sjönk. Rätt inom 300 meter räcker. = Resan tog ungefär 20 minuter.
+Happy New Year med ABBA = Arbetsnamnet lär ha varit Daddy Don't Get Drunk on Christmas Day.`.trim().split('\n').map(l => l.split(' = ')));
+const fact = q => q.f ?? FACT[q.q] ?? FACT[q.a] ?? '';
 const PACKS = {vara: ['Våra frågor', OURS], claude: ['Vanligt', null]};
 /* ---------- Musik (mappen ljud) ---------- */
 const TRACKS = {mys: .62, dans: .5, seger: .5};  // grundvolym, så att låtarna låter lika starkt
@@ -936,15 +1052,36 @@ const ACTS = {raket: {n: 'Raketen', c: '#cdb5ff'}, tolv: {n: 'Exakt tolv', v: 30
 const DUELS = [['Sten, sax, påse', 'Först till två vinster.'], ['Armbrytning', 'Den som får ner motståndarens hand vinner.'], ['Tumbrottning', 'Håll ner motståndarens tumme i tre sekunder.'], ['Stirra', 'Titta varandra i ögonen. Den som blinkar först förlorar.'], ['Stå på ett ben', 'Blunda samtidigt. Den som står kvar längst vinner.'], ['Håll en ton', 'Börja samtidigt. Den som håller längst vinner.'], ['Hämta något rött', 'Den som först ger domaren något rött vinner.'], ['Allvarlig min', 'Den som skrattar först förlorar.'], ['Närmast väggen', 'Kasta varsitt mynt. Närmast väggen vinner.'], ['Sex laxar', 'Säg ”sex laxar i en laxask” tre gånger. Snabbast utan fel vinner.']];
 const BOOM = 200;  // minus för laget som håller raketen när den smäller
 const RAKET = ['Saker i ett kylskåp', 'Svenska städer', 'Saker man ångrar på nyårsdagen', 'Nyårslöften som aldrig håller', 'Ursäkter för att komma för sent', 'Saker värdparet alltid säger', 'Lösgodis', 'Saker man säger på en förfest', 'Kändisar med skägg', 'Saker man tappar bort', 'Snacks', 'Filmer alla har sett', 'Saker man inte vill höra av sin chef', 'Djur med päls', 'Saker på IKEA', 'Ord som rimmar på hatt'];
-const SANT = [['Bananer är bär, om man frågar en botaniker.', 1], ['Kinesiska muren syns från månen.', 0], ['Hajar fanns på jorden före träden.', 1], ['Flamingor är rosa redan när de kläcks.', 0, 'De är grå. Färgen kommer från maten.'], ['Sverige har haft en 30 februari.', 1, 'Det var år 1712.'], ['Vikingarna hade horn på sina hjälmar.', 0], ['Ketchup har sålts som medicin.', 1, 'I USA på 1830-talet.'], ['Vi använder bara tio procent av hjärnan.', 0], ['Eiffeltornet är högre på sommaren än på vintern.', 1, 'Järnet växer i värmen.'], ['Blixten slår aldrig ner två gånger på samma ställe.', 0], ['En champagnekork kan flyga i 80 kilometer i timmen.', 1, 'Så rikta den inte mot någon.'], ['Tjurar blir arga av färgen rött.', 0, 'De ser inte rött. Det är rörelsen som retar.'], ['Havsuttrar kan hålla varandra i tassen när de sover.', 1], ['Guldfiskar minns bara i tre sekunder.', 0], ['Universitetet i Oxford är äldre än aztekernas rike.', 1], ['Jordgubbar är bär, om man frågar en botaniker.', 0], ['Fyrverkerier uppfanns i Kina.', 1], ['Pingviner bor på Nordpolen.', 0], ['Honung kan hålla sig i tusentals år.', 1], ['Napoleon var ovanligt kort för sin tid.', 0]];
+const SANT = [
+  ['Bananer är bär, om man frågar en botaniker.', 1, 'Ett bär växer ur en enda blomma och har fröna inuti. Bananens frön är de små prickarna i mitten.'],
+  ['Kinesiska muren syns från månen.', 0, 'Den är lång men bara några meter bred. Det är som att se ett hårstrå på flera kilometers håll.'],
+  ['Hajar fanns på jorden före träden.', 1, 'Hajarnas släkt är runt 450 miljoner år. De första träden kom ungefär 65 miljoner år senare.'],
+  ['Flamingor är rosa redan när de kläcks.', 0, 'Ungarna är grå. Den rosa färgen kommer från räkorna och algerna de äter.'],
+  ['Sverige har haft en 30 februari.', 1, 'Det var 1712. Ett misslyckat kalenderbyte hade gjort att vi låg en dag fel mot alla andra.'],
+  ['Vikingarna hade horn på sina hjälmar.', 0, 'Ingen sådan hjälm har hittats. Bilden kommer från 1800-talets operascener.'],
+  ['Ketchup har sålts som medicin.', 1, 'I USA på 1830-talet såldes tomat mot magont, till och med som piller.'],
+  ['Vi använder bara tio procent av hjärnan.', 0, 'Vi använder hela, men inte allt samtidigt. Den jobbar även när vi sover.'],
+  ['Eiffeltornet är högre på sommaren än på vintern.', 1, 'Järn tar mer plats när det blir varmt, så tornet sträcker på sig i värmen och krymper i kylan.'],
+  ['Blixten slår aldrig ner två gånger på samma ställe.', 0, 'Den väljer gärna det som är högst. Empire State Building träffas runt 20 gånger om året.'],
+  ['En champagnekork kan flyga i 80 kilometer i timmen.', 1, 'Trycket i flaskan är ungefär tre gånger så högt som i ett bildäck. Rikta den inte mot någon.'],
+  ['Tjurar blir arga av färgen rött.', 0, 'De kan inte se rött. Det är det viftande tyget som retar dem.'],
+  ['Havsuttrar kan hålla varandra i tassen när de sover.', 1, 'De sover flytande på rygg och vill inte glida ifrån varandra.'],
+  ['Guldfiskar minns bara i tre sekunder.', 0, 'De minns i månader, och går att träna att simma till maten på en signal.'],
+  ['Universitetet i Oxford är äldre än aztekernas rike.', 1, 'I Oxford undervisade man redan på 1000-talet. Aztekernas huvudstad grundades 1325.'],
+  ['Jordgubbar är bär, om man frågar en botaniker.', 0, 'De små prickarna på utsidan är de riktiga frukterna. Det röda är bara blommans uppsvällda botten.'],
+  ['Fyrverkerier uppfanns i Kina.', 1, 'Där fanns krut för över tusen år sedan. Smällarna skulle skrämma bort onda andar.'],
+  ['Pingviner bor på Nordpolen.', 0, 'De bor på södra halvklotet. En pingvin och en isbjörn möts aldrig i det vilda.'],
+  ['Honung kan hålla sig i tusentals år.', 1, 'Den är så söt, torr och sur att bakterier inte klarar sig i den.'],
+  ['Napoleon var ovanligt kort för sin tid.', 0, 'Han var knappt 1,70, helt normalt då. Franska tum var längre än engelska, och det blev missförstånd.']];
+const PAUS = 9000;  // tid att byta person i Exakt tolv
 const TSEC = 10, order = () => S.act.order.map(team).filter(Boolean);
 const tolvDiff = x => x == null ? 99 : x === 'sov' ? 50 : Math.abs(x - 12), tolvLista = () => [...S.teams].sort((x, y) => tolvDiff(S.act.tid?.[x.id]) - tolvDiff(S.act.tid?.[y.id]));
 const sek = x => x === 'sov' ? 'Somnade' : x.toFixed(2).replace('.', ',');
 const omdome = x => x === 'sov' ? 'Somnade på posten' : tolvDiff(x) < .15 ? 'Är du en klocka?' : tolvDiff(x) < .6 ? 'Kusligt nära!' : x < 7 ? 'Bråttom någonstans?' : x < 10.5 ? 'Lite för ivrig' : x < 12 ? 'Nära, men för tidigt' : x < 13.5 ? 'Nära, men för sent' : x < 17 ? 'Njöt av stunden' : 'Då är det redan nyårsdagen';
 const STOR = ['4', '9', '17', '11', '3', '26', '8', '13', '1', '10', '7', 'Nu?', 'Nej, vänta', 'Snart!', 'Inte än', 'Hoppsan', 'Var var vi?', 'Tick tack', 'Känn ingen press', 'Alla tittar', 'Säker?', '12?', 'Räkna om', 'Vad är klockan?'];
 const unused = (key, n) => { let l = Array.from({length: n}, (x, i) => i).filter(i => !S[key].includes(i)); if (!l.length) { S[key] = []; l = Array.from({length: n}, (x, i) => i); } const i = l[Math.floor(Math.random() * l.length)]; S[key].push(i); return i; };
-const MISS = 100, WSEC = 12;  // minus för den som inte hinner, och sekunder på sig
-const WHEEL = [['Skåla', 'Skåla med alla i ditt lag'], ['Klappa', 'Klappa för värdparet'], ['Vädret', 'Snacka om vädret med grannen till höger'], ['Golvet', 'Lägg dig på golvet'], ['Kramas', 'Krama någon från ett annat lag'], ['Selfie', 'Ta en selfie med hela laget'], ['Byt plats', 'Byt plats med någon'], ['Raketen', 'Låt som en nyårsraket']];
+const MISS = 100;  // minus för den som inte hinner
+const WHEEL = [['Skåla', 'Skåla med alla i ditt lag', 10], ['Klappa', 'Klappa för värdparet', 6], ['Vädret', 'Snacka om vädret med grannen till höger', 10], ['Golvet', 'Lägg dig på golvet', 7], ['Kramas', 'Krama någon från ett annat lag', 8], ['Selfie', 'Ta en selfie med hela laget', 12], ['Byt plats', 'Byt plats med någon', 8], ['Raketen', 'Låt som en nyårsraket', 6]];  // sista talet är sekunder
 
 const A = {
   start(p, fx) { if (S.pack === 'claude' && S.spelad && !B.egen) setB(newBoard()); S.done = {}; S.clue = S.final = null; S.hist = []; S.mm = {last: -9, used: []}; S.gid = uid(); S.qr = false; S.act = null; S.ad = []; newPlan(); S.run = null; S.turn = S.teams[Math.floor(Math.random() * S.teams.length)].id;
@@ -986,17 +1123,17 @@ const A = {
   bytamne() { const a = S.act; if (a?.k !== 'raket' || a.step === 'brinn') return false; a.step = 'info'; a.lost = null; a.i = unused('rk', RAKET.length); },
   vidare(p, fx) { const a = S.act; if (a?.k !== 'raket' || a.step !== 'brinn') return false; a.h++; fx.push(['kast']); },
   small(p, fx) { const a = S.act; if (a?.k !== 'raket' || a.step !== 'brinn') return false; a.lost = a.order[a.h % a.order.length]; a.step = 'klar'; a.until = null; score(a.lost, -BOOM, fx); fx.push(['small', a.lost]); },
-  klocka(p, fx) { const a = S.act; if (a?.k !== 'tolv' || !/info|klar/.test(a.step)) return false; a.order = S.teams.map(t => [Math.random(), t.id]).sort((x, y) => x[0] - y[0]).map(x => x[1]); a.h = 0; a.tid = {}; a.win = null; a.step = 'redo'; a.until = Date.now() + 4200; fx.push(['openb']); },
-  tolvgo() { const a = S.act; a.step = 'kor'; a.t0 = Date.now(); a.until = a.t0 + 22000; },
+  klocka(p, fx) { const a = S.act; if (a?.k !== 'tolv' || !/info|klar/.test(a.step)) return false; a.order = S.teams.map(t => [Math.random(), t.id]).sort((x, y) => x[0] - y[0]).map(x => x[1]); a.h = 0; a.tid = {}; a.win = null; a.step = 'redo'; a.until = Date.now() + PAUS; fx.push(['openb']); },
+  tolvgo() { const a = S.act; if (a?.k !== 'tolv' || a.step !== 'redo') return false; a.step = 'kor'; a.t0 = Date.now(); a.until = a.t0 + 22000; },
   nu(p, fx) { const a = S.act, t = Date.now() - a?.t0; if (a?.k !== 'tolv' || a.step !== 'kor' || t < 3000) return false; a.tid[a.order[a.h]] = t > 21900 ? 'sov' : Math.round(t / 10) / 100; a.step = 'visa'; a.until = Date.now() + 4300; fx.push(['stopp']); },
-  tolvnasta(p, fx) { const a = S.act; if (a?.k !== 'tolv' || a.step !== 'visa') return false; a.h++; if (a.h < a.order.length) { a.step = 'redo'; a.until = Date.now() + 3200; fx.push(['openb']); return; } a.until = null; const l = tolvLista().filter(t => a.tid[t.id] !== 'sov'); if (!l.length) { a.step = 'klar'; fx.push(['stopp']); return; } A.vinn({id: l[0].id}, fx); },
+  tolvnasta(p, fx) { const a = S.act; if (a?.k !== 'tolv' || a.step !== 'visa') return false; a.h++; if (a.h < a.order.length) { a.step = 'redo'; a.until = Date.now() + PAUS; fx.push(['openb']); return; } a.until = null; const l = tolvLista().filter(t => a.tid[t.id] !== 'sov'); if (!l.length) { a.step = 'klar'; fx.push(['stopp']); return; } A.vinn({id: l[0].id}, fx); },
   pasta(p, fx) { const a = S.act; if (a?.k !== 'sant' || a.win || a.step === 'fraga') return false; a.i = unused('sf', SANT.length); a.nr = (a.nr || 0) + 1; a.step = 'fraga'; a.until = Date.now() + TSEC * 1000; fx.push(['open']); },
   facit(p, fx) { const a = S.act; if (a?.k !== 'sant' || a.step !== 'fraga') return false; a.step = 'svar'; a.until = null; fx.push(['facit']); },
   dansa() { S.act.step = 'dans'; S.act.win = S.act.nu = null; S.act.until = Date.now() + 6000 + Math.random() * 8000; },
   ut({id}, fx) { const a = S.act; if (a?.k !== 'dans' || a.win || a.step !== 'stopp') return false; const i = a.ut.indexOf(id); if (i >= 0) { a.ut.splice(i, 1); a.nu = null; return; } a.ut.push(id); a.nu = id; const kvar = S.teams.filter(t => !a.ut.includes(t.id)); if (kvar.length === 1) return A.vinn({id: kvar[0].id}, fx); fx.push(['boo']); },
   stopp(p, fx) { S.act.step = 'stopp'; S.act.until = null; fx.push(['stopp']); },
   snurra(p, fx) { const a = S.act; if (a.step === 'snurrar' || a.step === 'gor') return false; let l = WHEEL.map((x, i) => i).filter(i => !S.wh.includes(i)); if (!l.length) { S.wh = []; l = WHEEL.map((x, i) => i); } a.idx = l[Math.floor(Math.random() * l.length)]; S.wh.push(a.idx); a.turn = (a.turn || 0) + 1; a.miss = []; a.step = 'snurrar'; a.until = Date.now() + 5600; fx.push(['snurr']); },
-  gor(p, fx) { S.act.step = 'gor'; S.act.until = Date.now() + WSEC * 1000; fx.push(['gor']); },
+  gor(p, fx) { S.act.step = 'gor'; S.act.until = Date.now() + WHEEL[S.act.idx][2] * 1000; fx.push(['gor']); },
   gorslut(p, fx) { S.act.step = 'klar'; S.act.until = null; fx.push(['stopp']); },
   miss({id}, fx) { const m = S.act?.miss; if (!m) return false; const i = m.indexOf(id); if (i < 0) { m.push(id); score(id, -MISS, fx); fx.push(['boo']); } else { m.splice(i, 1); score(id, MISS, fx); } },
   vinn({id}, fx) { if (S.act?.win) return false; const v = ACTS[S.act.k].v; S.act.win = id; S.act.step = 'klar'; S.act.until = null; score(id, v, fx); fx.push(['fest', id]); },
@@ -1247,7 +1384,7 @@ function renderClue() {
     if (ph === 'double' || ph === 'cat') el.innerHTML = `<div class="dbl ${c?.bx ? 'bx' : ''}"><div class="rays"></div><b class="disp">${fin ? 'Final' : c.bx ? 'Extra' : 'Dubbel'}</b><b class="disp">${fin ? 'frågan' : c.bx ? 'chansen' : 'chans'}</b><p id="dtxt"></p></div>`;
     else { const len = (q.q || '').length, clip = q.yt && ytId(q.yt), media = !fin && isSong(q) ? introBox(q) : clip && !q.r ? ytBox(q) : safeImg(q.qi) ? `<img class="pic" src="${safeImg(q.qi)}" alt="Bild till frågan">` : '', ai = safeImg(q.ai);
       el.innerHTML = `<div class="chead"><span>${esc(fin ? 'Finalfrågan: ' + q.n : B.cats[c.c].n)}</span>${fin ? '' : `<span class="disp">${valueFor()}</span>`}</div><div id="dial" class="off"><svg viewBox="-50 -50 100 100"><path id="pie" fill="var(--tang)"/><circle r="47" fill="none" stroke="var(--ink)" stroke-width="5"/></svg><b class="disp" data-t></b></div>
-      <div class="cbody ${media ? 'med' : ''}"><p class="q ${len > 130 ? 'l' : len > 62 ? 'm' : ''}">${esc(q.q).replace(/^(Vilken film\?) (.+)$/, '$1<span class="emo">$2</span>')}</p>${media || ai || clip ? `<div class="mbox" id="mb" ${media ? '' : 'hidden'}>${media}</div>` : ''}</div>${fin || S.buzz === 'av' || c.dd ? '' : '<div class="buz" id="buz"></div>'}<div class="ans disp ${(q.a || '').length > 19 ? 'l' : ''}">${esc(q.a)}</div>`; }
+      <div class="cbody ${media ? 'med' : ''}"><p class="q ${len > 130 ? 'l' : len > 62 ? 'm' : ''}">${esc(q.q).replace(/^(Vilken film\?) (.+)$/, '$1<span class="emo">$2</span>')}</p>${media || ai || clip ? `<div class="mbox" id="mb" ${media ? '' : 'hidden'}>${media}</div>` : ''}</div>${fin || S.buzz === 'av' || c.dd ? '' : '<div class="buz" id="buz"></div>'}<div class="ans disp ${(q.a || '').length > 19 ? 'l' : ''} ${fact(q) ? 'ff' : ''}"><span>${esc(q.a)}</span>${fact(q) ? `<small>${esc(fact(q))}</small>` : ''}</div>`; }
     if (first && lastRect && !calm) { const r = lastRect, s = el.getBoundingClientRect(), x = r.left - s.left + r.width / 2, y = r.top - s.top + r.height / 2; const t = draw('o', ['zoom', 'iris', 'fall', 'flip', 'zoom']);
       if (t === 'iris') el.animate([{clipPath: `circle(0 at ${x}px ${y}px)`}, {clipPath: `circle(130% at ${x}px ${y}px)`}], {duration: 620, easing: 'ease-in'});
       if (t === 'fall') el.animate([{transform: 'translateY(-100%)'}, {transform: 'none', offset: .55}, {transform: 'translateY(-7%)', offset: .74}, {transform: 'none'}], {duration: 700, easing: 'ease-in'});
@@ -1284,7 +1421,7 @@ function renderAct() { const el = $('act'), a = S.act; el.hidden = S.view !== 'a
       : `<h2 class="disp" style="font-size:min(16cqw,30cqh);background:var(--tang);color:var(--ink)">Pang!</h2><p class="big">Raketen smällde hos ${esc(team(a.lost)?.name)}. \u2212${BOOM}!</p>`; }
   if (fresh && a.k === 'tolv') { const id = a.order?.[a.h], n = id && team(id)?.name, d = a.tid?.[id], l = tolvLista(), topp = l[0] && typeof a.tid?.[l[0].id] === 'number' ? l[0] : null, stor = n ? `font-size:min(${(74 / Math.max(8, n.length)).toFixed(1)}cqw,17cqh)` : '';
     el.innerHTML = a.step === 'info' ? regler(['Ett lag i taget skickar fram en person.', 'Klockan räknar till tre och försvinner. Säg stopp när du tror att det gått tolv sekunder.', 'Tv:n kommer att försöka störa dig.'], `Närmast tolv får ${T.v} poäng.`)
-      : a.step === 'redo' ? `<p class="big">${a.h ? 'Nästa lag' : 'Först ut'}</p><h2 class="disp" style="${stor}">${esc(n)}</h2><p>Skicka fram någon som kan räkna till tolv.</p>${topp ? `<p>Att slå: ${sek(a.tid[topp.id])}, ${esc(topp.name)}</p>` : ''}`
+      : a.step === 'redo' ? `<p class="big">${a.h ? 'Nästa lag' : 'Först ut'}</p><h2 class="disp" style="${stor}">${esc(n)}</h2><div class="nedr"><svg viewBox="-50 -50 100 100"><circle r="42"/><circle r="42" id="nedr" pathLength="100"/></svg><b class="disp" id="nedt"></b></div><p>Skicka fram någon som kan räkna till tolv.</p>${topp ? `<p>Att slå: ${sek(a.tid[topp.id])}, ${esc(topp.name)}</p>` : ''}`
       : a.step === 'kor' ? `<div id="stor"></div><b id="tolvt" class="cnt disp">1</b><button class="stoppa disp" data-a="nu">Stopp</button><p>${esc(n)}: säg stopp vid tolv sekunder</p>`
       : a.step === 'visa' ? `<p class="big">${esc(n)}</p><h2 class="disp" style="font-size:min(17cqw,32cqh)">${d === 'sov' ? 'Zzz' : sek(d)}</h2><p class="big">${omdome(d)}</p>`
       : `<h2 class="disp" style="white-space:nowrap;font-size:min(${(100 / ((w?.name.length || 9) + 8)).toFixed(1)}cqw,9cqh)">${w ? `${esc(w.name)} vinner!` : 'Alla somnade'}</h2><div class="tider" style="--n:${l.length}">${l.map((t, i) => `<div class="${i || !w ? '' : 'etta'}" style="--i:${l.length - i}"><span>${esc(t.name)}</span><b class="disp">${a.tid[t.id] == null ? '' : sek(a.tid[t.id])}</b></div>`).join('')}</div>${w ? `<p>+${T.v} poäng</p>` : ''}`; }
@@ -1295,7 +1432,7 @@ function renderAct() { const el = $('act'), a = S.act; el.hidden = S.view !== 'a
   if (a.k === 'hjul' && wheel) { if (fresh) { const n = WHEEL.length, p = x => [Math.sin(x) * 98, -Math.cos(x) * 98].map(y => y.toFixed(1)).join(' '); el.innerHTML = `<div class="wh"><svg id="whl" viewBox="-100 -100 200 200">${WHEEL.map((x, i) => `<path d="M0 0L${p(i * 6.2832 / n)}A98 98 0 0 1 ${p((i + 1) * 6.2832 / n)}Z" fill="${[...COLS, '#fff6ea', '#ff9fc6'][i]}" stroke="#2a0315" stroke-width="2"/>`).join('')}${WHEEL.map((x, i) => `<text transform="rotate(${(i + .5) * 360 / n}) translate(0 -73)" text-anchor="middle" class="disp" style="font-size:10.5px;font-stretch:100%" fill="#2a0315">${x[0]}</text>`).join('')}<circle r="14" fill="#5c0b31" stroke="#2a0315" stroke-width="2"/></svg></div><div class="whr"><h2 class="disp">Lyckohjulet</h2><p class="big" id="wht"></p></div>`; }
     if (a.turn) $('whl').style.transform = `rotate(${a.turn * 2160 - (a.idx + .5) * 360 / WHEEL.length}deg)`;
     $('wht').textContent = a.step === 'info' ? `Alla ska göra det hjulet säger, och det är bråttom. Laget som inte hinner får \u2212${MISS}.` : 'Gör er redo...'; }
-  if (fresh && a.k === 'hjul' && !wheel) el.innerHTML = a.step === 'gor' ? `<p>Alla, nu!</p><h2 class="disp" style="font-size:min(6.2cqw,12cqh)">${esc(WHEEL[a.idx][1])}</h2><div class="cnt disp" data-g>${WSEC}</div>` : `<h2 class="disp">Tiden är ute</h2><p class="big">${a.miss?.length ? `${a.miss.map(i => esc(team(i)?.name)).join(' och ')} hann inte. \u2212${MISS}!` : 'Hann alla lagen? Domaren bestämmer.'}</p>`;
+  if (fresh && a.k === 'hjul' && !wheel) el.innerHTML = a.step === 'gor' ? `<p>Alla, nu!</p><h2 class="disp" style="font-size:min(6.2cqw,12cqh)">${esc(WHEEL[a.idx][1])}</h2><div class="cnt disp" data-g>${WHEEL[a.idx][2]}</div>` : `<h2 class="disp">Tiden är ute</h2><p class="big">${a.miss?.length ? `${a.miss.map(i => esc(team(i)?.name)).join(' och ')} hann inte. \u2212${MISS}!` : 'Hann alla lagen? Domaren bestämmer.'}</p>`;
 }
 function renderEnd() { const el = $('end'); el.hidden = S.view !== 'end'; if (el.hidden) { endKey = ''; return; }
   const k = JSON.stringify(S.teams); if (k === endKey) return; endKey = k; const s = [...S.teams].sort((a, b) => b.score - a.score), top = s.filter(t => t.score === s[0].score), nm = top.map(t => t.name).join(' och ');
@@ -1334,6 +1471,7 @@ setInterval(tickT, 80);
 setInterval(() => { const a = S.act; if (JUDGE || S.view !== 'act' || !a?.until || Date.now() < a.until) return; if (a.k === 'intro') act('actslut'); else if (a.step === 'dans') act('stopp'); else if (a.step === 'snurrar') act('gor'); else if (a.step === 'gor') act('gorslut'); else if (a.step === 'lott') act('lottat'); else if (a.step === 'brinn') act('small'); else if (a.step === 'redo') act('tolvgo'); else if (a.step === 'kor') act('nu'); else if (a.step === 'visa') act('tolvnasta'); else if (a.step === 'fraga') act('facit'); }, 100);
 let bang = 0, stNext = 0; setInterval(() => { const a = S.act; if (JUDGE || S.view !== 'act' || !a) return;
   if (a.k === 'raket' && a.step === 'brinn') { const p = Math.min(1, (Date.now() - a.t0) / (a.until - a.t0)), e = $('rkt'); if (e && !calm) { const k = .4 + p * 2.4; e.style.transform = `translate(${(Math.random() - .5) * k}cqh,${(Math.random() - .5) * k}cqh) rotate(${(Math.random() - .5) * k * 2.5}deg)`; } if (Date.now() - bang > 620 - 500 * p) { bang = Date.now(); tone(700 + 500 * p, 0, .05, 'square', .06); noise(0, .05, .05, 3500); } }
+  if (a.k === 'tolv' && a.step === 'redo' && $('nedr')) { const l = Math.max(0, a.until - Date.now()), n = Math.ceil(l / 1000); $('nedr').style.strokeDashoffset = 100 - l / PAUS * 100; const e = $('nedt'); if (e.textContent !== '' + n) { e.textContent = n; if (n && n <= 3) { tone(660, 0, .1, 'square', .07); pulse(e.parentNode, 'hopp'); } } }
   if (a.k === 'tolv' && a.step === 'kor') { const t = (Date.now() - a.t0) / 1000, e = $('tolvt'), f = $('stor'), x = t < 3 ? String(Math.floor(t) + 1) : '?'; if (!e || !f) return;
     if (e.textContent !== x) { e.textContent = x; tone(x === '?' ? 330 : 660, 0, .15, 'square', .08); if (x === '?') stNext = Date.now() + 900; }
     if (t > 3 && Date.now() > stNext) { stNext = Date.now() + 420 + Math.random() * 900; tone([440, 520, 660, 880][Math.random() * 4 | 0], 0, .07, 'square', .06); if (f.children.length > 4) f.firstChild.remove(); const d = document.createElement('div'), m = Math.random(), sida = Math.random() < .5;
@@ -1353,13 +1491,13 @@ function renderJudge() {
     <div class="jtime"><b style="width:100%;font-size:16px">Starta en mellanakt</b>${['raket', 'tolv', 'sant', 'dans', 'hjul', 'duell', 'halvlek'].map(k => `<button class="btn" data-a="mid" data-k="${k}">${ACTS[k].n}${S.ad.includes(k) ? ' (spelad)' : ''}</button>`).join('')}</div>
     <div class="row">${over ? '' : '<button class="btn" data-a="final">Finalfrågan</button>'}<button class="btn" data-a="end">Avsluta och visa vinnaren</button><button class="btn" data-a="again">Börja om</button></div>`;
   if (q) { const ph = v === 'final' ? S.final.phase : c.phase;
-    main = `<div class="jc" style="--c:${v === 'final' ? '#ffd98a' : colr(c.c)}"><b>${esc(v === 'final' ? 'Finalfrågan: ' + q.n : B.cats[c.c].n + ', ' + valueFor() + ' poäng')}${c?.dd ? c.bx ? ' (extrachansen)' : ' (dubbel chans)' : ''}</b><p class="jq">${esc(q.q)}</p><div class="ja"><small>${ph === 'answer' ? 'Svaret visas på tv:n' : 'Rätt svar, syns bara här'}</small>${esc(q.a)}</div></div>`;
+    main = `<div class="jc" style="--c:${v === 'final' ? '#ffd98a' : colr(c.c)}"><b>${esc(v === 'final' ? 'Finalfrågan: ' + q.n : B.cats[c.c].n + ', ' + valueFor() + ' poäng')}${c?.dd ? c.bx ? ' (extrachansen)' : ' (dubbel chans)' : ''}</b><p class="jq">${esc(q.q)}</p><div class="ja"><small>${ph === 'answer' ? 'Svaret visas på tv:n' : 'Rätt svar, syns bara här'}</small>${esc(q.a)}${fact(q) ? `<small style="margin-top:6px">${esc(fact(q))}</small>` : ''}</div></div>`;
     if (ph === 'double') main += `<div class="jtime"><label class="f">Lag<select class="in" id="jbt" data-c="bett">${S.teams.map(t => `<option value="${t.id}" ${t.id === c.team ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>${c.bx ? `<span class="small" style="flex:1">Bara det här laget får svara. Rätt ger +${c.bet}, fel ger \u2212${c.bet}.</span>` : `<label class="f">Insats, högst ${maxBet(c.team)}<input class="in" id="jbn" type="number" min="0" step="100" value="${c.bet ?? Math.min(maxBet(c.team), B.values[c.r])}" data-c="betn"></label>${[['Rutans ' + B.values[c.r], Math.min(maxBet(c.team), B.values[c.r])], ['Allt', maxBet(c.team)]].map(([l, n]) => `<button class="valj" data-a="snabb" data-n="${n}">${l}</button>`).join('')}`}</div><button class="btn main big" data-a="go">Visa frågan</button><div class="row"><button class="btn" data-a="fel">Fel ruta, stäng</button></div>`;
     else { main += `<div class="row">${ph !== 'answer' ? `<button class="btn main big" data-a="reveal">${ph === 'cat' ? 'Visa frågan' : 'Visa svaret'}<kbd>Mellanslag</kbd></button>` : v === 'final' ? (S.teams.every(t => S.final.res[t.id]) ? '<button class="btn main big" data-a="end">Visa vinnaren<kbd>Mellanslag</kbd></button>' : '<p class="tips">Tryck rätt eller fel för varje lag.</p><button class="btn" data-a="end">Visa vinnaren ändå</button>') : '<button class="btn main big" data-a="back">Till tavlan<kbd>Mellanslag</kbd></button>'}${ph === 'clue' && v === 'clue' && !c.wrong.length ? '<button class="btn" data-a="fel">Fel ruta, stäng</button>' : ''}${isSong(q) && ph === 'clue' ? '<button class="btn" data-a="intro">Spela introt igen</button>' : q.yt || isSong(q) ? `<button class="btn" data-a="media">${S.media === 'play' ? 'Pausa klippet' : 'Spela klippet'}</button>` : ''}</div>`; } }
   if (v === 'act') { const a = S.act, T = ACTS[a.k], x = (k, t, m) => `<button class="btn ${m ? 'main big' : ''}" data-a="${k}">${t}</button>`;
-    main = `<div class="jc" style="--c:${a.k === 'intro' ? '#cdb5ff' : T.c}"><b>Mellanakt: ${T.n}</b><p class="jq">${a.win ? esc(team(a.win)?.name) + ' vann. Poängen är inlagd.' : a.k === 'intro' ? 'Lagen presenteras. Tavlan kommer av sig själv.' : a.k === 'raket' ? (a.step === 'info' ? `Ämne: ${esc(RAKET[a.i])}. Tryck Nästa lag varje gång någon har svarat.` : a.step === 'brinn' ? `${esc(order()[a.h % a.order.length].name)} håller raketen. ${esc(RAKET[a.i])}.` : `Det small hos ${esc(team(a.lost)?.name)}. Poängen är dragna.`) : a.k === 'tolv' ? (a.step === 'info' ? 'Spelet ropar upp lagen själv. Tryck stopp när spelaren säger stopp, eller låt spelaren trycka på mellanslag.' : a.step === 'redo' ? `${esc(team(a.order[a.h])?.name)} gör sig redo. Klockan startar själv.` : a.step === 'kor' ? `${esc(team(a.order[a.h])?.name)} räknar. Tryck när spelaren säger stopp!` : a.step === 'visa' ? `${esc(team(a.order[a.h])?.name)}: ${sek(a.tid[a.order[a.h]])}. Nästa kommer av sig själv.` : 'Alla somnade. Inga poäng.') : a.k === 'sant' ? (a.step === 'info' ? 'Alla ställer sig upp. Vänster är sant, höger är falskt.' : `${esc(SANT[a.i][0])} <b>${SANT[a.i][1] ? 'Sant' : 'Falskt'}.</b>${a.step === 'svar' ? ' Bara en person kvar? Tryck på lagets namn.' : ''}`) : a.k === 'halvlek' ? 'Ställningen visas. Passa på att fylla på glasen.' : a.k === 'duell' ? (a.step === 'lott' ? 'Lagen lottas...' : `${esc(team(a.vs[0])?.name)} mot ${esc(team(a.vs[1])?.name)}. ${esc(DUELS[a.i].join('. '))}`) : a.k === 'hjul' ? (a.step === 'info' ? 'Hjulet väljer en sak som alla ska göra direkt.' : a.step === 'snurrar' ? 'Hjulet snurrar...' : `${esc(WHEEL[a.idx][1])}. ${a.step === 'gor' ? '<span data-g></span> sekunder kvar' : 'Tiden är ute'}`) : a.step === 'dans' ? 'Musiken tystnar av sig själv. Håll koll på vem som stannar sist!' : a.step === 'stopp' ? (a.nu ? esc(team(a.nu)?.name) + ' är ute. Kör nästa runda.' : 'Vem stannade sist? Tryck på laget som åker ut.') : 'En från varje lag. Den som stannar sist åker ut varje runda.'}</p></div>
+    main = `<div class="jc" style="--c:${a.k === 'intro' ? '#cdb5ff' : T.c}"><b>Mellanakt: ${T.n}</b><p class="jq">${a.win ? esc(team(a.win)?.name) + ' vann. Poängen är inlagd.' : a.k === 'intro' ? 'Lagen presenteras. Tavlan kommer av sig själv.' : a.k === 'raket' ? (a.step === 'info' ? `Ämne: ${esc(RAKET[a.i])}. Tryck Nästa lag varje gång någon har svarat.` : a.step === 'brinn' ? `${esc(order()[a.h % a.order.length].name)} håller raketen. ${esc(RAKET[a.i])}.` : `Det small hos ${esc(team(a.lost)?.name)}. Poängen är dragna.`) : a.k === 'tolv' ? (a.step === 'info' ? 'Spelet ropar upp lagen själv. Tryck stopp när spelaren säger stopp, eller låt spelaren trycka på mellanslag.' : a.step === 'redo' ? `${esc(team(a.order[a.h])?.name)} gör sig redo. Klockan startar själv, eller tryck Starta nu.` : a.step === 'kor' ? `${esc(team(a.order[a.h])?.name)} räknar. Tryck när spelaren säger stopp!` : a.step === 'visa' ? `${esc(team(a.order[a.h])?.name)}: ${sek(a.tid[a.order[a.h]])}. Nästa kommer av sig själv.` : 'Alla somnade. Inga poäng.') : a.k === 'sant' ? (a.step === 'info' ? 'Alla ställer sig upp. Vänster är sant, höger är falskt.' : `${esc(SANT[a.i][0])} <b>${SANT[a.i][1] ? 'Sant' : 'Falskt'}.</b> ${esc(SANT[a.i][2])}${a.step === 'svar' ? '<br><b>Bara en person kvar? Tryck på lagets namn.</b>' : ''}`) : a.k === 'halvlek' ? 'Ställningen visas. Passa på att fylla på glasen.' : a.k === 'duell' ? (a.step === 'lott' ? 'Lagen lottas...' : `${esc(team(a.vs[0])?.name)} mot ${esc(team(a.vs[1])?.name)}. ${esc(DUELS[a.i].join('. '))}`) : a.k === 'hjul' ? (a.step === 'info' ? 'Hjulet väljer en sak som alla ska göra direkt.' : a.step === 'snurrar' ? 'Hjulet snurrar...' : `${esc(WHEEL[a.idx][1])}. ${a.step === 'gor' ? '<span data-g></span> sekunder kvar' : 'Tiden är ute'}`) : a.step === 'dans' ? 'Musiken tystnar av sig själv. Håll koll på vem som stannar sist!' : a.step === 'stopp' ? (a.nu ? esc(team(a.nu)?.name) + ' är ute. Kör nästa runda.' : 'Vem stannade sist? Tryck på laget som åker ut.') : 'En från varje lag. Den som stannar sist åker ut varje runda.'}</p></div>
     ${a.k === 'hjul' && /gor|klar/.test(a.step) ? `<div class="jtime"><b style="width:100%;font-size:16px">Vilka hann inte? Tryck för \u2212${MISS}, tryck igen för att ta tillbaka</b>${S.teams.map(t => `<button class="btn ${a.miss.includes(t.id) ? 'main' : ''}" data-a="miss" data-id="${t.id}" aria-pressed="${a.miss.includes(t.id)}">${esc(t.name)}</button>`).join('')}</div>` : ''}${a.k === 'dans' && a.step === 'stopp' && !a.win ? `<div class="jtime"><b style="width:100%;font-size:16px">Vem stannade sist? Tryck igen för att ångra</b>${S.teams.map(t => `<button class="btn ${a.ut.includes(t.id) ? 'main' : ''}" data-a="ut" data-id="${t.id}" aria-pressed="${a.ut.includes(t.id)}">${esc(t.name)}${a.ut.includes(t.id) ? ', ute' : ''}</button>`).join('')}</div>` : ''}${T.v && !a.win && (a.k === 'duell' && a.step !== 'lott' || a.k === 'sant' && a.step === 'svar') ? `<div class="jtime"><b style="width:100%;font-size:16px">Vem vann? Ger ${T.v} poäng</b>${S.teams.filter(t => !a.vs || a.vs.includes(t.id)).map(t => `<button class="btn main big" data-a="vinn" data-id="${t.id}">${esc(t.name)}</button>`).join('')}</div>` : ''}
-    <div class="row">${a.k === 'raket' ? a.step === 'brinn' ? x('vidare', 'Nästa lag<kbd>Mellanslag</kbd>', 1) : x('tand', a.step === 'info' ? 'Tänd raketen' : 'Ny raket', a.step === 'info') + (a.step === 'info' ? x('bytamne', 'Byt ämne') : '') : ''}${a.k === 'tolv' && a.step === 'info' ? x('klocka', 'Starta', 1) : a.k === 'tolv' && a.step === 'kor' ? x('nu', 'Stopp<kbd>Mellanslag</kbd>', 1) : ''}${a.k === 'sant' && !a.win ? a.step === 'fraga' ? x('facit', 'Visa svaret nu') : x('pasta', a.step === 'info' ? 'Första påståendet' : 'Nästa påstående', 1) : ''}${a.k === 'dans' && a.step !== 'dans' && !a.win ? x('dansa', a.step === 'stopp' ? 'Nästa runda' : 'Starta musiken', 1) : ''}${a.k === 'hjul' && a.step === 'info' ? x('snurra', 'Snurra hjulet', 1) : ''}${a.k === 'hjul' && a.step === 'klar' ? x('snurra', 'Snurra igen') : ''}${a.k === 'duell' && !a.win && a.step !== 'lott' ? x('nyduell', 'Byt tävling') + x('lotta', 'Lotta om lagen') : ''}${x('actslut', a.win || a.step === 'klar' || a.k === 'halvlek' ? 'Till tavlan' : 'Hoppa över', a.win || a.step === 'klar' || a.k === 'halvlek')}</div>`; }
+    <div class="row">${a.k === 'raket' ? a.step === 'brinn' ? x('vidare', 'Nästa lag<kbd>Mellanslag</kbd>', 1) : x('tand', a.step === 'info' ? 'Tänd raketen' : 'Ny raket', a.step === 'info') + (a.step === 'info' ? x('bytamne', 'Byt ämne') : '') : ''}${a.k === 'tolv' && a.step === 'info' ? x('klocka', 'Starta', 1) : a.k === 'tolv' && a.step === 'redo' ? x('tolvgo', 'Starta nu') : a.k === 'tolv' && a.step === 'kor' ? x('nu', 'Stopp<kbd>Mellanslag</kbd>', 1) : ''}${a.k === 'sant' && !a.win ? a.step === 'fraga' ? x('facit', 'Visa svaret nu') : x('pasta', a.step === 'info' ? 'Första påståendet' : 'Nästa påstående', 1) : ''}${a.k === 'dans' && a.step !== 'dans' && !a.win ? x('dansa', a.step === 'stopp' ? 'Nästa runda' : 'Starta musiken', 1) : ''}${a.k === 'hjul' && a.step === 'info' ? x('snurra', 'Snurra hjulet', 1) : ''}${a.k === 'hjul' && a.step === 'klar' ? x('snurra', 'Snurra igen') : ''}${a.k === 'duell' && !a.win && a.step !== 'lott' ? x('nyduell', 'Byt tävling') + x('lotta', 'Lotta om lagen') : ''}${x('actslut', a.win || a.step === 'klar' || a.k === 'halvlek' ? 'Till tavlan' : 'Hoppa över', a.win || a.step === 'klar' || a.k === 'halvlek')}</div>`; }
   if (JR) main = `<div class="jtime" style="display:grid"><p class="jq">Börja om med vilka frågor? Lagen är kvar, poängen nollställs.</p><div class="row">${Object.entries(PACKS).map(([k, [n]]) => `<button class="btn main" data-a="restart" data-k="${k}">${n}</button>`).join('')}<button class="btn" data-a="again">Avbryt</button></div></div>` + main;
   if (v === 'end' && !JR) main = `<p class="jq">Vinnaren visas på tv:n.</p><div class="row"><button class="btn main" data-a="again">Börja om</button><button class="btn" data-a="board">Tillbaka till tavlan</button></div>`;
   const timer = v === 'setup' || v === 'board' || v === 'end' || v === 'act' || c?.phase === 'double' || c?.phase === 'answer' || (v === 'final' && S.final.phase !== 'clue') ? '' : `<div class="jtime"><b class="disp" data-t></b><button class="btn" data-a="time">${S.timer.end ? 'Pausa' : 'Starta'}<kbd>T</kbd></button><button class="btn" data-a="timeReset">Nollställ</button><label class="row small" style="margin-left:auto">Sekunder<input class="in" id="jsec" style="width:80px" type="number" min="3" value="${S.secs}" data-c="secs"></label></div>`;
@@ -1401,7 +1539,7 @@ function formE() { const q = slot(), fin = sel === 'final';
   ${fin ? '' : `<label class="f">Låtintro, artist och titel<input class="in" id="efap" value="${esc(q.ap)}" data-e="ap" placeholder="ABBA - Happy New Year"></label><label class="f">Eller egen ljudfil, för det riktiga introt<input class="in" id="efown" type="file" accept="audio/*,.mp3,.m4a,.wav" data-snd="1" style="padding:8px"></label>
   ${q.own ? `<p class="small">Använder ${esc(q.own.n)}. Filen ligger bara i den här webbläsaren.</p><div class="three"><label class="f">Introt börjar vid sekund<input class="in" id="efis" type="number" min="0" step="any" value="${q.is ?? 0}" data-e="is"></label><label class="f">Vid svaret, spela från sekund<input class="in" id="efrs" type="number" min="0" step="any" value="${q.rs ?? 45}" data-e="rs"></label></div>` : ''}${q.ap && !q.own ? `<label class="f">Starta vid sekund i Apples klipp, 0 till 27<input class="in" id="efps" type="number" min="0" max="27" step="any" value="${q.ps ?? 0}" data-e="ps"></label>` : ''}${isSong(q) ? `<div class="row"><button class="btn" data-a="prov">Provlyssna introt</button><button class="btn" data-a="prov2">Provlyssna svaret</button>${q.own ? '<button class="btn" data-a="sdel">Ta bort filen</button>' : ''}</div><p class="small" id="im" role="status"></p>` : ''}`}
   <label class="f">YouTube-klipp<input class="in" id="efyt" value="${esc(q.yt)}" data-e="yt" placeholder="https://www.youtube.com/watch?v="></label><div class="three"><label class="f">Starta vid sekund<input class="in" id="efs" type="number" min="0" value="${q.s ?? ''}" data-e="s"></label><label class="f">Stoppa vid sekund<input class="in" id="efe" type="number" min="0" value="${q.e ?? ''}" data-e="e"></label></div><label class="chk"><input type="checkbox" id="efh" data-e="h" ${q.h ? 'checked' : ''}>Bara ljud tills svaret visas</label><label class="chk"><input type="checkbox" id="efr" data-e="r" ${q.r ? 'checked' : ''}>Spela klippet först när svaret visas</label></fieldset>
-  <fieldset><legend>Svaret</legend><label class="f">Text<input class="in" id="efa" value="${esc(q.a)}" data-e="a"></label>${img('ai', 'Bild som visas med svaret')}</fieldset><p class="small">Allt sparas automatiskt i den här webbläsaren.</p>`; }
+  <fieldset><legend>Svaret</legend><label class="f">Text<input class="in" id="efa" value="${esc(q.a)}" data-e="a"></label><label class="f">Fun fact, visas under svaret<input class="in" id="eff" value="${esc(fact(q))}" data-e="f"></label>${img('ai', 'Bild som visas med svaret')}</fieldset><p class="small">Allt sparas automatiskt i den här webbläsaren.</p>`; }
 $('edit').addEventListener('input', e => { const t = e.target, k = t.dataset.e; if (!k) return;
   if (k === 'cat') B.cats[t.dataset.i].n = t.value; else if (k === 'val') B.values[t.dataset.i] = +t.value || 0; else slot()[k] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? (t.value === '' ? undefined : +t.value) : t.value;
   saveB(); if (k !== 'cat' && k !== 'val') gridE(); });
