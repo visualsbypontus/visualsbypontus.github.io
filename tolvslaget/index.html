@@ -57,7 +57,7 @@ textarea.in{height:auto;padding:10px 12px;resize:vertical}
 /* tavlan */
 #board{bottom:17cqh;padding:2.4cqh 2cqw 1.4cqh;display:grid;gap:1.3cqh .9cqw}
 #board::before{content:"";position:absolute;left:0;right:0;top:2.4cqh;height:4px;background:var(--paper)}
-.flag{position:relative;display:grid;place-items:center;text-align:center;color:var(--ink);background:var(--c);clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%);padding:0 .8cqw 2.6cqh;font-weight:800;font-stretch:100%;font-size:min(2cqw,3.7cqh);line-height:1.02;transform-origin:50% 0;letter-spacing:-.01em;overflow-wrap:break-word}
+.flag{text-wrap:balance;position:relative;display:grid;place-items:center;text-align:center;color:var(--ink);background:var(--c);clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%);padding:0 .8cqw 2.6cqh;font-weight:800;font-stretch:100%;font-size:min(2cqw,3.7cqh);line-height:1.02;transform-origin:50% 0;letter-spacing:-.01em;overflow-wrap:break-word}
 .flag.lg{font-size:min(1.5cqw,2.8cqh)}
 .tile{border-radius:1.4cqh;background:var(--c);color:var(--ink);font-size:min(5cqw,9.4cqh);display:grid;place-items:center;transition:transform .18s;font-variant-numeric:tabular-nums}
 .tile:hover:not(:disabled){transform:scale(1.05) rotate(-1.5deg);z-index:2}
@@ -791,21 +791,21 @@ Vilka tre bokstäver kommer sist i det svenska alfabetet? Säg dem baklänges! =
 const OURS = {
   values: [100, 200, 300, 400, 500, 1000], bonus: true,  // sista raden är extrachanser
   cats: [
-    {n: 'Händelser & snackisar', q: [
+    {n: 'Året i backspegeln', q: [
       {q: 'Den här maskerade artisten vann årets Melodifestival med låten ”My System”.', a: 'Vem är FELICIA?'},
       {q: 'I april åkte fyra astronauter runt den här himlakroppen, för första gången på över 50 år.', a: 'Vad är månen?'},
       {q: 'Efter över ett decennium av väntan släpptes det här spelet i november och tog oss tillbaka till Vice City.', a: 'Vad är GTA VI?'},
       {q: 'De här tre länderna var tillsammans värdar för fotbolls-VM 2026.', a: 'Vilka är USA, Kanada och Mexiko?'},
       {q: 'Den här lilla makaken övergavs av sin mamma och blev internets älskling, med ett gosedjur från IKEA som ständig följeslagare.', a: 'Vem är Punch?'},
       {q: 'Så döpte astronauterna på Artemis II sin rymdkapsel.', a: 'Vad är Integrity?'}]},
-    {n: 'Film & serier', q: [
+    {n: 'Klippt och skuret', q: [
       {q: 'Den här serien om Eleven och monstren i Hawkins tog slut på nyårsnatten för ett år sedan.', a: 'Vad är Stranger Things?'},
       {q: 'I den här filmen återvänder Andy Sachs till chefen från helvetet, Miranda Priestly, nästan 20 år senare.', a: 'Vad är Djävulen bär Prada 2?'},
       {q: 'I den här filmen vaknar Ryan Gosling ensam i rymden och måste rädda solen från att slockna.', a: 'Vad är Project Hail Mary?'},
       {q: 'Den här skådespelaren tar över rätten att döda efter Daniel Craig.', a: 'Vem är Robert Pattinson?'},
       {q: 'Det här spanska bilmärket fick oväntat besök av Draco Malfoy i en reklamfilm.', a: 'Vad är Cupra?'},
       {q: 'Så hette Stranger Things från början, efter orten där serien först skulle utspela sig.', a: 'Vad är Montauk?'}]},
-    {n: 'Vilken låt söker vi?', q: [
+    {n: 'Sätt den på tre', q: [
       {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Midnight Sun med Zara Larsson', ap: 'Zara Larsson - Midnight Sun', ps: 14, is: 0, rs: 45},
       {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Happy New Year med ABBA', ap: 'ABBA - Happy New Year', ps: 8.5, is: 0, rs: 50},
       {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Rakt in i elden med Brandsta City Släckers', ap: 'Brandsta City Släckers - Rakt in i elden', ps: 0, is: 0, rs: 45},
@@ -1642,7 +1642,7 @@ addEventListener('mousemove', stir); addEventListener('resize', size);
   const v = await load('b:vara'), g = await load('b:claude');
   if (v?.cats && v.final) { BB.vara = v; if (!v.bonus && v.values.length === 5) { v.bonus = true; v.values.push(1000); v.cats.forEach((c, i) => { const n = OURS.cats[i]?.q[5]; c.q.push(n ? clone(n) : {q: '', a: ''}); }); }
     const l = v.cats[2]?.q; if (l && /^RAYE/.test(l[2]?.ap) && /^Brandsta/.test(l[3]?.ap)) [l[2], l[3]] = [l[3], l[2]];  // de två bytte plats
-    v.cats.forEach((c, i) => { if (/^Hitlåtar på/.test(c.n)) c.n = OURS.cats[2].n; c.q.forEach((q, r) => { const n = OURS.cats[i]?.q[r]; if (n && q.it) { c.q[r] = clone(n); return; } if (n?.ap && n.ap === q.ap && q.ps == null) q.ps = n.ps; if (n && OLDQ.has(hashQ(q.q || ''))) c.q[r] = {...q, ...n}; }); }); if (OLDQ.has(hashQ(v.final.q || ''))) v.final = clone(OURS.final); }
+    v.cats.forEach((c, i) => { if (/^Hitlåtar på/.test(c.n)) c.n = OURS.cats[2].n; c.n = {'Händelser & snackisar': OURS.cats[0].n, 'Film & serier': OURS.cats[1].n, 'Vilken låt söker vi?': OURS.cats[2].n}[c.n] || c.n; c.q.forEach((q, r) => { const n = OURS.cats[i]?.q[r]; if (n && q.it) { c.q[r] = clone(n); return; } if (n?.ap && n.ap === q.ap && q.ps == null) q.ps = n.ps; if (n && OLDQ.has(hashQ(q.q || ''))) c.q[r] = {...q, ...n}; }); }); if (OLDQ.has(hashQ(v.final.q || ''))) v.final = clone(OURS.final); }
   if (g?.bank || g?.egen) BB.claude = g; else { if (g) put('b:claude-gammal', g); if (!JUDGE || !linked()) { BB.claude = newBoard(); if (!JUDGE) put('b:claude', BB.claude); if (S.pack === 'claude' && S.view !== 'setup') { S.view = 'setup'; S.clue = S.act = S.final = null; S.done = {}; } } }
   useB();
   loadSongs(); render(); post({t: 'hello', full: JUDGE}); let on = linked();
