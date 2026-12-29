@@ -765,7 +765,8 @@ function stopIntro() { itWait = false; clearTimeout(itT); if (!$('ib')) return; 
 function playIntro() { if (!$('ib') || !YT_OK) return; clearTimeout(itT); itWait = true; itFrom = performance.now() + 300; ytCmd('seekTo', [+cur()?.is || 0, true]); ytCmd('playVideo'); }
 setInterval(() => { const f = $('if'); if (f && !f.dataset.ok) f.contentWindow?.postMessage(JSON.stringify({event: 'listening', id: 'if', channel: 'widget'}), 'https://www.youtube.com'); }, 250);
 addEventListener('message', e => { const f = $('if'); if (!f || e.source !== f.contentWindow || e.origin !== 'https://www.youtube.com') return; let d; try { d = JSON.parse(e.data); } catch { return; } f.dataset.ok = 1;
-  if (d.event === 'onError' || d.info?.videoData?.errorCode) { $('im').textContent = 'Introt gick inte att spela. Domaren får nynna!'; return; }
+  if (d.event === 'onError' || d.info?.videoData?.errorCode) { const y = ytId(cur()?.yt), src = f.src; if (y && !src.includes(y)) { delete f.dataset.ok; f.src = src.replace(ytId(cur().it), y); return; }  // reserv: samma tid i musikvideon
+    $('im').textContent = 'Introt gick inte att spela. Domaren får nynna!'; return; }
   const t = d.info?.currentTime, a = +cur()?.is || 0; if (!itWait || performance.now() < itFrom || !(t > a + .02) || t > a + 60) return;
   itWait = false; $('ib').classList.add('playing'); itT = setTimeout(stopIntro, Math.max(0, (a + ISEC - t) * 1000)); });
 const safeImg = u => /^(data:image\/|https?:\/\/|[\w./-]+$)/.test(u || '') ? esc(u) : '';
