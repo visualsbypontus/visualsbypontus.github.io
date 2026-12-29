@@ -243,7 +243,7 @@ function measure() {
     const pace = PACE.find(([part]) => seam.el.matches(part)) || (slow ? ['', 1, 0.2] : null);
     seam.first = Math.min(size.screen * (pace?.[1] ?? 1), seam.top);
     seam.late = !!pace && pace[1] < 1;
-    const way = pace ? seam.first - size.screen * pace[2] : travel;
+    const way = pace ? Math.max(seam.first - size.screen * pace[2], size.screen * 0.6) : travel;
     seam.last = Math.max(seam.first - Math.min(way, next ? (next.top - seam.top) * 0.95 : way), pace ? -Infinity : seam.first * 0.25, Math.min(seam.first - 1, seam.top - size.end));
   });
   threads?.measure();
@@ -344,6 +344,7 @@ function toggleSound(button) {
   film.muted = !loud;
   if (loud) film.dataset.loud = '1'; else delete film.dataset.loud;
   button.classList.toggle('on', loud);
+  button.classList.add('heard');
   button.dataset.on = loud ? '1' : '0';
   if (!loud) return;
   if (!film.dataset.heard) { film.dataset.heard = '1'; film.currentTime = 0; }
@@ -372,9 +373,10 @@ function nextPart(button) {
 /* the wireframe film starts in the very pose of the render, so the line can sweep one over into the other */
 const mesh = $('.dt video');
 function showMesh(button) {
-  const section = button.closest('.dt'), on = button.dataset.mesh === '1';
-  if (on === section.classList.contains('mesh')) return;
-  $$('[data-mesh]', section).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  const section = button.closest('.dt'), on = !section.classList.contains('mesh');
+  button.dataset.on = on ? '1' : '0';
+  section.classList.remove('tease');
+  section.classList.add('tried');
   section.classList.toggle('mesh', on);
   section.classList.remove('in');
   const part = on ? -1 : $$('.dot', section).findIndex((d) => d.getAttribute('aria-pressed') === 'true');
@@ -389,8 +391,12 @@ function runMesh() {
 if (mesh) new IntersectionObserver(([e]) => {
   mesh.seen = e.isIntersecting;
   if (mesh.seen) mesh.preload = 'auto';
+  if (e.intersectionRatio > 0.55 && !mesh.teased && !calm.matches) {
+    mesh.teased = true;
+    setTimeout(() => { const s = mesh.closest('.dt'); if (!s.classList.contains('tried')) s.classList.add('tease'); }, 700);
+  }
   runMesh();
-}, { threshold: 0.15 }).observe(mesh.closest('.dt'));
+}, { threshold: [0.15, 0.6] }).observe($('.dv'));
 async function copyAddress(button) {
   try {
     await navigator.clipboard.writeText(button.dataset.copy);
@@ -410,7 +416,7 @@ const actions = {
   '.pks [data-i]': pickColour,
   '.dot': (b) => showPart(b.closest('.dt'), +b.dataset.part),
   '[data-next]': nextPart,
-  '[data-mesh]': showMesh,
+  '.wf': showMesh,
   '[data-copy]': copyAddress,
   '[data-turn]': (b) => viewer?.turn(+b.dataset.turn),
   'a[data-in]': stepIn,
