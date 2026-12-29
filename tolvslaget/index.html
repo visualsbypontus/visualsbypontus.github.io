@@ -955,16 +955,18 @@ function musGoal() {  // vilken låt, hur starkt och varifrån
   if (v === 'end') g = ['seger', .8, 4.2];
   if (v === 'act') g = a.k === 'intro' ? ['seger', .75, 0] : a.k === 'halvlek' ? ['seger', .5, 4.2] : a.k === 'dans' ? (a.step === 'dans' ? ['dans', 1, 7.4] : a.step === 'stopp' ? ['dans', 0, 0] : ['mys', .45, 0])
     : a.k === 'hjul' ? (/snurrar|gor/.test(a.step) ? ['dans', .7, 44.8] : ['mys', .45, 0]) : a.k === 'raket' ? ['mys', a.step === 'brinn' ? 0 : .45, 0] : a.k === 'tolv' ? ['mys', a.step === 'kor' ? 0 : .45, 0] : a.k === 'sant' ? (a.step === 'fraga' ? ['dans', .6, 44.8] : ['mys', .45, 0]) : ['dans', .55, 29.7];
-  if (g[1] > .2 && ($('meme').firstChild || (g[0] === 'mys' && Date.now() < Mus.duck))) g[1] *= .4;  // musiken viker undan när något viktigare hörs
+  if (g[1] > .3 && ducked() && !(v === 'act' && a.step === 'dans')) g[1] *= .6;  // tavlans musik viker undan lite. Frysleken och den svaga frågemusiken rörs inte
   return {k: g[0], v: g[1] * l, at: g[2]};
 }
 const SRC = {};
 const loadMus = () => { for (const k in TRACKS) { SRC[k] = 'ljud/' + k + '.mp3'; if (location.protocol !== 'file:') fetch(SRC[k]).then(x => x.ok ? x.blob() : Promise.reject()).then(b => { SRC[k] = URL.createObjectURL(b); }).catch(() => {}); } };
 const LOUD = {right: 2200, wrong: 1800, double: 2600, bonus: 2600, lead: 2600, row: 4000, five: 1800, timeup: 1500, midnight: 6500, small: 2600, fest: 2600, actgo: 1500, clap: 2600, drum: 3600, boo: 2300, facit: 900, stopp: 900};
-const Mus = {duck: 0, on: {}, now: '', hard: 0,
+const ducked = () => Date.now() < Mus.duck || !!$('meme').firstChild;
+const Mus = {duck: 0, t: 0, on: {}, now: '', hard: 0,
   tick() { if (JUDGE || !ac) return; const g = musGoal(), key = g.k + g.at; if (key !== this.now && g.v > 0) { this.now = key; const e = this.on[g.k] ||= Object.assign(new Audio(SRC[g.k]), {loop: true, volume: 0}); try { if (g.at || e.paused) e.currentTime = g.at; } catch {} e.play().catch(() => { this.now = ''; }); }
-    for (const [k, e] of Object.entries(this.on)) { const want = k === g.k ? Math.min(1, g.v * TRACKS[k] * 1.6) : 0, d = want - e.volume, st = want === 0 && S.act?.step === 'stopp' ? 1 : .09; e.volume = Math.max(0, Math.min(1, Math.abs(d) < .01 ? want : e.volume + Math.sign(d) * Math.min(Math.abs(d), st))); if (!want && e.volume === 0 && k !== g.k && !e.paused) e.pause(); } } };
-setInterval(() => Mus.tick(), 100);
+    const n = performance.now(), f = 1 - Math.exp(-Math.min(400, n - this.t) / 170); this.t = n;
+    for (const [k, e] of Object.entries(this.on)) { const want = k === g.k ? Math.min(1, g.v * TRACKS[k] * 1.6) : 0, d = want - e.volume; e.volume = Math.abs(d) < .004 || (!want && S.act?.step === 'stopp') ? want : e.volume + d * f; if (!want && e.volume === 0 && k !== g.k && !e.paused) e.pause(); } } };
+setInterval(() => Mus.tick(), 25);
 
 const COLS = ['#ff7f45', '#ffd98a', '#ff9fc6', '#8fd0ff', '#b9ecc4', '#cdb5ff'];
 
@@ -1081,7 +1083,7 @@ const omdome = x => x === 'sov' ? 'Somnade på posten' : tolvDiff(x) < .15 ? 'Ä
 const STOR = ['4', '9', '17', '11', '3', '26', '8', '13', '1', '10', '7', 'Nu?', 'Nej, vänta', 'Snart!', 'Inte än', 'Hoppsan', 'Var var vi?', 'Tick tack', 'Känn ingen press', 'Alla tittar', 'Säker?', '12?', 'Räkna om', 'Vad är klockan?'];
 const unused = (key, n) => { let l = Array.from({length: n}, (x, i) => i).filter(i => !S[key].includes(i)); if (!l.length) { S[key] = []; l = Array.from({length: n}, (x, i) => i); } const i = l[Math.floor(Math.random() * l.length)]; S[key].push(i); return i; };
 const MISS = 100;  // minus för den som inte hinner
-const WHEEL = [['Skåla', 'Skåla med alla i ditt lag', 10], ['Klappa', 'Klappa för värdparet', 6], ['Vädret', 'Snacka om vädret med grannen till höger', 10], ['Golvet', 'Lägg dig på golvet', 7], ['Kramas', 'Krama någon från ett annat lag', 8], ['Selfie', 'Ta en selfie med hela laget', 12], ['Byt plats', 'Byt plats med någon', 8], ['Raketen', 'Låt som en nyårsraket', 6]];  // sista talet är sekunder
+const WHEEL = [['Skåla', 'Skåla med alla i ditt lag', 10], ['Klappa', 'Klappa för värdparet', 6], ['Vädret', 'Snacka om vädret med grannen till höger', 10], ['Golvet', 'Lägg dig på golvet', 7], ['Kramas', 'Krama någon från ett annat lag', 8], ['Selfie', 'Ta en selfie med hela laget', 12], ['Byt plats', 'Byt plats med någon', 8], ['Raketen', 'Låt som en raket och klappa för värdparet', 8]];  // sista talet är sekunder
 
 const A = {
   start(p, fx) { if (S.pack === 'claude' && S.spelad && !B.egen) setB(newBoard()); S.done = {}; S.clue = S.final = null; S.hist = []; S.mm = {last: -9, used: []}; S.gid = uid(); S.qr = false; S.act = null; S.ad = []; newPlan(); S.run = null; S.turn = S.teams[Math.floor(Math.random() * S.teams.length)].id;
@@ -1149,7 +1151,7 @@ const A = {
   end(p, fx) { S.clue = S.act = null; stopT(); S.view = 'end'; fx.push(['win']); },
   board() { S.clue = null; S.final = null; S.act = null; stopT(); S.view = 'board'; },
   setup() { S.clue = S.final = S.act = null; stopT(); S.view = 'setup'; },
-  fun({k}, fx) { if (k !== 'host') { fx.push([k]); return; } let u = MEMES.map((x, i) => i).filter(i => !S.mm.used.includes(i) && !/win|midnight/.test(MEMES[i].on)); if (!u.length) u = MEMES.map((x, i) => i); const i = u[Math.floor(Math.random() * u.length)]; S.mm.used.push(i); fx.push(['meme', i, 0]); },
+  fun({k}, fx) { if (k !== 'host') { fx.push([k]); return; } let u = MEMES.map((x, i) => i).filter(i => !S.mm.used.includes(i) && !/win|midnight/.test(MEMES[i].on)); if (!u.length) u = MEMES.map((x, i) => i).filter(i => i !== S.mm.used[S.mm.used.length - 1]); const i = u[Math.floor(Math.random() * u.length)]; S.mm.used.push(i); fx.push(['meme', i, 0]); },
   memes({n}) { S.memes = n; },
   pack({n}) { if (!PACKS[n]) return false; S.pack = n; useB(); S.done = {}; },
   restart({k}, fx) { if (PACKS[k]) { S.pack = k; useB(); } return A.start({}, fx); },
@@ -1197,18 +1199,20 @@ function act(k, p = {}) {
   if (A[k](p, fx) === false) return;
   if (!NOHIST.has(k)) { S.hist.push(snap); if (S.hist.length > 25) S.hist.shift(); }
   const mm = memeFor(fx, before); if (mm) fx.push(mm);
-  S.rev++; put('state', S); post({t: 'state', S, fx, quiet: QUIET.has(k)}); render(fx); if (!QUIET.has(k)) noMeme(); fx.forEach(play);
+  const still = QUIET.has(k) || (k === 'fun' && p.k !== 'host');
+  S.rev++; put('state', S); post({t: 'state', S, fx, quiet: still}); render(fx); if (!still) noMeme(); fx.forEach(play);
 }
 
 /* ---------- Ljud ---------- */
-let ac = null;
-const wake = () => { if (JUDGE) return; try { ac ||= new AudioContext(); ac.resume(); } catch {} };
+let ac = null, OUT = null, BUS = null, SOLO = null;
+const wake = () => { if (JUDGE) return; try { if (!ac) { ac = new AudioContext(); OUT = ac.createDynamicsCompressor(); OUT.threshold.value = -14; OUT.ratio.value = 8; OUT.attack.value = .004; OUT.connect(ac.destination); } ac.resume(); } catch {} };
+function solo(f) { if (!ac || JUDGE) return f(); const old = SOLO, t = ac.currentTime; if (old) { old.gain.setTargetAtTime(0, t, .03); setTimeout(() => old.disconnect(), 300); } BUS = SOLO = ac.createGain(); SOLO.connect(OUT); try { f(); } finally { BUS = null; } }  // knapparnas ljud och bildernas ljud avlöser varandra i stället för att staplas
 addEventListener('pointerdown', wake); addEventListener('keydown', wake);
 function tone(f, at = 0, d = .2, type = 'triangle', g = .18, to) { if (!ac || JUDGE) return; const t = ac.currentTime + at, o = ac.createOscillator(), v = ac.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
-  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .01); v.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + d + .05); }
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .01); v.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(v).connect(BUS || OUT); o.start(t); o.stop(t + d + .05); }
 function noise(at, d, g = .15, f = 1200) { if (!ac || JUDGE) return; const n = ac.sampleRate * d | 0, b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
-  const s = ac.createBufferSource(), v = ac.createGain(), l = ac.createBiquadFilter(); l.type = 'bandpass'; l.frequency.value = f; l.Q.value = .6; v.gain.value = g; s.buffer = b; s.connect(l).connect(v).connect(ac.destination); s.start(ac.currentTime + at); }
+  const s = ac.createBufferSource(), v = ac.createGain(), l = ac.createBiquadFilter(); l.type = 'bandpass'; l.frequency.value = f; l.Q.value = .6; v.gain.value = g; s.buffer = b; s.connect(l).connect(v).connect(BUS || OUT); s.start(ac.currentTime + at); }
 const bell = at => { [523, 1046, 1396, 2093].forEach((f, i) => tone(f, at, 2.2 - i * .4, 'sine', .14 / (i + 1))); };
 
 /* ---------- Animationer ---------- */
@@ -1285,7 +1289,7 @@ const FX = {
   snurr() { let t = 0; for (let i = 0; i < 46; i++) { t += .025 + .28 * (i / 46) ** 3.4; if (t < 5) noise(t, .025, .3, 2200); } },
   fest(id) { [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .08, .45, 'triangle', .2)); PARTY[draw('r', Object.keys(PARTY))](...spot(id)); },
   meme(i, wait) { const m = MEMES[i]; if (!m) return; memeT.push(setTimeout(() => { const f = `<figure class="${m.a}"><img src="${m.img}" alt="">${m.cap ? `<figcaption class="disp">${esc(m.cap)}</figcaption>` : ''}</figure>`;
-    $('meme').innerHTML = m.a === 'peek' ? `<div class="peekbox">${f}</div>` : f; (MSND[m.s] || MSND.dunk)(); }, wait), setTimeout(noMeme, wait + (m.a === 'lata' ? 4500 : 3250))); },
+    $('meme').innerHTML = m.a === 'peek' ? `<div class="peekbox">${f}</div>` : f; solo(MSND[m.s] || MSND.dunk); }, wait), setTimeout(noMeme, wait + (m.a === 'lata' ? 4500 : 3250))); },
   clap() { for (let i = 0; i < 90; i++) noise(Math.random() * 2.2, .05, .16, 900 + Math.random() * 1500); confetti(cv.clientWidth * .05, cv.clientHeight * .8, 70); confetti(cv.clientWidth * .95, cv.clientHeight * .8, 70); },
   drum() { for (let i = 0; i < 46; i++) noise(i * .05, .07, .04 + i * .005, 260); noise(2.4, 1.1, .4, 4500); },
   boo() { [311, 293, 277, 233].forEach((f, i) => tone(f, i * .34, i === 3 ? 1.1 : .32, 'sawtooth', .09, i === 3 ? 200 : f * .97)); }
@@ -1299,7 +1303,8 @@ const MSND = {
   strike() { noise(0, .7, .3, 160); for (let i = 0; i < 14; i++) noise(.6 + Math.random() * .4, .05, .35, 1100 + Math.random() * 1200); [523, 659, 784, 1046].forEach((f, i) => tone(f, 1.05 + i * .09, .4, 'square', .06)); },
   fras() { noise(0, 2.6, .12, 5200); for (let i = 0; i < 10; i++) noise(Math.random() * 2.2, .03, .2, 3500); }
 };
-function play([k, ...a]) { if (JUDGE) return; if (LOUD[k]) Mus.duck = Math.max(Mus.duck, Date.now() + LOUD[k]); FX[k]?.(...a); }
+function play([k, ...a]) { if (JUDGE) return; if (LOUD[k]) Mus.duck = Math.max(Mus.duck, Date.now() + LOUD[k]); const w = /^(clap|drum|boo|meme)$/.test(k) ? introOn() ? Math.max(0, (sEnd - sNow.currentTime) * 1000 + 150) : S.view === 'clue' && S.clue?.phase === 'clue' && isSong(cur()) ? Math.max(0, sPend - Date.now()) : 0 : 0;  // stör inte de tre sekunderna
+  if (k === 'meme') FX.meme(a[0], (a[1] || 0) + w); else if (/^(clap|drum|boo)$/.test(k)) { if (w) memeT.push(setTimeout(() => { Mus.duck = Date.now() + LOUD[k]; solo(() => FX[k](...a)); }, w)); else solo(() => FX[k](...a)); } else FX[k]?.(...a); }
 
 /* ---------- Spelplanen ---------- */
 const CROWN = '<svg viewBox="0 0 24 20" aria-label="Leder"><path fill="var(--champ)" stroke="var(--ink)" d="M2 18V4l6 6 4-9 4 9 6-6v14z"/></svg>';
@@ -1343,7 +1348,7 @@ function ytBox(q) { const id = ytId(q.yt); if (!id) return '';
   const link = `https://www.youtube.com/watch?v=${id}&t=${+q.s || 0}s`;
   return `<div class="yt">${YT_OK ? `<iframe src="${src}" title="YouTube-klipp" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}${q.h ? `<div class="cover">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<i style="--n:${n * 1.7}"></i>`).join('')}</div>` : ''}${YT_OK ? '' : `<div class="ytmsg"><span>Klippet spelas här när sidan ligger på en webbadress.</span><a href="${link}" target="_blank" rel="noopener">Öppna på YouTube</a></div>`}</div>`; }
 /* Låtintro: tre sekunder ljud, utan video. Ljudet är i första hand en egen fil (ligger bara i den här webbläsaren), annars Apple Musics officiella provklipp. */
-const ISEC = 3, SND = {}; let sNow = null, sEnd = 0, sT = 0;
+const ISEC = 3, SND = {}; let sNow = null, sEnd = 0, sT = 0, sVol = 1, sPend = 0;
 const isSong = q => !!(q && (q.ap || q.own));
 const nrm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const jsonp = u => new Promise((ok, no) => { const cb = 'ap' + uid(), e = document.createElement('script'), end = f => x => { clearTimeout(t); delete window[cb]; e.remove(); f(x); }, t = setTimeout(end(no), 9000); window[cb] = end(ok); e.onerror = end(no); e.src = u + '&callback=' + cb; document.head.append(e); });
@@ -1361,14 +1366,15 @@ const TARGET = -17;
 async function levels(b) { try { const x = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await b.arrayBuffer()), n = x.sampleRate / 10 | 0, l = Math.floor(x.length / n), e = new Float32Array(l); for (let c = 0; c < x.numberOfChannels; c++) { const d = x.getChannelData(c); for (let i = 0; i < l; i++) { let t = 0; for (let j = i * n; j < (i + 1) * n; j += 4) t += d[j] * d[j]; e[i] += t / (n / 4); } } if (x.numberOfChannels === 1) for (let i = 0; i < l; i++) e[i] *= 2; return e; } catch { return null; } }
 function songVol(o, from, len) { const e = o.lvl?.subarray(from * 10 | 0, Math.ceil((from + len) * 10)).filter(x => x > 1e-6); if (!e?.length) return .4; return Math.max(.12, Math.min(1, 10 ** ((TARGET - 10 * Math.log10(e.reduce((a, x) => a + x, 0) / e.length)) / 20))); }
 const loadSongs = () => { B.cats.forEach(c => c.q.forEach(song)); };
-function sStop() { clearTimeout(sT); sNow?.pause(); sNow = null; $('ib')?.classList.remove('playing'); }
+function sStop() { clearTimeout(sT); if (sNow) sPend = 0; sNow?.pause(); sNow = null; $('ib')?.classList.remove('playing'); }
 async function sPlay(q, from, len) { sStop(); const o = song(q), key = clueKey, m = t => { if ($('im')) $('im').textContent = t; }; if (!o) return; if (!o.el && !o.fel) m('Hämtar låten'); await o.klar; if (clueKey !== key) return;
   if (!o.el || o.fel) { m(HOSTED ? 'Låten spelas på den riktiga sidan.' : 'Låten gick inte att hämta. Domaren får nynna!'); return; }
-  sStop(); const e = sNow = o.el; e.volume = songVol(o, from, len); try { e.currentTime = from; } catch {} sEnd = from + len;
+  sStop(); const e = sNow = o.el; sVol = songVol(o, from, len); e.volume = sVol; try { e.currentTime = from; } catch {} sEnd = from + len;
   try { await e.play(); if (sNow === e) { m(''); $('ib')?.classList.add('playing'); } } catch (x) { if (sNow === e) { sNow = null; m(x.name === 'NotAllowedError' ? 'Klicka på knappen för att slå på ljudet.' : 'Låten gick inte att spela. Domaren får nynna!'); } } }
-setInterval(() => { if (sNow && (sNow.currentTime >= sEnd || sNow.ended)) sStop(); }, 40);
+setInterval(() => { if (sNow && (sNow.currentTime >= sEnd || sNow.ended)) sStop(); if (sNow) { const want = sVol * (ducked() && !introOn() ? .45 : 1), d = want - sNow.volume; sNow.volume = Math.abs(d) < .004 ? want : sNow.volume + d * .15; } }, 25);
+const introOn = () => !!sNow && S.view === 'clue' && S.clue?.phase === 'clue';
 const eqs = `<div class="eqs">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<i style="--n:${n * 1.7}"></i>`).join('')}</div>`;
-function introBox() { sStop(); sT = setTimeout(playIntro, 550); return `<div class="yt intro" id="ib"><div class="cover">${eqs}<button class="btn" data-a="intro">Spela introt igen</button><span id="im"></span></div></div>`; }
+function introBox() { sStop(); sPend = Date.now() + 3900; sT = setTimeout(playIntro, 550); return `<div class="yt intro" id="ib"><div class="cover">${eqs}<button class="btn" data-a="intro">Spela introt igen</button><span id="im"></span></div></div>`; }
 function playIntro() { const q = cur(); if (isSong(q) && $('ib')) sPlay(q, iFrom(q), ISEC); }
 const iFrom = q => +(q.own ? q.is : q.ps) || 0;  // var introt börjar, i egen fil eller i Apples klipp
 function songBox(q) { const o = song(q); return `<div class="intro song" id="ib">${o?.art ? `<img class="pic" src="${esc(o.art)}" alt="Omslag">` : ''}<div>${eqs}<span id="im"></span>${o?.link ? `<a href="${esc(o.link)}" target="_blank" rel="noopener">Lyssna på Apple Music</a>` : ''}</div></div>`; }
