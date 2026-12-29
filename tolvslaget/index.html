@@ -1326,7 +1326,7 @@ let sel = [0, 0], saveT = 0;
 const saveB = () => { clearTimeout(saveT); saveT = setTimeout(() => { put('b:' + S.pack, B); post({t: 'board', B, pack: S.pack}); }, 300); };
 const slot = () => sel === 'final' ? B.final : B.cats[sel[0]].q[sel[1]];
 function renderEdit() { const g = B.cats.length;
-  $('edit').innerHTML = `<div class="etop"><h2 class="disp">Redigera: ${PACKS[S.pack][0].toLowerCase()}</h2><button class="btn" data-a="cadd" ${g > 5 ? 'disabled' : ''}>Lägg till kategori</button>${HOSTED ? '' : '<button class="btn" data-a="exp">Spara som fil</button>'}<button class="btn" data-a="paste">Klistra in kategori</button><button class="btn" data-a="imp">Hämta från fil</button><button class="btn" data-a="reset">Återställ</button><button class="btn main" data-a="eclose">Klar</button></div>
+  $('edit').innerHTML = `<div class="etop"><h2 class="disp">Redigera: ${PACKS[S.pack][0].toLowerCase()}</h2><button class="btn" data-a="cadd" ${g > 5 ? 'disabled' : ''}>Lägg till kategori</button>${HOSTED ? '' : '<button class="btn" data-a="exp">Spara som fil</button>'}<button class="btn" data-a="paste">Klistra in kategori</button><button class="btn" data-a="imp">Hämta från fil</button>${HOSTED ? '' : '<button class="btn" data-a="koll">Testa alla låtar</button>'}<button class="btn" data-a="reset">Återställ</button><button class="btn main" data-a="eclose">Klar</button></div>
   <div class="emain"><div class="egrid" id="eg"></div><div class="eform" id="ef"></div></div><input type="file" id="impf" accept=".json" hidden>`; gridE(); formE(); }
 function gridE() { const g = $('eg'); g.style.gridTemplateColumns = `80px repeat(${B.cats.length},minmax(110px,1fr))`;
   g.innerHTML = '<span></span>' + B.cats.map((c, i) => `<div style="display:grid;gap:4px"><input class="in" id="ecn${i}" value="${esc(c.n)}" data-e="cat" data-i="${i}" aria-label="Kategori ${i + 1}"><button class="small" data-a="cdel" data-i="${i}" ${B.cats.length < 3 ? 'disabled' : ''}>Ta bort</button></div>`).join('')
@@ -1403,6 +1403,8 @@ const UI = {
   cadd() { B.cats.push({n: 'Ny kategori', q: B.values.map(() => ({q: '', a: ''}))}); sel = [B.cats.length - 1, 0]; saveB(); renderEdit(); },
   cdel(d) { B.cats.splice(+d.i, 1); S.done = {}; S.doubles = []; sel = [0, 0]; saveB(); renderEdit(); },
   exp() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(B, null, 1)], {type: 'application/json'})); a.download = 'tolvslaget-fragor.json'; a.click(); }, imp() { $('impf').click(); },
+  async koll() { const l = [...OURS.cats, ...BANK.cats].flatMap(c => c.q).filter(q => q.ap), bad = [], ok = []; for (const [i, q] of l.entries()) { ask('Testar låtarna', `${i + 1} av ${l.length}: ${q.ap}`, []); let x = null; try { x = await findSong(q.ap); } catch {} (x ? ok : bad).push(x ? x.artistName + ' - ' + x.trackName : q.ap); await new Promise(f => setTimeout(f, 700)); if ($('dlg').hidden) return; }
+    ask(bad.length ? 'Några låtar hittades inte' : 'Alla låtar fungerar', bad.length ? 'Saknas: ' + bad.join('; ') + '. Prova igen om en stund.' : 'Hittade: ' + ok.join('; '), []); },
   reset() { ask('Återställ frågorna?', 'Dina ändringar i de här frågorna försvinner.', [['resetok', 'Återställ']]); }, resetok() { $('dlg').hidden = true; B = BB[S.pack] = S.pack === 'claude' ? newBoard() : clone(OURS); sel = [0, 0]; saveB(); renderEdit(); }
 };
 // En ändring i ett fält ritar om sidan. Vänta tills klicket är klart, annars försvinner knappen under muspekaren.
