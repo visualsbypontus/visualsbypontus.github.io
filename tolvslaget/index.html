@@ -343,7 +343,7 @@ const MEMES = [
 const svg = s => 'data:image/svg+xml,' + encodeURIComponent(s);
 const JAM = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="960" height="480"><path fill="#009b3a" d="M0 0h120v60H0z"/><path d="M0 0l60 30L0 60zM120 0L60 30l60 30z"/><path stroke="#fed100" stroke-width="11" d="M0 0l120 60M120 0L0 60"/></svg>');
 const DAN = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 28" width="925" height="700"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg>');
-// ap låt som söks upp hos Apple Music, own egen ljudfil, is introts start, rs start när svaret visas (bara egen fil)
+// ap låt som söks upp hos Apple Music, own egen ljudfil, is och ps introts start (egen fil och Apples klipp), rs start när svaret visas (bara egen fil)
 // q fråga, a svar, qi bild till frågan, ai bild till svaret, yt YouTube-länk, s/e start och slut i sekunder, h dölj videon tills svaret visas
 const SAMPLE = {
   values: [100, 200, 300, 400, 500, 1000], bonus: true,  // sista raden är extrachanser
@@ -403,12 +403,12 @@ const OURS = {
       {q: 'Det här spanska bilmärket fick oväntat besök av Draco Malfoy i en reklamfilm.', a: 'Vad är Cupra?'},
       {q: 'Så hette Stranger Things från början, efter orten där serien först skulle utspela sig.', a: 'Vad är Montauk?'}]},
     {n: 'Vilken låt söker vi?', q: [
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Midnight Sun med Zara Larsson', ap: 'Zara Larsson - Midnight Sun', is: 0, rs: 45},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Happy New Year med ABBA', ap: 'ABBA - Happy New Year', is: 0, rs: 50},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Where Is My Husband! med RAYE', ap: 'RAYE - Where Is My Husband', is: 0, rs: 30},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Rakt in i elden med Brandsta City Släckers', ap: 'Brandsta City Släckers - Rakt in i elden', is: 0, rs: 45},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Pilé med Mauvais Djo', ap: 'Mauvais Djo - Pilé', is: 0, rs: 30},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Est-ce que tu m\'aimes? med GIMS', ap: 'GIMS - Est-ce que tu m\'aimes', is: 0, rs: 50}]},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Midnight Sun med Zara Larsson', ap: 'Zara Larsson - Midnight Sun', ps: 14, is: 0, rs: 45},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Happy New Year med ABBA', ap: 'ABBA - Happy New Year', ps: 8.5, is: 0, rs: 50},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Where Is My Husband! med RAYE', ap: 'RAYE - Where Is My Husband', ps: 18.3, is: 0, rs: 30},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Rakt in i elden med Brandsta City Släckers', ap: 'Brandsta City Släckers - Rakt in i elden', ps: 0, is: 0, rs: 45},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Pilé med Mauvais Djo', ap: 'Mauvais Djo - Pilé', ps: 21, is: 0, rs: 30},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Est-ce que tu m\'aimes? med GIMS', ap: 'GIMS - Est-ce que tu m\'aimes', ps: 0, is: 0, rs: 50}]},
     {n: 'Sverige, Sverige, älskade land', q: [
       {q: 'Den här rosa drycken blev en snackis våren 2026, och hyllorna gapade tomma.', a: 'Vad är Arlas jordgubbsmjölk?'},
       {q: 'Den här deltagaren i Gift vid första ögonkastet XL ville inte att hans fru skulle umgås privat med manliga vänner.', a: 'Vem är Urban Nyman?'},
