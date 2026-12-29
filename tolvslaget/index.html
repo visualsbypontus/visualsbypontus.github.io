@@ -217,6 +217,7 @@ textarea.in{height:auto;padding:10px 12px;resize:vertical}
 .dbl.bx{background:var(--ink)}.dbl.bx .rays{background:repeating-conic-gradient(#4d0a2b 0 10deg,var(--ink) 10deg 20deg)}.dbl.bx b{background:var(--champ);color:var(--ink)}.dbl.bx b+b{background:var(--tang)}.dbl.bx p{max-width:80cqw;text-align:center}
 .intro .cover{flex-direction:column;gap:3cqh;font-weight:700;font-size:max(16px,2.4cqh);text-align:center;padding:0 4%}.eqs{height:52%;display:flex;gap:1cqw;align-items:center;justify-content:center}.intro .eqs i{height:100%}
 .intro:not(.playing) .cover i{animation:none;transform:scaleY(.12)}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2cqw;align-items:center;width:100%;height:100%}.song .pic{height:min(34cqh,20cqw);width:min(34cqh,20cqw);object-fit:cover}.song>div{display:grid;gap:1.6cqh;height:70%;align-content:center;justify-items:center;font-weight:700;font-size:max(14px,2cqh)}.song a{color:inherit}.song .eqs{height:18cqh;gap:.7cqw}.song .eqs i{width:.9cqw;height:100%;border-radius:9cqw;background:var(--ink);animation:eq .9s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.23s)}.song:not(.playing) .eqs i{animation:none;transform:scaleY(.12)}
 .vs{display:flex;align-items:center;justify-content:center;gap:2cqw;position:relative;font-size:var(--f)}.vs i{font-style:normal;font-size:min(3cqw,6cqh)}
 .slot{background:#fff;height:1.6em;width:37cqw;overflow:hidden;border:.6cqh solid var(--ink)}.slot b{display:block;line-height:1.5em;height:1.6em;padding:0 .3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1em}
 .slot div{animation:slot var(--t) cubic-bezier(.15,.7,.1,1) both}@keyframes slot{from{transform:none}to{transform:translateY(calc(-100% + 1.6em))}}
@@ -340,6 +341,7 @@ const MEMES = [
 const svg = s => 'data:image/svg+xml,' + encodeURIComponent(s);
 const JAM = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="960" height="480"><path fill="#009b3a" d="M0 0h120v60H0z"/><path d="M0 0l60 30L0 60zM120 0L60 30l60 30z"/><path stroke="#fed100" stroke-width="11" d="M0 0l120 60M120 0L0 60"/></svg>');
 const DAN = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 28" width="925" height="700"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg>');
+// ap låt som söks upp hos Apple Music, own egen ljudfil, is introts start, rs start när svaret visas (bara egen fil)
 // q fråga, a svar, qi bild till frågan, ai bild till svaret, yt YouTube-länk, s/e start och slut i sekunder, h dölj videon tills svaret visas
 const SAMPLE = {
   values: [100, 200, 300, 400, 500, 1000], bonus: true,  // sista raden är extrachanser
@@ -399,12 +401,12 @@ const OURS = {
       {q: 'Det här spanska bilmärket fick oväntat besök av Draco Malfoy i en reklamfilm.', a: 'Vad är Cupra?'},
       {q: 'Så hette Stranger Things från början, efter orten där serien först skulle utspela sig.', a: 'Vad är Montauk?'}]},
     {n: 'Vilken låt söker vi?', q: [
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Midnight Sun med Zara Larsson', it: 'https://www.youtube.com/watch?v=WQ8T8aVBv0A', is: 0, yt: 'https://www.youtube.com/watch?v=uvY8fdgezLQ', s: 45, e: 85, r: true},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Happy New Year med ABBA', it: 'https://www.youtube.com/watch?v=dpdz82zW0kU', is: 0, yt: 'https://www.youtube.com/watch?v=3Uo0JAUWijM', s: 50, e: 90, r: true},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Where Is My Husband! med RAYE', it: 'https://www.youtube.com/watch?v=V3NbrjVPIHM', is: 0, yt: 'https://www.youtube.com/watch?v=rK5TyISxZ_M', s: 0, e: 40, r: true},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Rakt in i elden med Brandsta City Släckers', it: 'https://www.youtube.com/watch?v=giARFD2qCaE', is: 0, yt: 'https://www.youtube.com/watch?v=2q1h-8hkwBA', s: 45, e: 85, r: true},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Pilé med Mauvais Djo', it: 'https://www.youtube.com/watch?v=jodJzaVZfj8', is: 0, yt: 'https://www.youtube.com/watch?v=jodJzaVZfj8', s: 30, e: 70, r: true},
-      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Est-ce que tu m\'aimes? med GIMS', it: 'https://www.youtube.com/watch?v=ifvd57oV3Ng', is: 0, yt: 'https://www.youtube.com/watch?v=6TpyRE_juyA', s: 50, e: 90, r: true}]},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Midnight Sun med Zara Larsson', ap: 'Zara Larsson - Midnight Sun', is: 0, rs: 45},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Happy New Year med ABBA', ap: 'ABBA - Happy New Year', is: 0, rs: 50},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Where Is My Husband! med RAYE', ap: 'RAYE - Where Is My Husband', is: 0, rs: 30},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Rakt in i elden med Brandsta City Släckers', ap: 'Brandsta City Släckers - Rakt in i elden', is: 0, rs: 45},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Pilé med Mauvais Djo', ap: 'Mauvais Djo - Pilé', is: 0, rs: 30},
+      {q: 'Vilken låt är det här? Låtnamnet räcker.', a: 'Est-ce que tu m\'aimes? med GIMS', ap: 'GIMS - Est-ce que tu m\'aimes', is: 0, rs: 50}]},
     {n: 'Sverige, Sverige, älskade land', q: [
       {q: 'Den här rosa drycken blev en snackis våren 2026, och hyllorna gapade tomma.', a: 'Vad är Arlas jordgubbsmjölk?'},
       {q: 'Den här deltagaren i Gift vid första ögonkastet XL ville inte att hans fru skulle umgås privat med manliga vänner.', a: 'Vem är Urban Nyman?'},
@@ -430,7 +432,7 @@ const TRACKS = {mys: .62, dans: .5, seger: .5};  // grundvolym, så att låtarna
 function musGoal() {  // vilken låt, hur starkt och varifrån
   const v = S.view, c = S.clue, a = S.act, q = cur(), l = {av: 0, svag: .5, lagom: 1}[S.mus] ?? 1; let g = ['mys', .5, 0];
   if (v === 'board') g = ['mys', .34, 0];
-  if (v === 'clue' && q?.it && c.phase !== 'double') g = ['mys', 0, 0]; else if (v === 'clue') g = c.phase === 'double' ? ['dans', .5, 29.7] : c.team || (q?.yt && (!q.r || c.phase === 'answer')) ? ['mys', 0, 0] : ['mys', .13, 0];
+  if (v === 'clue' && isSong(q) && c.phase !== 'double') g = ['mys', 0, 0]; else if (v === 'clue') g = c.phase === 'double' ? ['dans', .5, 29.7] : c.team || (q?.yt && (!q.r || c.phase === 'answer')) ? ['mys', 0, 0] : ['mys', .13, 0];
   if (v === 'final') g = S.final.phase === 'cat' ? ['seger', .55, 0] : S.final.phase === 'clue' ? ['dans', .22, 59.9] : ['mys', .15, 0];
   if (v === 'end') g = ['seger', .9, 4.2];
   if (v === 'act') g = a.k === 'intro' ? ['seger', .85, 0] : a.k === 'halvlek' ? ['seger', .6, 4.2] : a.k === 'dans' ? (a.step === 'dans' ? ['dans', 1, 7.4] : a.step === 'stopp' ? ['dans', 0, 0] : ['mys', .3, 0]) : a.k === 'hjul' ? (/snurrar|gor/.test(a.step) ? ['dans', .7, 44.8] : ['mys', .3, 0]) : ['dans', .35, 29.7];
@@ -525,7 +527,7 @@ const A = {
   pick({k}, fx) { const [c, r] = k.split('-').map(Number); const bx = isX(r), dd = bx || S.doubles.includes(k) && !S.done[k];
     S.clue = {c, r, bx, phase: dd ? 'double' : 'clue', team: dd ? S.turn : null, bet: bx ? B.values[r] : null, dd, wrong: [], won: null, by: null, pid: null, open: S.buzz === 'direkt'}; S.qr = false; S.view = 'clue'; S.media = 'play'; stopT(); fx.push([bx ? 'bonus' : dd ? 'double' : 'open']); },
   nextteam() { const i = S.teams.findIndex(t => t.id === S.clue.team); S.clue.team = S.teams[(i + 1) % S.teams.length].id; },
-  intro(p, fx) { if (!cur()?.it || S.clue?.phase !== 'clue') return false; fx.push(['intro']); },
+  intro(p, fx) { if (!isSong(cur()) || S.clue?.phase !== 'clue') return false; fx.push(['intro']); },
   bet({id, n}) { S.clue.team = id; if (S.clue.bx) { S.clue.bet = B.values[S.clue.r]; return; } S.clue.bet = Math.min(maxBet(id), Math.max(0, Math.round(n) || 0)); },
   go(p, fx) { if (S.clue.bet == null) S.clue.bet = Math.min(maxBet(S.clue.team), B.values[S.clue.r]); S.clue.phase = 'clue'; fx.push(['open']); },
   ans({id, by, pid}, fx) { const c = S.clue; if (!c || c.phase !== 'clue' || c.wrong.includes(id) || (c.dd && c.team !== id)) return false; c.team = id; c.by = by || null; c.pid = pid || null; S.media = 'pause'; startT(); fx.push(['buzz']); },
@@ -757,29 +759,41 @@ function ytBox(q) { const id = ytId(q.yt); if (!id) return '';
   const src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&start=${+q.s || 0}${+q.e ? '&end=' + +q.e : ''}`;
   const link = `https://www.youtube.com/watch?v=${id}&t=${+q.s || 0}s`;
   return `<div class="yt">${YT_OK ? `<iframe src="${src}" title="YouTube-klipp" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}${q.h ? `<div class="cover">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<i style="--n:${n * 1.7}"></i>`).join('')}</div>` : ''}${YT_OK ? '' : `<div class="ytmsg"><span>Klippet spelas här när sidan ligger på en webbadress.</span><a href="${link}" target="_blank" rel="noopener">Öppna på YouTube</a></div>`}</div>`; }
-/* Låtintro: spelar de första tre sekunderna bakom ett skynke. Tiden räknas från när ljudet faktiskt rör sig, så reklam och laddning äter inte upp den. */
-const ISEC = 3; let itWait = false, itT = 0, itFrom = 0;
-function introBox(q) { itWait = true; itFrom = 0; clearTimeout(itT);
-  return `<div class="yt intro" id="ib">${YT_OK ? `<iframe id="if" src="https://www.youtube.com/embed/${ytId(q.it)}?autoplay=1&controls=0&rel=0&playsinline=1&enablejsapi=1&start=${+q.is || 0}&origin=${encodeURIComponent(location.origin)}" title="Låtintro" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}<div class="cover"><div class="eqs">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<i style="--n:${n * 1.7}"></i>`).join('')}</div>${YT_OK ? '<button class="btn" data-a="intro">Spela introt igen</button><span id="im"></span>' : '<span>Introt spelas här när sidan ligger på en webbadress.</span>'}</div></div>`; }
-function stopIntro() { itWait = false; clearTimeout(itT); if (!$('ib')) return; ytCmd('pauseVideo'); ytCmd('seekTo', [+cur()?.is || 0, true]); $('ib').classList.remove('playing'); }
-function playIntro() { if (!$('ib') || !YT_OK) return; clearTimeout(itT); itWait = true; itFrom = performance.now() + 300; ytCmd('seekTo', [+cur()?.is || 0, true]); ytCmd('playVideo'); }
-setInterval(() => { const f = $('if'); if (f && !f.dataset.ok) f.contentWindow?.postMessage(JSON.stringify({event: 'listening', id: 'if', channel: 'widget'}), 'https://www.youtube.com'); }, 250);
-addEventListener('message', e => { const f = $('if'); if (!f || e.source !== f.contentWindow || e.origin !== 'https://www.youtube.com') return; let d; try { d = JSON.parse(e.data); } catch { return; } f.dataset.ok = 1;
-  if (d.event === 'onError' || d.info?.videoData?.errorCode) { const y = ytId(cur()?.yt), src = f.src; if (y && !src.includes(y)) { delete f.dataset.ok; f.src = src.replace(ytId(cur().it), y); return; }  // reserv: samma tid i musikvideon
-    $('im').textContent = 'Introt gick inte att spela. Domaren får nynna!'; return; }
-  const t = d.info?.currentTime, a = +cur()?.is || 0; if (!itWait || performance.now() < itFrom || !(t > a + .02) || t > a + 60) return;
-  itWait = false; $('ib').classList.add('playing'); itT = setTimeout(stopIntro, Math.max(0, (a + ISEC - t) * 1000)); });
+/* Låtintro: tre sekunder ljud, utan video. Ljudet är i första hand en egen fil (ligger bara i den här webbläsaren), annars Apple Musics officiella provklipp. */
+const ISEC = 3, SND = {}; let sNow = null, sEnd = 0, sT = 0;
+const isSong = q => !!(q && (q.ap || q.own));
+const nrm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const jsonp = u => new Promise((ok, no) => { const cb = 'ap' + uid(), e = document.createElement('script'), end = f => x => { clearTimeout(t); delete window[cb]; e.remove(); f(x); }, t = setTimeout(end(no), 9000); window[cb] = end(ok); e.onerror = end(no); e.src = u + '&callback=' + cb; document.head.append(e); });
+async function findSong(ap) { const [ar, ti] = ap.includes(' - ') ? ap.split(' - ').map(nrm) : ['', nrm(ap)];
+  for (const land of ['SE', 'US']) try { const r = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(ap.replace(' - ', ' '))}&country=${land}&media=music&entity=song&limit=25`);
+    const l = r.results.filter(x => x.previewUrl && nrm(x.artistName).includes(ar) && (nrm(x.trackName).includes(ti) || !ar) && !/\b(live|remix|karaoke|sped|slowed|instrumental|acoustic)\b/.test(nrm(x.trackName))).sort((x, y) => x.trackName.length - y.trackName.length); if (l[0]) return l[0]; } catch {}
+  return null; }
+const sKey = q => q.own ? q.own.k : 'ap:' + q.ap;
+function song(q) { if (JUDGE || !isSong(q)) return null; const k = sKey(q); if (SND[k] && !SND[k].fel) return SND[k]; const o = SND[k] = {own: !!q.own, el: null};
+  o.klar = (async () => { let url; if (q.own) { const b = await load('ljud:' + k); if (b) url = URL.createObjectURL(b); } else if (!HOSTED) { const x = await findSong(q.ap); if (x) { url = x.previewUrl; o.t = x.trackName + ', ' + x.artistName; o.art = x.artworkUrl100?.replace('100x100', '600x600'); o.link = x.trackViewUrl; } }
+    if (!url) { o.fel = 1; return; } o.el = Object.assign(new Audio(url), {preload: 'auto'}); o.el.onerror = () => { o.fel = 1; }; })(); return o; }
+const loadSongs = () => { B.cats.forEach(c => c.q.forEach(song)); };
+function sStop() { clearTimeout(sT); sNow?.pause(); sNow = null; $('ib')?.classList.remove('playing'); }
+async function sPlay(q, from, len) { sStop(); const o = song(q), key = clueKey, m = t => { if ($('im')) $('im').textContent = t; }; if (!o) return; if (!o.el && !o.fel) m('Hämtar låten'); await o.klar; if (clueKey !== key) return;
+  if (!o.el || o.fel) { m(HOSTED ? 'Låten spelas på den riktiga sidan.' : 'Låten gick inte att hämta. Domaren får nynna!'); return; }
+  sStop(); const e = sNow = o.el; e.volume = 1; try { e.currentTime = from; } catch {} sEnd = from + len;
+  try { await e.play(); if (sNow === e) { m(''); $('ib')?.classList.add('playing'); } } catch (x) { if (sNow === e) { sNow = null; m(x.name === 'NotAllowedError' ? 'Klicka på knappen för att slå på ljudet.' : 'Låten gick inte att spela. Domaren får nynna!'); } } }
+setInterval(() => { if (sNow && (sNow.currentTime >= sEnd || sNow.ended)) sStop(); }, 40);
+const eqs = `<div class="eqs">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<i style="--n:${n * 1.7}"></i>`).join('')}</div>`;
+function introBox() { sStop(); sT = setTimeout(playIntro, 550); return `<div class="yt intro" id="ib"><div class="cover">${eqs}<button class="btn" data-a="intro">Spela introt igen</button><span id="im"></span></div></div>`; }
+function playIntro() { const q = cur(); if (isSong(q) && $('ib')) sPlay(q, q.own ? +q.is || 0 : 0, ISEC); }
+function songBox(q) { const o = song(q); return `<div class="intro song" id="ib">${o?.art ? `<img class="pic" src="${esc(o.art)}" alt="Omslag">` : ''}<div>${eqs}<span id="im"></span>${o?.link ? `<a href="${esc(o.link)}" target="_blank" rel="noopener">Lyssna på Apple Music</a>` : ''}</div></div>`; }
 const safeImg = u => /^(data:image\/|https?:\/\/|[\w./-]+$)/.test(u || '') ? esc(u) : '';
 
 function renderClue() {
   const el = $('clue'), fin = S.view === 'final', c = S.clue, q = cur();
-  if (!(S.view === 'clue' || fin) || !q) { el.hidden = true; el.innerHTML = ''; clueKey = ''; return; }
+  if (!(S.view === 'clue' || fin) || !q) { el.hidden = true; el.innerHTML = ''; clueKey = ''; if (sNow) sStop(); return; }
   const ph = fin ? S.final.phase : c.phase, key = fin ? 'f' + (ph === 'cat') : c.c + '-' + c.r + (ph === 'double');
   const open = ph === 'answer';
   if (key !== clueKey) {
     const first = !clueKey; clueKey = key; el.hidden = false; if (first && c) lastRect = document.querySelector(`.tile[data-k="${c.c}-${c.r}"]`)?.getBoundingClientRect(); el.style.setProperty('--c', fin ? '#ffd98a' : colr(c.c));
     if (ph === 'double' || ph === 'cat') el.innerHTML = `<div class="dbl ${c?.bx ? 'bx' : ''}"><div class="rays"></div><b class="disp">${fin ? 'Final' : c.bx ? 'Extra' : 'Dubbel'}</b><b class="disp">${fin ? 'frågan' : c.bx ? 'chansen' : 'chans'}</b><p id="dtxt"></p></div>`;
-    else { const len = (q.q || '').length, clip = q.yt && ytId(q.yt), media = !fin && ytId(q.it) ? introBox(q) : clip && !q.r ? ytBox(q) : safeImg(q.qi) ? `<img class="pic" src="${safeImg(q.qi)}" alt="Bild till frågan">` : '', ai = safeImg(q.ai);
+    else { const len = (q.q || '').length, clip = q.yt && ytId(q.yt), media = !fin && isSong(q) ? introBox(q) : clip && !q.r ? ytBox(q) : safeImg(q.qi) ? `<img class="pic" src="${safeImg(q.qi)}" alt="Bild till frågan">` : '', ai = safeImg(q.ai);
       el.innerHTML = `<div class="chead"><span>${esc(fin ? 'Finalfrågan: ' + q.n : B.cats[c.c].n)}</span>${fin ? '' : `<span class="disp">${valueFor()}</span>`}</div><div id="dial" class="off"><svg viewBox="-50 -50 100 100"><path id="pie" fill="var(--tang)"/><circle r="47" fill="none" stroke="var(--ink)" stroke-width="5"/></svg><b class="disp" data-t></b></div>
       <div class="cbody ${media ? 'med' : ''}"><p class="q ${len > 130 ? 'l' : len > 62 ? 'm' : ''}">${esc(q.q)}</p>${media || ai || clip ? `<div class="mbox" id="mb" ${media ? '' : 'hidden'}>${media}</div>` : ''}</div>${fin || S.buzz === 'av' || c.dd ? '' : '<div class="buz" id="buz"></div>'}<div class="ans disp ${(q.a || '').length > 19 ? 'l' : ''}">${esc(q.a)}</div>`; }
     if (first && lastRect && !calm) { const r = lastRect, s = el.getBoundingClientRect(), x = r.left - s.left + r.width / 2, y = r.top - s.top + r.height / 2; const t = draw('o', ['zoom', 'iris', 'fall', 'flip', 'zoom']);
@@ -791,11 +805,12 @@ function renderClue() {
   }
   const d = $('dtxt'); if (d) d.textContent = fin ? q.n + '. Bestäm er insats!' : c.bx ? `Bara ${team(c.team)?.name || 'laget'} får svara. Rätt ger +${c.bet}, fel ger \u2212${c.bet}.` : c.bet != null && team(c.team) ? `${team(c.team).name} satsar ${c.bet}` : `${team(c.team)?.name || 'Laget'}, hur mycket satsar ni?`;
   const was = el.classList.contains('open'); el.classList.toggle('open', open);
-  if (open && !was && q.r && ytId(q.yt) && $('mb')) { $('mb').hidden = false; $('mb').parentNode.classList.add('med'); $('mb').innerHTML = ytBox({...q, h: false}); }
+  if (open && !was && !fin && isSong(q)) { $('mb').innerHTML = songBox(q); sPlay(q, q.own ? q.rs ?? 45 : 0, 30); }
+  else if (open && !was && q.r && ytId(q.yt) && $('mb')) { $('mb').hidden = false; $('mb').parentNode.classList.add('med'); $('mb').innerHTML = ytBox({...q, h: false}); }
   else if (open && !was && safeImg(q.ai) && $('mb')) { $('mb').hidden = false; $('mb').parentNode.classList.add('med'); if (!q.yt) $('mb').innerHTML = `<img class="pic" src="${safeImg(q.ai)}" alt="Bild till svaret">`; }
   if (!open && was && $('mb')) clueKey = '', renderClue();
   const bz = $('buz'); if (bz) { const o = c.open && !c.team; bz.hidden = !!c.team || ph !== 'clue'; bz.classList.toggle('go', o); bz.textContent = o ? 'Tryck nu!' : 'Vänta på domaren'; }
-  el.classList.toggle('paused', S.media !== 'play'); if (S.media !== lastMedia) { lastMedia = S.media; if (q.it && !open) { if (S.media !== 'play') stopIntro(); } else ytCmd(S.media === 'play' ? 'playVideo' : 'pauseVideo'); }
+  el.classList.toggle('paused', S.media !== 'play'); if (S.media !== lastMedia) { lastMedia = S.media; if (isSong(q)) { if (S.media !== 'play') { clearTimeout(sT); sNow?.pause(); if (!open) sStop(); } else if (open) sNow?.play().catch(() => {}); } else ytCmd(S.media === 'play' ? 'playVideo' : 'pauseVideo'); }
 }
 let actKey = '';
 function renderAct() { const el = $('act'), a = S.act; el.hidden = S.view !== 'act' || !a; if (el.hidden) { actKey = ''; el.innerHTML = ''; return; }
@@ -862,7 +877,7 @@ function renderJudge() {
   if (q) { const ph = v === 'final' ? S.final.phase : c.phase;
     main = `<div class="jc" style="--c:${v === 'final' ? '#ffd98a' : colr(c.c)}"><b>${esc(v === 'final' ? 'Finalfrågan: ' + q.n : B.cats[c.c].n + ', ' + valueFor() + ' poäng')}${c?.dd ? c.bx ? ' (extrachansen)' : ' (dubbel chans)' : ''}</b><p class="jq">${esc(q.q)}</p><div class="ja"><small>${ph === 'answer' ? 'Svaret visas på tv:n' : 'Rätt svar, syns bara här'}</small>${esc(q.a)}</div></div>`;
     if (ph === 'double') main += `<div class="jtime"><label class="f">Lag<select class="in" id="jbt" data-c="bett">${S.teams.map(t => `<option value="${t.id}" ${t.id === c.team ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>${c.bx ? `<span class="small" style="flex:1">Bara det här laget får svara. Rätt ger +${c.bet}, fel ger \u2212${c.bet}.</span>` : `<label class="f">Insats, högst ${maxBet(c.team)}<input class="in" id="jbn" type="number" min="0" step="100" value="${c.bet ?? Math.min(maxBet(c.team), B.values[c.r])}" data-c="betn"></label>`}</div><button class="btn main big" data-a="go">Visa frågan</button>`;
-    else { main += `<div class="row">${ph !== 'answer' ? `<button class="btn main big" data-a="reveal">${ph === 'cat' ? 'Visa frågan' : 'Visa svaret'}<kbd>Mellanslag</kbd></button>` : v === 'final' ? '<button class="btn main big" data-a="end">Visa vinnaren</button>' : '<button class="btn main big" data-a="back">Till tavlan<kbd>Mellanslag</kbd></button>'}${ph === 'clue' && v === 'clue' ? '<button class="btn" data-a="back">Stäng frågan</button>' : ''}${q.it && ph === 'clue' ? '<button class="btn" data-a="intro">Spela introt igen</button>' : q.yt ? `<button class="btn" data-a="media">${S.media === 'play' ? 'Pausa klippet' : 'Spela klippet'}</button>` : ''}</div>`; } }
+    else { main += `<div class="row">${ph !== 'answer' ? `<button class="btn main big" data-a="reveal">${ph === 'cat' ? 'Visa frågan' : 'Visa svaret'}<kbd>Mellanslag</kbd></button>` : v === 'final' ? '<button class="btn main big" data-a="end">Visa vinnaren</button>' : '<button class="btn main big" data-a="back">Till tavlan<kbd>Mellanslag</kbd></button>'}${ph === 'clue' && v === 'clue' ? '<button class="btn" data-a="back">Stäng frågan</button>' : ''}${isSong(q) && ph === 'clue' ? '<button class="btn" data-a="intro">Spela introt igen</button>' : q.yt || isSong(q) ? `<button class="btn" data-a="media">${S.media === 'play' ? 'Pausa klippet' : 'Spela klippet'}</button>` : ''}</div>`; } }
   if (v === 'act') { const a = S.act, T = ACTS[a.k], x = (k, t, m) => `<button class="btn ${m ? 'main big' : ''}" data-a="${k}">${t}</button>`;
     main = `<div class="jc" style="--c:${a.k === 'intro' ? '#cdb5ff' : T.c}"><b>Mellanakt: ${T.n}</b><p class="jq">${a.win ? esc(team(a.win)?.name) + ' vann. Poängen är inlagd.' : a.k === 'intro' ? 'Lagen presenteras. Tavlan kommer av sig själv.' : a.k === 'halvlek' ? 'Ställningen visas. Passa på att fylla på glasen.' : a.k === 'duell' ? (a.step === 'lott' ? 'Lagen lottas...' : `${esc(team(a.vs[0])?.name)} mot ${esc(team(a.vs[1])?.name)}. ${esc(DUELS[a.i].join('. '))}`) : a.k === 'hjul' ? (a.step === 'info' ? 'Hjulet väljer en sak som alla ska göra direkt.' : a.step === 'snurrar' ? 'Hjulet snurrar...' : `${esc(WHEEL[a.idx][1])}. ${a.step === 'gor' ? '<span data-g></span> sekunder kvar' : 'Tiden är ute'}`) : a.step === 'dans' ? 'Musiken stannar när den vill. Håll koll på vem som rör sig!' : a.step === 'stopp' ? 'Vem rörde sig? Kör igen tills en är kvar.' : 'En dansare per lag. Starta när alla är redo.'}</p></div>
     <div class="row">${a.k === 'dans' && a.step !== 'dans' && !a.win ? x('dansa', a.step === 'stopp' ? 'Kör igen' : 'Starta musiken', 1) : ''}${a.k === 'hjul' && a.step === 'info' ? x('snurra', 'Snurra hjulet', 1) : ''}${a.k === 'hjul' && a.step === 'klar' ? x('snurra', 'Snurra igen') : ''}${a.k === 'duell' && !a.win && a.step !== 'lott' ? x('nyduell', 'Byt tävling') + x('lotta', 'Lotta om lagen') : ''}${x('actslut', a.win || a.step === 'klar' || a.k === 'halvlek' ? 'Till tavlan' : 'Hoppa över', a.win || a.step === 'klar' || a.k === 'halvlek')}</div>
@@ -896,13 +911,14 @@ function renderEdit() { const g = B.cats.length;
   <div class="emain"><div class="egrid" id="eg"></div><div class="eform" id="ef"></div></div><input type="file" id="impf" accept=".json" hidden>`; gridE(); formE(); }
 function gridE() { const g = $('eg'); g.style.gridTemplateColumns = `80px repeat(${B.cats.length},minmax(110px,1fr))`;
   g.innerHTML = '<span></span>' + B.cats.map((c, i) => `<div style="display:grid;gap:4px"><input class="in" id="ecn${i}" value="${esc(c.n)}" data-e="cat" data-i="${i}" aria-label="Kategori ${i + 1}"><button class="small" data-a="cdel" data-i="${i}" ${B.cats.length < 3 ? 'disabled' : ''}>Ta bort</button></div>`).join('')
-  + B.values.map((x, r) => `<input class="in" type="number" step="50" id="ev${r}" value="${x}" data-e="val" data-i="${r}" aria-label="Poäng rad ${r + 1}">` + B.cats.map((c, i) => { const q = c.q[r], m = [q.qi && 'Bild', q.it && 'Intro', q.yt && 'Klipp', q.ai && 'Svarsbild'].filter(Boolean).join(', '); return `<button class="ec ${sel !== 'final' && sel[0] === i && sel[1] === r ? 'sel' : ''}" style="--c:${colr(i)}" data-a="esel" data-k="${i}-${r}">${q.q ? esc(q.q.slice(0, 70)) + (q.q.length > 70 ? '...' : '') : 'Tom ruta'}<em>${m}</em></button>`; }).join('')).join('')
+  + B.values.map((x, r) => `<input class="in" type="number" step="50" id="ev${r}" value="${x}" data-e="val" data-i="${r}" aria-label="Poäng rad ${r + 1}">` + B.cats.map((c, i) => { const q = c.q[r], m = [q.qi && 'Bild', isSong(q) && (q.own ? 'Egen låt' : 'Låt'), q.yt && 'Klipp', q.ai && 'Svarsbild'].filter(Boolean).join(', '); return `<button class="ec ${sel !== 'final' && sel[0] === i && sel[1] === r ? 'sel' : ''}" style="--c:${colr(i)}" data-a="esel" data-k="${i}-${r}">${q.q ? esc(q.q.slice(0, 70)) + (q.q.length > 70 ? '...' : '') : 'Tom ruta'}<em>${m}</em></button>`; }).join('')).join('')
   + `<span></span><button class="ec ${sel === 'final' ? 'sel' : ''}" style="--c:#ffd98a;grid-column:2/-1" data-a="esel" data-k="final"><b>Finalfrågan</b>${esc(B.final.q)}</button>`; }
 function formE() { const q = slot(), fin = sel === 'final';
   const img = (k, l) => `<label class="f">${l}<input class="in" id="ef${k}" type="file" accept="image/*" data-img="${k}" style="padding:8px"></label>${q[k] ? `<img class="thumb" src="${safeImg(q[k])}" alt=""><button class="btn" data-a="idel" data-k="${k}" style="justify-self:start">Ta bort bilden</button>` : ''}`;
   $('ef').innerHTML = `<h3 class="disp">${fin ? 'Finalfrågan' : esc(B.cats[sel[0]].n) + ', ' + B.values[sel[1]]}${!fin && isX(sel[1]) ? ' (extrachansen)' : ''}</h3>${fin ? `<label class="f">Kategori<input class="in" id="efn" value="${esc(q.n)}" data-e="n"></label>` : ''}
   <fieldset><legend>Frågan på tv:n</legend><label class="f">Text<textarea class="in" id="efq" rows="3" data-e="q">${esc(q.q)}</textarea></label>${img('qi', 'Bild')}
-  ${fin ? '' : `<div class="three"><label class="f">Låtintro, YouTube-länk<input class="in" id="efit" value="${esc(q.it)}" data-e="it"></label><label class="f">Introt börjar vid sekund<input class="in" id="efis" type="number" min="0" step="any" value="${q.is ?? ''}" data-e="is"></label></div>`}
+  ${fin ? '' : `<label class="f">Låtintro, artist och titel<input class="in" id="efap" value="${esc(q.ap)}" data-e="ap" placeholder="ABBA - Happy New Year"></label><label class="f">Eller egen ljudfil, för det riktiga introt<input class="in" id="efown" type="file" accept="audio/*,.mp3,.m4a,.wav" data-snd="1" style="padding:8px"></label>
+  ${q.own ? `<p class="small">Använder ${esc(q.own.n)}. Filen ligger bara i den här webbläsaren.</p><div class="three"><label class="f">Introt börjar vid sekund<input class="in" id="efis" type="number" min="0" step="any" value="${q.is ?? 0}" data-e="is"></label><label class="f">Vid svaret, spela från sekund<input class="in" id="efrs" type="number" min="0" step="any" value="${q.rs ?? 45}" data-e="rs"></label></div>` : ''}${isSong(q) ? `<div class="row"><button class="btn" data-a="prov">Provlyssna introt</button><button class="btn" data-a="prov2">Provlyssna svaret</button>${q.own ? '<button class="btn" data-a="sdel">Ta bort filen</button>' : ''}</div><p class="small" id="im" role="status"></p>` : ''}`}
   <label class="f">YouTube-klipp<input class="in" id="efyt" value="${esc(q.yt)}" data-e="yt" placeholder="https://www.youtube.com/watch?v="></label><div class="three"><label class="f">Starta vid sekund<input class="in" id="efs" type="number" min="0" value="${q.s ?? ''}" data-e="s"></label><label class="f">Stoppa vid sekund<input class="in" id="efe" type="number" min="0" value="${q.e ?? ''}" data-e="e"></label></div><label class="chk"><input type="checkbox" id="efh" data-e="h" ${q.h ? 'checked' : ''}>Bara ljud tills svaret visas</label><label class="chk"><input type="checkbox" id="efr" data-e="r" ${q.r ? 'checked' : ''}>Spela klippet först när svaret visas</label></fieldset>
   <fieldset><legend>Svaret</legend><label class="f">Text<input class="in" id="efa" value="${esc(q.a)}" data-e="a"></label>${img('ai', 'Bild som visas med svaret')}</fieldset><p class="small">Allt sparas automatiskt i den här webbläsaren.</p>`; }
 $('edit').addEventListener('input', e => { const t = e.target, k = t.dataset.e; if (!k) return;
@@ -910,7 +926,8 @@ $('edit').addEventListener('input', e => { const t = e.target, k = t.dataset.e; 
   saveB(); if (k !== 'cat' && k !== 'val') gridE(); });
 $('edit').addEventListener('change', async e => { const t = e.target, f = t.files?.[0]; if (!f) return;
   if (t.id === 'impf') { try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.cats) || !Array.isArray(d.values) || !d.final || !d.cats.every(c => Array.isArray(c.q) && c.q.length === d.values.length)) throw 0; B = BB[S.pack] = d; S.done = {}; sel = [0, 0]; saveB(); renderEdit(); } catch { ask('Filen gick inte att läsa', 'Välj en fil som du har sparat härifrån med Spara som fil.', []); } return; }
-  const target = slot(); try { const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = bm.width * k; c.height = bm.height * k; c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); target[t.dataset.img] = c.toDataURL('image/webp', .85); saveB(); gridE(); formE(); } catch { ask('Bilden gick inte att läsa', 'Prova med en JPG- eller PNG-bild.', []); } });
+  const target = slot(); if (t.dataset.snd) { const k = uid(); try { await new Promise((ok, no) => { const x = idb.transaction('kv', 'readwrite'); x.objectStore('kv').put(f, 'ljud:' + k); x.oncomplete = ok; x.onerror = x.onabort = no; }); target.own = {k, n: f.name}; saveB(); gridE(); formE(); song(target); } catch { ask('Filen gick inte att spara', 'Webbläsaren har kanske slut på utrymme, eller är i privat läge.', []); } return; }
+  try { const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = bm.width * k; c.height = bm.height * k; c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); target[t.dataset.img] = c.toDataURL('image/webp', .85); saveB(); gridE(); formE(); } catch { ask('Bilden gick inte att läsa', 'Prova med en JPG- eller PNG-bild.', []); } });
 
 /* ---------- Svarsknappar i mobilen ----------
    Spelfönstret och mobilerna pratar via två öppna meddelandetjänster samtidigt. Bara namn, lag och tryck skickas, i ett slumpat rum. */
@@ -951,12 +968,13 @@ const UI = {
   full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); },
   menu() { ask('Meny', 'Poängen och spelade rutor finns kvar om du redigerar frågor. Ett nytt spel nollställer allt.', [['edit', 'Redigera frågor'], ['final', 'Finalfrågan'], ['again', 'Börja om']]); },
   again() { if (JUDGE || !$('judge').hidden) { JR = !JR; renderJudge(); if (JUDGE) return; JR = false; renderJudge(); } ask('Börja om spelet', 'Lagen är kvar men poängen nollställs. Vilka frågor vill ni spela med?', [['restart', 'Våra frågor', 'vara'], ['restart', 'Claudes frågor', 'claude'], ['setup', 'Ändra lag']]); },
-  setpack(d) { act('pack', {n: d.k}); },
-  edit() { $('dlg').hidden = true; $('edit').hidden = false; renderEdit(); }, eclose() { $('edit').hidden = true; boardKey = ''; clueKey = ''; render(); },
+  setpack(d) { act('pack', {n: d.k}); loadSongs(); },
+  edit() { $('dlg').hidden = true; $('edit').hidden = false; renderEdit(); }, eclose() { sStop(); loadSongs(); $('edit').hidden = true; boardKey = ''; clueKey = ''; render(); },
   tadd() { act('teams', {f: () => S.teams.push({id: uid(), name: 'Lag ' + (S.teams.length + 1), score: 0, from: S.teams[0].from})}); const i = $('tn' + (S.teams.length - 1)); i?.focus(); i?.select(); },
   tdel(d) { act('teams', {f: () => S.teams = S.teams.filter(t => t.id !== d.id)}); },
   edsc(d, b) { const i = document.createElement('input'); i.type = 'number'; i.step = 100; i.value = team(d.id).score; i.setAttribute('aria-label', 'Ny poäng'); b.replaceWith(i); i.focus(); i.select(); let ok = false; const done = save => { if (ok) return; ok = true; const n = i.value === '' ? NaN : +i.value; i.remove(); save && Number.isFinite(n) ? act('set', {id: d.id, n}) : renderTeams(); }; i.onblur = () => done(true); i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); }; },
-  esel(d) { sel = d.k === 'final' ? 'final' : d.k.split('-').map(Number); gridE(); formE(); }, idel(d) { delete slot()[d.k]; saveB(); gridE(); formE(); },
+  prov() { const q = slot(); sPlay(q, q.own ? +q.is || 0 : 0, ISEC).then(() => { const o = song(q); if (o?.t && !o.fel) $('im').textContent = 'Spelar ' + o.t; }); }, prov2() { const q = slot(); sPlay(q, q.own ? q.rs ?? 45 : 0, 15); }, sdel() { sStop(); const q = slot(); try { idb.transaction('kv', 'readwrite').objectStore('kv').delete('ljud:' + q.own.k); } catch {} delete q.own; saveB(); gridE(); formE(); },
+  esel(d) { sStop(); sel = d.k === 'final' ? 'final' : d.k.split('-').map(Number); gridE(); formE(); }, idel(d) { delete slot()[d.k]; saveB(); gridE(); formE(); },
   paste() { const n = sel === 'final' ? 0 : sel[0]; $('dlg').hidden = false; $('dlg').innerHTML = `<div role="dialog" aria-label="Klistra in kategori"><h3 class="disp">Klistra in kategori</h3><label class="f">Vilken kategori ska bytas?<select class="in" id="pcat">${B.cats.map((c, i) => `<option value="${i}" ${i === n ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label><label class="f">Poäng och fråga på en rad, svaret på raden under<textarea class="in" id="ptxt" rows="9" placeholder="Kategorins namn\n100 Frågan\nSvaret\n200 Nästa fråga\nSvaret"></textarea></label><p id="perr" role="alert"></p><div class="row"><button class="btn main" data-a="pasteok">Lägg in</button><button class="btn" data-a="dclose">Stäng</button></div></div>`; $('ptxt').focus(); },
   pasteok() { const c = B.cats[+$('pcat').value], got = {}; let name = '', cur = null; for (const l of $('ptxt').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) { const m = l.match(/^(\d{2,4})[\s:.\-]+(.+)$/), i = m ? B.values.indexOf(+m[1]) : -1; if (i >= 0) { cur = got[i] = {q: m[2], a: ''}; } else if (cur) cur.a = (cur.a + ' ' + l).trim(); else name = name || l; }
     const k = Object.keys(got); if (!k.length || k.some(i => !got[i].a)) { $('perr').textContent = k.length ? 'Svar saknas för ' + k.filter(i => !got[i].a).map(i => B.values[i]).join(', ') + '.' : 'Hittade inga frågor. Börja varje fråga med poängen, till exempel 100.'; return; }
@@ -994,8 +1012,8 @@ addEventListener('mousemove', stir); addEventListener('resize', size);
   if (!JUDGE) loadMus();
   if (JUDGE) { document.body.classList.add('solo'); $('judge').hidden = false; document.title = 'Tolvslaget: domare'; }
   idb = await Promise.race([openDb(), new Promise(r => setTimeout(() => r(null), 1500))]);
-  for (const k in PACKS) { const b = await load('b:' + k); if (b?.cats && b.final) { BB[k] = b; if (!b.bonus && b.values.length === 5) { b.bonus = true; b.values.push(1000); b.cats.forEach((c, i) => { const n = PACKS[k][1].cats[i]?.q[5]; c.q.push(n ? clone(n) : {q: '', a: ''}); }); } if (k === 'vara') { b.cats.forEach((c, i) => { if (/^Hitlåtar på/.test(c.n)) c.n = OURS.cats[2].n; c.q.forEach((q, r) => { const n = OURS.cats[i]?.q[r]; if (n && OLDQ.has(hashQ(q.q || ''))) c.q[r] = {...q, ...n}; }); }); if (OLDQ.has(hashQ(b.final.q || ''))) b.final = clone(OURS.final); } } } const s = await load('state'); if (s?.teams && s.rev >= S.rev) S = {...S, ...s}; useB();
-  render(); post({t: 'hello', full: JUDGE}); let on = linked();
+  for (const k in PACKS) { const b = await load('b:' + k); if (b?.cats && b.final) { BB[k] = b; if (!b.bonus && b.values.length === 5) { b.bonus = true; b.values.push(1000); b.cats.forEach((c, i) => { const n = PACKS[k][1].cats[i]?.q[5]; c.q.push(n ? clone(n) : {q: '', a: ''}); }); } if (k === 'vara') { b.cats.forEach((c, i) => { if (/^Hitlåtar på/.test(c.n)) c.n = OURS.cats[2].n; c.q.forEach((q, r) => { const n = OURS.cats[i]?.q[r]; if (n && q.it) { c.q[r] = clone(n); return; } if (n && OLDQ.has(hashQ(q.q || ''))) c.q[r] = {...q, ...n}; }); }); if (OLDQ.has(hashQ(b.final.q || ''))) b.final = clone(OURS.final); } } } const s = await load('state'); if (s?.teams && s.rev >= S.rev) S = {...S, ...s}; useB();
+  loadSongs(); render(); post({t: 'hello', full: JUDGE}); let on = linked();
   setInterval(() => { post({t: 'hello'}); if (JUDGE && on !== linked()) { on = linked(); renderJudge(); } }, 2000);
 })();
 </script>
