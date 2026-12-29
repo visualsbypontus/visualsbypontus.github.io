@@ -1758,17 +1758,11 @@ button.ul::after {
 .dt {
   padding-inline: 0;
 }
-.dt + .fg {
-  padding-top: var(--sp);
-}
 .lng {
   padding-block: calc(var(--sp) + 10svh) calc(var(--sp) + 44svh);
 }
 .dt {
   padding-bottom: 12svh;
-}
-.dt + .fg {
-  padding-bottom: calc(var(--sp) + 24svh);
 }
 .dv {
   position: relative;
@@ -1824,6 +1818,56 @@ button.ul::after {
 }
 .mesh .dz::after {
   transform: none;
+}
+.mesh .dz > img {
+  opacity: 0;
+  transition: opacity 0s 1.5s;
+}
+.near {
+  position: absolute;
+  inset: 0;
+  background: #060606;
+  clip-path: circle(0 at var(--cx,60%) var(--cy,40%));
+  visibility: hidden;
+  transition: clip-path .8s var(--ez), visibility 0s .8s;
+}
+.near.on {
+  clip-path: circle(var(--cr,120%) at var(--cx,60%) var(--cy,40%));
+  visibility: visible;
+  transition: clip-path 1.25s var(--ez);
+}
+.near img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      #0000,
+      #000 32%);
+  mask-image:
+    linear-gradient(
+      90deg,
+      #0000,
+      #000 32%);
+  transform: scale(1.08);
+  transform-origin: 70% 50%;
+  transition: transform 2s var(--eo);
+}
+.near.on img {
+  transform: none;
+}
+[data-whole] {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.close [data-whole] {
+  visibility: visible;
+  opacity: 1;
 }
 .dot {
   transition: opacity .3s ease 1.2s, visibility 0s 1.2s;
@@ -2506,6 +2550,11 @@ button.ul::after {
   .dv {
     aspect-ratio: 1/1.12;
   }
+  .near img {
+    width: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .dz {
     inset: 0 auto;
     width: 199.1vw;
@@ -2516,7 +2565,7 @@ button.ul::after {
     transition-delay: .8s;
   }
   .dt {
-    padding-bottom: 30svh;
+    padding-bottom: 12svh;
   }
   .dp {
     position: static;

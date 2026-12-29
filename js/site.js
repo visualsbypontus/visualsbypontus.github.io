@@ -219,7 +219,7 @@ const lines = $$('.st').map((el) => ({ el, words: null }));
 const parts = $$('.s').map((el) => ({ el, light: el.classList.contains('w') }));
 /* the page of the camera takes its time: a dark part waits for the text above it, and arrives early where pictures lead up to it */
 const slow = !!$('.dt');
-const PACE = slow ? [['.dt', 0.95, 0.1], ['.d3', 1.2, 0.3]] : [];
+const PACE = slow ? [['.dt', 0.95, 0.1]] : [];
 const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
 let queued = 0, lastY = 0, lastTime = 0, lastTone = -1, lastLogo = -1;
 
@@ -365,6 +365,25 @@ function showPart(section, i) {
   section.style.setProperty('--x', dot.style.left);
   section.style.setProperty('--y', dot.style.top);
   section.classList.toggle('in', !again);
+  showNear(section, again ? null : dot);
+}
+/* the picture of a part, if it has one, opens out of its point */
+function showNear(section, dot) {
+  const picture = dot && $(`[data-near="${dot.dataset.part}"]`, section), stage = $('.dv', section);
+  if (picture) {
+    const layer = dot.parentElement, x = layer.offsetLeft + layer.offsetWidth * parseFloat(dot.style.left) / 100;
+    const y = stage.offsetHeight * parseFloat(dot.style.top) / 100;
+    stage.style.setProperty('--cx', `${x}px`);
+    stage.style.setProperty('--cy', `${y}px`);
+    stage.style.setProperty('--cr', `${Math.hypot(Math.max(x, stage.offsetWidth - x), Math.max(y, stage.offsetHeight - y))}px`);
+  }
+  $$('.near', section).forEach((n) => n.classList.toggle('on', n === picture));
+  section.classList.toggle('close', !!picture);
+}
+function showWhole(target) {
+  const section = target.closest('.dt');
+  section.classList.remove('in');
+  showNear(section, null);
 }
 function nextPart(button) {
   const section = button.closest('.dt'), dots = $$('.dot', section);
@@ -379,6 +398,7 @@ function showMesh(button) {
   section.classList.add('tried');
   section.classList.toggle('mesh', on);
   section.classList.remove('in');
+  showNear(section, null);
   const part = on ? -1 : $$('.dot', section).findIndex((d) => d.getAttribute('aria-pressed') === 'true');
   $$('.dl > *', section).forEach((t, k) => t.classList.toggle('on', on ? t.matches('.dm') : k === part));
   clearTimeout(showMesh.later);
@@ -416,6 +436,7 @@ const actions = {
   '.pks [data-i]': pickColour,
   '.dot': (b) => showPart(b.closest('.dt'), +b.dataset.part),
   '[data-next]': nextPart,
+  '[data-whole], .near': showWhole,
   '.wf': showMesh,
   '[data-copy]': copyAddress,
   '[data-turn]': (b) => viewer?.turn(+b.dataset.turn),
