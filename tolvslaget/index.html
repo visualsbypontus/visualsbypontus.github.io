@@ -302,6 +302,14 @@ kbd{font:700 13px var(--text);border:1.5px solid currentColor;border-radius:5px;
 #smsg{margin:0 0 -10px;font-weight:700;color:var(--bad)}#smsg:empty{display:none}
 .trow input::placeholder,.egr .in::placeholder{color:#8a6a78;font-weight:500}
 .lagr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lagr .trow input{min-width:0;width:100%}.lagj .lagr{width:100%}.trow button:disabled{opacity:.25}
+/* skål */
+#skal{position:absolute;inset:0;z-index:45;width:100%;background:var(--wine);color:#fff;display:grid;justify-items:center;align-content:center;gap:2cqh;text-align:center}#skal[hidden]{display:none}
+#skal b{font-size:min(15cqw,27cqh);line-height:1;background:var(--champ);color:var(--ink);padding:.04em .3em .1em;transform:rotate(-3deg);animation:pop .5s .6s cubic-bezier(.3,1.6,.5,1) both}
+#skal p{margin:2cqh 0 0;font-size:min(3.4cqw,6cqh);font-weight:800;line-height:1.15;max-width:80cqw;text-wrap:balance}#skal small{font-size:min(1.6cqw,2.8cqh);font-weight:600;color:var(--pink)}
+.glas{display:flex;height:34cqh}.glas svg{height:100%;transform-origin:50% 90%}.glas svg:first-child{transform:rotate(14deg);animation:klirr1 1.1s cubic-bezier(.5,0,.3,1) both}.glas svg:last-child{transform:rotate(-14deg);animation:klirr2 1.1s cubic-bezier(.5,0,.3,1) both}
+@keyframes klirr1{0%{transform:translateX(-26cqw) rotate(-14deg)}56%{transform:translateX(1.2cqw) rotate(17deg)}72%{transform:translateX(-1.4cqw) rotate(9deg)}100%{transform:rotate(14deg)}}
+@keyframes klirr2{0%{transform:translateX(26cqw) rotate(14deg)}56%{transform:translateX(-1.2cqw) rotate(-17deg)}72%{transform:translateX(1.4cqw) rotate(-9deg)}100%{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){#skal b,.glas svg{animation:none!important}}
 /* flikar, spelplaner och regler */
 .flik{display:flex;gap:8px;border-bottom:3px solid var(--ink)}.flik button{padding:12px 22px;font-size:19px;border-radius:10px 10px 0 0;color:var(--ink)}.flik button:hover{background:#f0dfd2}.flik [aria-pressed=true]{background:var(--ink)!important;color:#fff}
 #form.topp{justify-content:flex-start}
@@ -358,6 +366,7 @@ kbd{font:700 13px var(--text);border:1.5px solid currentColor;border-radius:5px;
     <div id="qr" hidden></div>
     <div id="meme" aria-hidden="true"></div>
     <canvas id="fx"></canvas>
+    <button id="skal" data-a="skalbort" aria-live="polite" hidden></button>
     <div id="dlg" hidden></div>
   </main>
   <aside id="judge" aria-label="Domarpanel" hidden></aside>
@@ -849,18 +858,18 @@ const OURS = {
       {q: 'Det här astronomiska fenomenet inträffade den 12 augusti 2026, när månen skymde solen.', a: 'Vad är en solförmörkelse?'},
       {q: 'Det här mästerskapet var årets mest trendande sökning på Google i Sverige.', a: 'Vad är fotbolls-VM?'},
       {q: 'Den här svenska längdåkaren tog två individuella guld i vinter-OS.', a: 'Vem är Frida Karlsson?'},
-      {q: 'Det här landet köpte tre svenska ubåtar i somras, för 47 miljarder kronor.', a: 'Vad är Polen?', f: 'Den sista ubåten ska levereras först 2038.'}]},
+      {q: 'I höstas blev det här sagodjuret, i jätteformat på en altan i Luleå, så populärt att bilister bromsade in.', a: 'Vad är en enhörning?', f: 'På ryggen sitter en skyltdocka, som tidigare har haft bröllopsklänning.'}]},
     {n: 'Hoppsan', q: [
+      {q: 'Den här influencern klippte sönder svenska landslagströjor under fotbolls-VM, och kommentarsfälten exploderade.', a: 'Vem är Hanna Friberg?', f: 'Själv säger hon att hon aldrig försökte provocera.'},
       {q: 'Den här presidenten höll tal i Davos i januari, inomhus, i pilotglasögon.', a: 'Vem är Emmanuel Macron?'},
-      {q: 'Den här Samsung-mobilen från 2016 började brinna och förbjöds på flygplan.', a: 'Vad är Samsung Galaxy Note 7?'},
       {q: 'I den här sporten tog en norrman OS-brons 2026, och erkände sedan otrohet i tv-intervjun.', a: 'Vad är skidskytte?'},
       {q: 'Den här techmiljardären var lite för pilsk och blev av med vd-jobbet, i elva dagar.', a: 'Vem är Jensen Huang?'},
       {q: 'Den här influencern anklagade Gina Tricot för att ha snott hennes bildidéer till en julkampanj. Företaget bad om ursäkt.', a: 'Vem är Elin Warn?'},
       {q: 'Ungefär så här långt hann regalskeppet Vasa innan det sjönk. Rätt inom 300 meter räcker.', a: 'Vad är 1 300 meter?'}]}],
-  final: {n: 'Drömjobbet', q: 'Vad gör en klövfru på jobbet?', a: 'Ger grisar manikyr'}
+  final: {n: 'Samma procedur som förra året', q: 'Så många år fyller Miss Sophie när hon skålar med sina fyra osynliga gäster i Grevinnan och betjänten.', a: 'Vad är 90 år?', f: 'Betjänten James får dricka för alla fyra. Nu är det snart er tur!'}
 };
 // Frågor sparade i webbläsaren som bara är äldre versioner av våra egna byts mot de nya. Egna ändringar rörs inte.
-const OLDQ = new Set([2678083903, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 80734868, 2912782864, 1038534194, 3441833507, 3823769314, 1730443257, 3049470632, 2767812432, 3679677048, 3405802804, 3666997513, 1411279875, 196296626, 189703012, 442684102, 2451807817, 1422224996, 411782570, 2597160978, 1453321118, 556170162, 1791770786, 2078375809, 1338204791, 1739082901, 3721709611, 2360252904, 3179855907, 1603616701, 3640587872, 1714860257, 2165169792, 2681827939, 2355158027, 2177126668, 2620362279, 1239318751, 2547591542, 3095642623, 3850913306, 3837857309, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 2474219150, 1860162308, 3188420952, 4096107471, 1468724721, 591343686, 2333640472, 1491269419, 1261542025, 3931364690]);
+const OLDQ = new Set([3238460017, 591343686, 2333640472, 3123609116, 2678083903, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 80734868, 2912782864, 1038534194, 3441833507, 3823769314, 1730443257, 3049470632, 2767812432, 3679677048, 3405802804, 3666997513, 1411279875, 196296626, 189703012, 442684102, 2451807817, 1422224996, 411782570, 2597160978, 1453321118, 556170162, 1791770786, 2078375809, 1338204791, 1739082901, 3721709611, 2360252904, 3179855907, 1603616701, 3640587872, 1714860257, 2165169792, 2681827939, 2355158027, 2177126668, 2620362279, 1239318751, 2547591542, 3095642623, 3850913306, 3837857309, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 2474219150, 1860162308, 3188420952, 4096107471, 1468724721, 591343686, 2333640472, 1491269419, 1261542025, 3931364690]);
 const hashQ = t => [...t].reduce((x, c) => (Math.imul(x, 33) + c.charCodeAt(0)) >>> 0, 5381);
 /* Fun facts som visas under svaret. Nyckeln är frågan, eller svaret för låtar och flaggor. Egna skrivs i fältet Fun fact när man redigerar. */
 const FACT = Object.fromEntries(`Vilken svartvit kortfilm visas i svensk tv varje nyårsafton? = Betjänten snubblar om och om igen över samma tigerhuvud.
@@ -996,7 +1005,7 @@ function musGoal() {  // vilken låt, hur starkt och varifrån
 }
 const SRC = {};
 const loadMus = () => { for (const k in TRACKS) { SRC[k] = 'ljud/' + k + '.mp3'; if (location.protocol !== 'file:') fetch(SRC[k]).then(x => x.ok ? x.blob() : Promise.reject()).then(b => { SRC[k] = URL.createObjectURL(b); }).catch(() => {}); } };
-const LOUD = {right: 2200, wrong: 1800, double: 2600, bonus: 2600, lead: 2600, row: 4000, five: 1800, timeup: 1500, midnight: 6500, small: 2600, fest: 2600, actgo: 1500, clap: 2600, drum: 3600, boo: 2300, facit: 900, stopp: 900};
+const LOUD = {right: 2200, wrong: 1800, double: 2600, bonus: 2600, lead: 2600, row: 4000, five: 1800, timeup: 1500, midnight: 6500, small: 2600, fest: 2600, actgo: 1500, clap: 2600, drum: 3600, boo: 2300, facit: 900, stopp: 900, skal: 2200};
 const ducked = () => Date.now() < Mus.duck || !!$('meme').firstChild;
 const Mus = {duck: 0, t: 0, on: {}, now: '', hard: 0,
   tick() { if (JUDGE || !ac) return; const g = musGoal(), key = g.k + g.at; if (key !== this.now && g.v > 0) { this.now = key; const e = this.on[g.k] ||= Object.assign(new Audio(SRC[g.k]), {loop: !LOOP[g.k], volume: 0, onended() { this.currentTime = LOOP[g.k]; this.play().catch(() => {}); }}); try { if (g.at || e.paused) e.currentTime = g.at; } catch {} e.play().catch(() => { this.now = ''; }); }
@@ -1140,8 +1149,10 @@ const unused = (key, n) => { let l = Array.from({length: n}, (x, i) => i).filter
 const MISS = 100;  // minus för den som inte hinner
 const WHEEL = [['Skåla', 'Skåla med alla i ditt lag', 10], ['Klappa', 'Klappa för värdparet', 6], ['Vädret', 'Snacka om vädret med grannen till höger', 10], ['Golvet', 'Lägg dig på golvet', 7], ['Kramas', 'Krama någon från ett annat lag', 8], ['Selfie', 'Ta en selfie med hela laget', 12], ['Byt plats', 'Byt plats med någon', 8], ['Raketen', 'Låt som en raket och klappa för värdparet', 8]];  // sista talet är sekunder
 
+/* Skål! Två gånger under ett vanligt spel (SKAL = hur långt spelet kommit) och en gång när vinnaren har visats. */
+const SKAL = [.24, .6], SKALT = ['Skåla med laget till höger', 'Skåla med någon du inte har pratat med ikväll', 'Skåla med fel hand', 'Laget som ligger sist bestämmer vad vi skålar för', 'Laget som leder håller ett tal på högst fem ord', 'Alla hittar en ny person att skåla med'];
 const A = {
-  start(p, fx) { if (hinder()) return false; S.teams = S.teams.filter(t => t.name); if (isE(S.pack)) B.cats.forEach((c, i) => { c.n = katNamn(B, i); }); if (S.pack === 'claude' && S.spelad && !B.egen) setB(newBoard()); S.done = {}; S.clue = S.final = null; S.hist = []; S.mm = {last: -9, used: []}; S.gid = uid(); S.qr = false; S.act = null; S.ad = []; newPlan(); S.run = null; S.turn = S.teams[Math.floor(Math.random() * S.teams.length)].id;
+  start(p, fx) { if (hinder()) return false; S.teams = S.teams.filter(t => t.name); if (isE(S.pack)) B.cats.forEach((c, i) => { c.n = katNamn(B, i); }); if (S.pack === 'claude' && S.spelad && !B.egen) setB(newBoard()); S.done = {}; S.clue = S.final = null; S.hist = []; S.mm = {last: -9, used: []}; S.gid = uid(); S.qr = false; S.act = null; S.ad = []; S.sk = 0; newPlan(); S.run = null; S.turn = S.teams[Math.floor(Math.random() * S.teams.length)].id;
     const all = B.cats.flatMap((c, i) => c.q.map((q, j) => i + '-' + j)).filter(k => +k.split('-')[1] > 0 && !isX(k.split('-')[1]) && finns(...k.split('-'))), nd = Math.min(S.nd, Math.ceil(antal() / 5));
     S.doubles = []; while (S.doubles.length < nd && all.length) S.doubles.push(...all.splice(Math.floor(Math.random() * all.length), 1));
     S.teams.forEach(t => t.score = t.from || 0); stopT(); if (S.acts === 'av') { S.view = 'board'; fx.push(['deal']); } else { S.view = 'act'; S.act = {k: 'intro', step: 'info', until: Date.now() + 5600 + S.teams.length * 1393}; } },
@@ -1171,6 +1182,8 @@ const A = {
   back(p, fx) { if (!S.clue) return false; const bx = S.clue.bx; S.done[S.clue.c + '-' + S.clue.r] = 1; S.clue = null; S.view = 'board'; stopT(); if (allDone()) { fx.push(['midnight']); return; }
     const tot = antal(), n = regDone(), plats = i => tot >= 20 || (tot >= 10 ? i % 2 === 0 : tot >= 6 && i === 2), due = (S.plan || (newPlan(), S.plan)).filter((k, i) => plats(i) && n >= Math.round(tot * PLAN[i]) && !S.ad.includes(k) && (k === 'halvlek' || k === 'hjul' || S.teams.length > 1));
     if (S.acts === 'auto' && due.length) { S.ad.push(...due.slice(1)); return A.mid({k: due[0]}, fx); }
+    const nr = tot >= 10 ? SKAL.filter(x => n >= Math.round(tot * x)).length : tot >= 5 && n >= Math.round(tot * .6) ? 1 : 0;
+    if (S.acts === 'auto' && nr > (S.sk || 0)) { S.sk = nr; S.skt ||= []; fx.push(['skal', unused('skt', SKALT.length)]); return; }
     fx.push(['tick']); if (tot - n === 5 && !bx) fx.push(['five']); },
   mid({k}, fx) { if (!ACTS[k] || (!/halvlek|hjul/.test(k) && S.teams.length < 2)) return false; if (LEKAR.includes(k) && !S.settA.includes(k)) S.settA.push(k); S.clue = null; stopT(); S.qr = false; S.ad.push(k); S.view = 'act'; S.act = {k, step: 'info', win: null, ut: [], nu: null}; if (k === 'raket') S.act.i = unused('rk', RAKET.length); if (k === 'duell') { A.nyduell(); A.lotta({}, fx); } fx.push(['actgo', k]); if (k === 'halvlek' && bilder()) { const i = MEMES.findIndex(m => m.n === 'gubbe'); if (i >= 0) { S.mm.used.push(i); fx.push(['meme', i, 5200]); } } },
   lotta(p, fx) { const a = S.act; const l = S.teams.map(t => [Math.random(), t.id]).sort((x, y) => x[0] - y[0]).map(x => x[1]); a.vs = l.slice(0, 2); a.lot = (a.lot || 0) + 1; a.win = null; a.step = 'lott'; a.until = Date.now() + 3600; fx.push(['lott']); },
@@ -1428,8 +1441,9 @@ const FX = {
   lead(id) { if (S.view === 'act') return; const n = team(id)?.name; memeT.push(setTimeout(() => { toast(n + ' leder!', 'var(--pink)'); [392, 523, 659].forEach((f, i) => tone(f, i * .1, .3)); }, 1500)); },
   reveal() { tone(440, 0, .15); tone(660, .1, .3); },
   timeup() { for (let i = 0; i < 3; i++) tone(200, i * .22, .18, 'square', .12); toast('Tiden är ute', 'var(--ink)', '#fff'); },
+  skal(i) { skal(i); },
   midnight() { for (let i = 0; i < 6; i++) bell(i * .9); until = performance.now() + 9000; run(); },
-  win() { [523, 523, 523, 698, 880, 784, 698, 880, 1046].forEach((f, i) => tone(f, 1 + i * .15, .4, 'triangle', .18)); setTimeout(() => { until = performance.now() + 22000; run(); confetti(cv.clientWidth * .5, cv.clientHeight * .5, 260, 28); }, 1300); },
+  win() { [523, 523, 523, 698, 880, 784, 698, 880, 1046].forEach((f, i) => tone(f, 1 + i * .15, .4, 'triangle', .18)); setTimeout(() => { until = performance.now() + 22000; run(); confetti(cv.clientWidth * .5, cv.clientHeight * .5, 260, 28); }, 1300); clearTimeout(skT); skT = setTimeout(skal, 11500, 'slut'); },
   five() { toast('Fem rutor kvar!', 'var(--champ)'); [392, 392, 392, 523].forEach((f, i) => tone(f, i * .16, .2, 'square', .08)); },
   row(id, n) { memeT.push(setTimeout(() => toast(n + ' i rad!', 'var(--tang)'), 3000)); },
   actgo() { [262, 392, 523, 784].forEach((f, i) => tone(f, i * .08, .35, 'sawtooth', .07)); noise(.3, .8, .3, 3200); },
@@ -1468,10 +1482,17 @@ $('clock').innerHTML = '<circle r="97" fill="none" stroke="#8c2454" stroke-width
 const colr = i => COLS[i % COLS.length];
 let boardKey = '', clueKey = '', endKey = '', lastRect = null, shown = {}, lastMedia = 'play';
 
+let skT = 0;
+const GLAS = c => `<svg viewBox="0 0 120 260" aria-hidden="true"><path fill="#fff6ea" opacity=".35" d="M26 8h68l-6 96q-4 40-28 40t-28-40z"/><path fill="${c}" d="M29 48h62l-4 56q-4 35-27 35t-27-35z"/><g fill="#fff6ea"><circle cx="48" cy="112" r="4"/><circle cx="66" cy="92" r="5"/><circle cx="56" cy="70" r="3.5"/><circle cx="74" cy="66" r="3"/><circle cx="68" cy="122" r="3"/></g><path fill="none" stroke="#fff6ea" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M26 8h68l-6 96q-4 40-28 40t-28-40zM60 144v92M30 240h60"/></svg>`;
+function skalBort() { clearTimeout(skT); $('skal').hidden = true; $('skal').innerHTML = ''; }
+function skal(i) { if (JUDGE || (S.view === 'clue' && S.clue?.phase !== 'answer')) return; skalBort(); const slut = i === 'slut' || S.view === 'end', l = [...S.teams].sort((a, b) => b.score - a.score), top = l.filter(t => t.score === l[0].score).map(t => t.name).join(' och ');
+  const t = slut ? `Höj glasen för ${esc(top)}${S.pack === 'vara' ? ', och för det nya året!' : '!'}` : esc(SKALT[i] ?? any(SKALT));
+  $('skal').innerHTML = `<div class="glas">${GLAS('#ffd98a')}${GLAS('#ff9fc6')}</div><b class="disp">Skål!</b><p>${t}</p><small>Vatten räknas</small>`; $('skal').hidden = false;
+  [2093, 2637, 3136].forEach((f, k) => tone(f, .62 + k * .012, 1.3, 'sine', .11)); setTimeout(() => { if (!$('skal').hidden && !calm) { until = performance.now() + 2600; run(); confetti(cv.clientWidth * .5, cv.clientHeight * .4, 70, 16); } }, 620); skT = setTimeout(skalBort, slut ? 9000 : 7000); }
 function render(fx) { if (!JUDGE) renderGame(fx); if (!$('judge').hidden) renderJudge(); }
 
 function renderGame() {
-  const v = S.view, sc = v + (S.act?.k || '') + (S.clue ? S.clue.c + '-' + S.clue.r : ''); if (sc !== scene) { if (v === 'setup' && scene) $('dlg').hidden = true; scene = sc; $('toast').classList.remove('go'); P = P.filter(x => x.rocket && v === 'end'); }
+  const v = S.view, sc = v + (S.act?.k || '') + (S.clue ? S.clue.c + '-' + S.clue.r : ''); if (sc !== scene) { skalBort(); if (v === 'setup' && scene) $('dlg').hidden = true; scene = sc; $('toast').classList.remove('go'); P = P.filter(x => x.rocket && v === 'end'); }
   const st = $('stage'); st.classList.toggle('setup-on', v === 'setup');
   $('setup').hidden = v !== 'setup'; const full = v === 'act' && /intro|halvlek/.test(S.act.k); $('board').hidden = v === 'setup' || v === 'end' || full; $('teams').hidden = v === 'setup' || v === 'end' || full; st.classList.toggle('nobar', $('teams').hidden); $('ctl').hidden = v === 'setup';
   const p = v === 'setup' ? .92 : regDone() / (antal() || 1);
@@ -1607,7 +1628,7 @@ function renderCtl() { const v = S.view, c = S.clue, b = [], w = 'class="wide"';
   if (v === 'act' && NYA.includes(S.act.k)) b.push(...nyKnapp(S.act));
   if (v === 'act') { const a = S.act; if (a.k === 'dans' && a.step !== 'dans' && !a.win) b.push(bt('dansa', a.step === 'stopp' ? 'Nästa runda' : 'Starta musiken', w)); if (a.k === 'hjul' && a.step === 'info') b.push(bt('snurra', 'Snurra hjulet', w)); if (a.k === 'raket') b.push(a.step === 'brinn' ? bt('vidare', 'Nästa lag', w) : bt('tand', a.step === 'info' ? 'Tänd raketen' : 'Ny raket', a.step === 'info' ? w : '')); if (a.k === 'tolv' && a.step === 'info') b.push(bt('klocka', 'Starta', w)); if (a.k === 'sant' && !a.win) b.push(a.step === 'fraga' ? bt('facit', 'Visa nu') : bt('pasta', a.step === 'info' ? 'Börja' : 'Nästa påstående', w)); b.push(bt('actslut', a.k === 'intro' ? 'Hoppa över' : 'Till tavlan', a.win || a.step === 'klar' || a.k === 'halvlek' ? w : '')); }
   if (v === 'final') b.push(S.final.phase === 'answer' ? bt('end', 'Visa vinnaren', w) : bt('reveal', S.final.phase === 'cat' ? 'Visa frågan' : 'Visa svaret', w));
-  if (v === 'end') b.push(bt('again', 'Börja om'));
+  if (v === 'end') b.push(bt('skaligen', 'Skåla igen'), bt('again', 'Börja om'));
   if (S.hist.length) b.push(bt('undo', 'Ångra'));
   if (v === 'clue' && S.buzz === 'domare' && c.phase === 'clue' && !c.open && !c.dd) b.push(bt('openB', 'Öppna knapparna', w));
   b.push(bt('menu', 'Meny'), bt('judge', 'Domare')); if (v === 'board') b.push(bt('lag', 'Ändra lag')); if (v === 'board' && S.buzz !== 'av') b.push(bt('qr', S.qr ? 'Dölj QR' : 'QR-kod')); if (!/clue|final|act/.test(v)) b.push(bt('full', 'Helskärm')); $('ctl').classList.toggle('tat', b.length + b.filter(x => x.includes('wide')).length > 6 && !$('ctl').classList.contains('top')); $('ctl').innerHTML = b.join(''); }
@@ -1622,7 +1643,7 @@ const regler = () => `<div class="regler"><section><h3>Målet</h3><p>Samla flest
   <section><h3>Svara med en fråga</h3><p>Tavlan visar svaret, och ni ska komma på frågan. Står det ”Den här staden är Frankrikes huvudstad” säger ni ”Vad är Paris?”.</p><p>I Vanligt är det raka frågor. Då räcker ett vanligt svar.</p></section>
   <section><h3>Dubbel chans</h3><p>Göms bakom några av rutorna. Bara laget som valde rutan får svara, och bestämmer själv hur mycket det vågar satsa: allt ni har, eller upp till ${maxVal()} om ni har mindre.</p></section>
   <section><h3>Extrachansen</h3><p>Rutorna för 1000 är klurigast och helt frivilliga. Bara laget som väljer får svara. Rätt ger +1000, fel ger \u22121000.</p></section>
-  <section><h3>Mellanakter</h3><p>Ibland bryter en liten lek av spelet. Den förklaras på tv:n när den kommer.</p></section>
+  <section><h3>Mellanakter</h3><p>Ibland bryter en liten lek av spelet. Den förklaras på tv:n när den kommer.</p><p>Då och då är det också dags att skåla. Vatten räknas!</p></section>
   <section><h3>Finalfrågan</h3><p>När tavlan är tom satsar varje lag i hemlighet. Sedan visas ledtråden, och ni har 30 sekunder på er att skriva ner svaret. Rätt ger insatsen, fel drar den.</p></section>
   <section><h3>Domaren</h3><p>En person är domare och ser svaren i domarpanelen på datorn. Domaren delar ut poängen och har sista ordet.</p></section></div>`;
 let FL = 'spel';
@@ -1681,7 +1702,7 @@ function renderJudge() {
     <div class="row">${a.k === 'raket' ? a.step === 'brinn' ? x('vidare', 'Nästa lag<kbd>Mellanslag</kbd>', 1) : x('tand', a.step === 'info' ? 'Tänd raketen' : 'Ny raket', a.step === 'info') + (a.step === 'info' ? x('bytamne', 'Byt ämne') : '') : ''}${a.k === 'tolv' && a.step === 'info' ? x('klocka', 'Starta', 1) : a.k === 'tolv' && a.step === 'redo' ? x('tolvgo', 'Starta nu') : a.k === 'tolv' && a.step === 'kor' ? x('nu', 'Stopp<kbd>Mellanslag</kbd>', 1) : ''}${a.k === 'sant' && !a.win ? a.step === 'fraga' ? x('facit', 'Visa svaret nu') : x('pasta', a.step === 'info' ? 'Första påståendet' : 'Nästa påstående', 1) : ''}${a.k === 'dans' && a.step !== 'dans' && !a.win ? x('dansa', a.step === 'stopp' ? 'Nästa runda' : 'Starta musiken', 1) : ''}${a.k === 'hjul' && a.step === 'info' ? x('snurra', 'Snurra hjulet', 1) : ''}${a.k === 'hjul' && a.step === 'klar' ? x('snurra', 'Snurra igen') : ''}${a.k === 'duell' && !a.win && a.step !== 'lott' ? x('nyduell', 'Byt tävling') + x('lotta', 'Lotta om lagen') : ''}${x('actslut', a.win || a.step === 'klar' || a.k === 'halvlek' ? 'Till tavlan' : 'Hoppa över', a.win || a.step === 'klar' || a.k === 'halvlek')}</div>`; }
   if (JR) main = `<div class="jtime" style="display:grid"><p class="jq">Börja om? Poängen nollställs och lagen töms. Ni skriver in lagen i spelfönstret.</p><div class="row"><button class="btn main" data-a="nytt">Börja om</button><button class="btn" data-a="again">Avbryt</button></div></div>` + main;
   if (JL && v !== 'setup') main = `<div class="jtime lagj">${lagRader('jl')}<button class="btn main" data-a="lag">Klar</button></div>` + main;
-  if (v === 'end' && !JR) main = `<p class="jq">Vinnaren visas på tv:n.</p><div class="row"><button class="btn main" data-a="again">Börja om</button><button class="btn" data-a="board">Tillbaka till tavlan</button></div>`;
+  if (v === 'end' && !JR) main = `<p class="jq">Vinnaren visas på tv:n.</p><div class="row"><button class="btn main" data-a="again">Börja om</button><button class="btn" data-a="fun" data-k="skal">Skåla igen</button><button class="btn" data-a="board">Tillbaka till tavlan</button></div>`;
   const timer = v === 'setup' || v === 'board' || v === 'end' || v === 'act' || c?.phase === 'double' || c?.phase === 'answer' || (v === 'final' && S.final.phase !== 'clue') ? '' : `<div class="jtime"><b class="disp" data-t></b><button class="btn" data-a="time">${S.timer.end ? 'Pausa' : 'Starta'}<kbd>T</kbd></button><button class="btn" data-a="timeReset">Nollställ</button><label class="row small" style="margin-left:auto">Sekunder<input class="in" id="jsec" style="width:80px" type="number" min="3" value="${S.secs}" data-c="secs"></label></div>`;
   const np = Object.keys(S.players).length, bz = `<div class="jtime"><label class="f">Svarsknappar${buzSel('jbz')}</label>${S.buzz === 'av' ? '' : `<button class="btn" data-a="qr">${S.qr ? 'Dölj QR-koden' : 'Visa QR-koden på tv:n'}</button><span class="link ${S.net === 'ok' ? 'ok' : ''}">${{ok: np + (np === 1 ? ' mobil ansluten' : ' mobiler anslutna'), fel: 'Ingen kontakt, välj lag för hand', lokal: 'Fungerar när sidan ligger på en webbadress'}[S.net] || 'Ansluter'}</span>`}</div>`;
   if (v === 'final' && S.final.phase === 'cat' && S.teams.some(t => S.final.bets[t.id] == null)) main += '<p class="tips">Skriv in alla insatser innan du visar frågan.</p>';
@@ -1694,7 +1715,7 @@ function renderJudge() {
     return `<div class="jr ${c?.team === t.id && cl ? 'on' : ''} ${out && cl ? 'out' : ''}"><div class="n"><span>${esc(t.name)}</span>${note ? ` <small>${note}</small>` : ''}${v === 'board' && !over ? S.turn === t.id ? ' <small class="valj">väljer ruta</small>' : ` <button class="valj" data-a="tur" data-id="${t.id}">Låt välja</button>` : ''}</div><div class="jp">${out && cl ? '' : small}<input class="in" id="js${i}" type="number" step="100" value="${t.score}" data-c="set" data-id="${t.id}" aria-label="Poäng för ${esc(t.name)}"></div>${w}
     ${live || dom ? `<div class="acts ${cl && !c.dd ? '' : 'two'}">${cl && !c.dd ? `<button class="s" data-a="ans" data-id="${t.id}">Svarar<kbd>${i + 1}</kbd></button>` : ''}<button class="g" data-a="plus" data-id="${t.id}">Rätt +${val}${live && c.team === t.id ? '<kbd>R</kbd>' : ''}</button><button class="b" data-a="minus" data-id="${t.id}">Fel \u2212${val}${live && c.team === t.id ? '<kbd>F</kbd>' : ''}</button></div>` : ''}</div>`; }).join('');
   el.innerHTML = `<div class="jw"><div class="jtop"><h2 class="disp">Domare</h2>${JUDGE ? `<span class="link ${linked() ? 'ok' : ''}">${linked() ? 'Kopplad till spelet' : 'Hittar inte spelfönstret'}</span>` : '<button class="btn" data-a="jclose">Stäng panelen</button>'}<button class="btn" data-a="undo" ${S.hist.length ? '' : 'disabled'}>Ångra<kbd>Z</kbd></button></div>
-    <div class="jgrid"><div class="jt" style="gap:14px">${main}${timer}${v === 'setup' || S.buzz !== 'av' && v !== 'end' && !JM ? bz : ''}</div><div class="jt">${rows}${v === 'setup' ? '' : `<button class="btn mer" data-a="mer" aria-expanded="${JM}">${JM ? 'Dölj' : 'Visa'} ljud${bilder() ? ', memer' : ''} och inställningar</button>${JM ? `<div class="row" style=""><button class="btn" data-a="lag">Ändra lag</button><button class="btn" data-a="fun" data-k="clap">Applåd</button><button class="btn" data-a="fun" data-k="drum">Trumvirvel</button><button class="btn" data-a="fun" data-k="boo">Snopet ljud</button>${bilder() ? '<button class="btn" data-a="fun" data-k="host">Skicka in värdparet</button>' : ''}</div><div class="jtime">${bilder() ? `<label class="f" style="font-size:14px">Memer<select class="in" id="jmm" data-c="memes">${[['lagom', 'Lagom'], ['ofta', 'Ofta'], ['av', 'Av']].map(([k, t]) => `<option value="${k}" ${S.memes === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}<label class="f" style="font-size:14px">Musik<select class="in" id="jmu" data-c="mus">${[['lagom', 'Lagom'], ['svag', 'Svag'], ['av', 'Av']].map(([k, t]) => `<option value="${k}" ${S.mus === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="f" style="font-size:14px">Mellanakter<select class="in" id="jac" data-c="acts">${[['auto', 'Automatiskt'], ['hand', 'För hand'], ['av', 'Av']].map(([k, t]) => `<option value="${k}" ${S.acts === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>${bz}` : ''}`}</div></div>
+    <div class="jgrid"><div class="jt" style="gap:14px">${main}${timer}${v === 'setup' || S.buzz !== 'av' && v !== 'end' && !JM ? bz : ''}</div><div class="jt">${rows}${v === 'setup' ? '' : `<button class="btn mer" data-a="mer" aria-expanded="${JM}">${JM ? 'Dölj' : 'Visa'} ljud${bilder() ? ', memer' : ''} och inställningar</button>${JM ? `<div class="row" style=""><button class="btn" data-a="lag">Ändra lag</button><button class="btn" data-a="fun" data-k="clap">Applåd</button><button class="btn" data-a="fun" data-k="drum">Trumvirvel</button><button class="btn" data-a="fun" data-k="boo">Snopet ljud</button>${cl ? '' : '<button class="btn" data-a="fun" data-k="skal">Skål!</button>'}${bilder() ? '<button class="btn" data-a="fun" data-k="host">Skicka in värdparet</button>' : ''}</div><div class="jtime">${bilder() ? `<label class="f" style="font-size:14px">Memer<select class="in" id="jmm" data-c="memes">${[['lagom', 'Lagom'], ['ofta', 'Ofta'], ['av', 'Av']].map(([k, t]) => `<option value="${k}" ${S.memes === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}<label class="f" style="font-size:14px">Musik<select class="in" id="jmu" data-c="mus">${[['lagom', 'Lagom'], ['svag', 'Svag'], ['av', 'Av']].map(([k, t]) => `<option value="${k}" ${S.mus === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="f" style="font-size:14px">Mellanakter<select class="in" id="jac" data-c="acts">${[['auto', 'Automatiskt'], ['hand', 'För hand'], ['av', 'Av']].map(([k, t]) => `<option value="${k}" ${S.acts === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>${bz}` : ''}`}</div></div>
     <p class="jkeys">Tangenter: 1 till 8 väljer vilket lag som svarar (på tavlan: vilket lag som får välja ruta), R är rätt, F är fel, T startar tiden, mellanslag visar svaret och går vidare, Z ångrar, B öppnar svarsknapparna.</p></div>`;
   if (keep && $(keep[0])) { const e = $(keep[0]); e.focus(); if (e.tagName === 'INPUT') e.value = keep[1]; }
   el.scrollTop = top; tickT();
@@ -1790,7 +1811,7 @@ const lagOm = () => { if (!JUDGE && !$('dlg').hidden && $('dlg').querySelector('
 function bred(h, html) { $('dlg').hidden = false; $('dlg').innerHTML = `<div class="bred" role="dialog" aria-label="${h}"><div class="row"><h3 class="disp" style="margin-right:auto">${h}</h3><button class="btn main" data-a="dclose">Stäng</button></div>${html}</div>`; $('dlg').querySelector('button').focus(); }
 function ask(h, p, btns, stang = 'Stäng') { $('dlg').hidden = false; $('dlg').innerHTML = `<div role="dialog" aria-label="${esc(h)}"><h3 class="disp">${esc(h)}</h3><p>${esc(p)}</p><div class="row">${btns.map(([a, t, k]) => `<button class="btn main" data-a="${a}" ${k ? `data-k="${k}"` : ''}>${t}</button>`).join('')}${stang ? `<button class="btn" data-a="dclose">${stang}</button>` : ''}</div></div>`; $('dlg').querySelector('button').focus(); }
 const UI = {
-  judge: openJudge, jclose() { $('judge').hidden = true; setTimeout(size, 50); }, dclose() { $('dlg').hidden = true; },
+  skalbort: skalBort, skaligen() { skal('slut'); }, judge: openJudge, jclose() { $('judge').hidden = true; setTimeout(size, 50); }, dclose() { $('dlg').hidden = true; },
   full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); },
   menu() { ask('Meny', 'Poängen och spelade rutor är kvar när du ändrar lag eller frågor.', [['lag', 'Ändra lag'], ['edit', 'Redigera frågor'], ['regler', 'Spelregler'], ...(S.view === 'board' && fylld(B.final) ? [['final', 'Finalfrågan']] : []), ['again', 'Börja om']]); },
   again() { if (JUDGE || !$('judge').hidden) { JR = !JR; renderJudge(); if (JUDGE) return; JR = false; renderJudge(); } ask('Börja om spelet?', 'Poängen nollställs och lagen töms. Ni skriver in lagen och väljer frågor på nytt.', [['nytt', 'Börja om']], 'Avbryt'); },
@@ -1846,6 +1867,7 @@ document.addEventListener('keydown', e => { const t = e.target; if (e.key === 'E
   else if (t.matches('.egr input,.egr textarea')) { e.preventDefault(); const l = [...document.querySelectorAll('.egr input,.egr textarea')]; l[l.indexOf(t) + 1]?.focus(); } });
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !$('edit').hidden || S.view === 'setup') return;
   if (!$('dlg').hidden) { if (e.key === 'Escape') UI.dclose(); return; }
+  if (!$('skal').hidden && /^( |Escape|Enter)$/.test(e.key)) { e.preventDefault(); skalBort(); return; }
   const k = e.key.toLowerCase(), t = S.teams[+k - 1], c = S.clue;
   if (S.view === 'act' && NYA.includes(S.act?.k) && /^([1-8]|r|f)$/.test(k)) nyTangent(k, S.act); else if (t && c) act('ans', {id: t.id}); else if (t && S.view === 'board') act('tur', {id: t.id}); else if (k === 'r' && c?.team && c.phase === 'clue') act('plus', {id: c.team}); else if (k === 'f' && c?.team && c.phase === 'clue') act('minus', {id: c.team});
   else if (k === 't' && c?.phase !== 'double' && S.view !== 'end') act('time'); else if (k === 'z') act('undo'); else if (k === 'b') act('openB'); else if (k === 'm' && !JUDGE) UI.menu();
