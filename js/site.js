@@ -350,6 +350,23 @@ function toggleSound(button) {
   if (paused) setPaused(false);
   play(film);
 }
+/* the sound of the film as a line across the page: it fills as the film goes, and a press takes you there */
+const wave = $('.wvf');
+if (wave) {
+  const film = $('[data-film]');
+  let turn = 0;
+  const draw = () => {
+    wave.style.setProperty('--p', `${(film.currentTime / (film.duration || 1)) * 100}%`);
+    turn = film.paused ? 0 : requestAnimationFrame(draw);
+  };
+  film.addEventListener('playing', () => { if (!turn) draw(); });
+  film.addEventListener('seeked', () => { if (!turn) draw(); });
+}
+function listenFrom(line, event) {
+  const film = $('[data-film]'), box = line.getBoundingClientRect(), at = (event.clientX - box.left) / box.width;
+  if (film.muted) { film.dataset.heard = '1'; toggleSound($('.snd')); }
+  if (film.duration) film.currentTime = at * film.duration;
+}
 function pickColour(button) {
   const group = button.parentElement;
   $(`#${group.dataset.for}`).dataset.a = button.dataset.i;
@@ -433,6 +450,7 @@ const actions = {
   '.snd': toggleSound,
   '.snd-film': () => toggleSound($('.snd')), /* the film itself answers too */
   '.pks [data-i]': pickColour,
+  '.wvf': listenFrom,
   '[data-go]': choosePart,
   '.near': (n) => showPart(n.closest('.dt'), -1),
   '[data-mesh]': showMesh,

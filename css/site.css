@@ -967,6 +967,48 @@ button.ul::after {
 .dx {
   padding-bottom: 2.6vw;
 }
+.dx .pic video {
+  filter: grayscale(1) brightness(.72);
+  transition: filter 1.2s ease;
+}
+.sk:has(.snd.on) .pic video {
+  filter: brightness(.85);
+}
+.wvf {
+  position: relative;
+  height: clamp(84px, 9vw, 170px);
+  margin-top: clamp(30px, 3.4vw, 80px);
+  cursor: pointer;
+}
+.wvf svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wvf path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.wvf svg:first-child {
+  opacity: .2;
+}
+.wvf svg:last-child {
+  clip-path: inset(0 calc(100% - var(--p,0%)) 0 0);
+}
+.lis {
+  display: grid;
+  grid-template-columns: 49% 1fr;
+  column-gap: 2.4vw;
+  align-items: start;
+  margin-top: clamp(20px, 2vw, 44px);
+}
+.lis .b {
+  max-width: 32em;
+  padding-top: 10px;
+}
 .sk .ls {
   margin-top: clamp(44px, 4vw, 90px);
   display: grid;
@@ -2300,6 +2342,16 @@ button.ul::after {
   }
   .dx .on1 {
     clip-path: polygon(0 -12vw, 52vw -12vw, 52vw 53vw, 0 53vw);
+  }
+  .lis {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+  .wvf path {
+    stroke-width: 1.1;
+  }
+  .lis .b {
+    order: -1;
   }
   .dx h2 {
     font-size: 16.4vw;
