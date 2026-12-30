@@ -344,7 +344,6 @@ function toggleSound(button) {
   film.muted = !loud;
   if (loud) film.dataset.loud = '1'; else delete film.dataset.loud;
   button.classList.toggle('on', loud);
-  button.classList.add('heard');
   button.dataset.on = loud ? '1' : '0';
   if (!loud) return;
   if (!film.dataset.heard) { film.dataset.heard = '1'; film.currentTime = 0; }
@@ -356,20 +355,26 @@ function pickColour(button) {
   $(`#${group.dataset.for}`).dataset.a = button.dataset.i;
   $$('button', group).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
 }
+/* one part of the camera, or the whole of it (-1) */
 function showPart(section, i) {
   const dots = $$('.dot', section), dot = dots[i];
-  const again = dot.getAttribute('aria-pressed') === 'true' && section.classList.contains('in'); /* the same point once more: back to the whole picture */
-  dots.forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
-  $$('.dl > *', section).forEach((t, k) => t.classList.toggle('on', k === i));
-  $('.dn b', section).textContent = i + 1;
-  section.style.setProperty('--x', dot.style.left);
-  section.style.setProperty('--y', dot.style.top);
-  section.classList.toggle('in', !again);
-  showNear(section, again ? null : dot);
+  if (section.classList.contains('mesh')) showMesh($('[data-mesh="0"]', section));
+  $$('[data-go]:not(.bak)', section).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.go === i)));
+  $$('.dl > *', section).forEach((t, k) => t.classList.toggle('on', k === i + 1));
+  if (dot) {
+    section.style.setProperty('--x', dot.style.left);
+    section.style.setProperty('--y', dot.style.top);
+  }
+  section.classList.toggle('in', !!dot);
+  showNear(section, dot);
+}
+function choosePart(button) {
+  const i = +button.dataset.go;
+  showPart(button.closest('.dt'), button.matches('.dot[aria-pressed=true]') ? -1 : i); /* the same point once more: back to the whole */
 }
 /* the picture of a part, if it has one, opens out of its point */
 function showNear(section, dot) {
-  const picture = dot && $(`[data-near="${dot.dataset.part}"]`, section), stage = $('.dv', section);
+  const picture = dot && $(`[data-near="${dot.dataset.go}"]`, section), stage = $('.dv', section);
   if (picture) {
     const layer = dot.parentElement, x = layer.offsetLeft + layer.offsetWidth * parseFloat(dot.style.left) / 100;
     const y = stage.offsetHeight * parseFloat(dot.style.top) / 100;
@@ -380,11 +385,6 @@ function showNear(section, dot) {
   $$('.near', section).forEach((n) => n.classList.toggle('on', n === picture));
   section.classList.toggle('close', !!picture);
 }
-function showWhole(target) {
-  const section = target.closest('.dt');
-  section.classList.remove('in');
-  showNear(section, null);
-}
 function nextPart(button) {
   const section = button.closest('.dt'), dots = $$('.dot', section);
   showPart(section, (dots.findIndex((d) => d.getAttribute('aria-pressed') === 'true') + 1) % dots.length);
@@ -392,15 +392,14 @@ function nextPart(button) {
 /* the wireframe film starts in the very pose of the render, so the line can sweep one over into the other */
 const mesh = $('.dt video');
 function showMesh(button) {
-  const section = button.closest('.dt'), on = !section.classList.contains('mesh');
-  button.dataset.on = on ? '1' : '0';
+  const section = button.closest('.dt'), on = button.dataset.mesh === '1';
+  if (on === section.classList.contains('mesh')) return;
+  if (on) showPart(section, -1);
+  $$('[data-mesh]', section).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
   section.classList.remove('tease');
   section.classList.add('tried');
   section.classList.toggle('mesh', on);
-  section.classList.remove('in');
-  showNear(section, null);
-  const part = on ? -1 : $$('.dot', section).findIndex((d) => d.getAttribute('aria-pressed') === 'true');
-  $$('.dl > *', section).forEach((t, k) => t.classList.toggle('on', on ? t.matches('.dm') : k === part));
+  $$('.dl > *', section).forEach((t, k) => t.classList.toggle('on', on ? t.matches('.dm') : k === 0));
   clearTimeout(showMesh.later);
   showMesh.later = setTimeout(() => { if (on) runMesh(); else { mesh.pause(); mesh.currentTime = 0; } }, on ? 1300 : 1600);
 }
@@ -434,10 +433,9 @@ const actions = {
   '.snd': toggleSound,
   '.snd-film': () => toggleSound($('.snd')), /* the film itself answers too */
   '.pks [data-i]': pickColour,
-  '.dot': (b) => showPart(b.closest('.dt'), +b.dataset.part),
-  '[data-next]': nextPart,
-  '[data-whole], .near': showWhole,
-  '.wf': showMesh,
+  '[data-go]': choosePart,
+  '.near': (n) => showPart(n.closest('.dt'), -1),
+  '[data-mesh]': showMesh,
   '[data-copy]': copyAddress,
   '[data-turn]': (b) => viewer?.turn(+b.dataset.turn),
   'a[data-in]': stepIn,
