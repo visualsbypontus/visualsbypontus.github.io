@@ -849,7 +849,7 @@ const OURS = {
       {q: 'Det här astronomiska fenomenet inträffade den 12 augusti 2026, när månen skymde solen.', a: 'Vad är en solförmörkelse?'},
       {q: 'Det här mästerskapet var årets mest trendande sökning på Google i Sverige.', a: 'Vad är fotbolls-VM?'},
       {q: 'Den här svenska längdåkaren tog två individuella guld i vinter-OS.', a: 'Vem är Frida Karlsson?'},
-      {q: 'Den här mannen skrev texten till Du gamla, du fria.', a: 'Vem är Richard Dybeck?'}]},
+      {q: 'Det här landet köpte tre svenska ubåtar i somras, för 47 miljarder kronor.', a: 'Vad är Polen?', f: 'Den sista ubåten ska levereras först 2038.'}]},
     {n: 'Hoppsan', q: [
       {q: 'Den här presidenten höll tal i Davos i januari, inomhus, i pilotglasögon.', a: 'Vem är Emmanuel Macron?'},
       {q: 'Den här Samsung-mobilen från 2016 började brinna och förbjöds på flygplan.', a: 'Vad är Samsung Galaxy Note 7?'},
@@ -860,7 +860,7 @@ const OURS = {
   final: {n: 'Drömjobbet', q: 'Vad gör en klövfru på jobbet?', a: 'Ger grisar manikyr'}
 };
 // Frågor sparade i webbläsaren som bara är äldre versioner av våra egna byts mot de nya. Egna ändringar rörs inte.
-const OLDQ = new Set([4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 80734868, 2912782864, 1038534194, 3441833507, 3823769314, 1730443257, 3049470632, 2767812432, 3679677048, 3405802804, 3666997513, 1411279875, 196296626, 189703012, 442684102, 2451807817, 1422224996, 411782570, 2597160978, 1453321118, 556170162, 1791770786, 2078375809, 1338204791, 1739082901, 3721709611, 2360252904, 3179855907, 1603616701, 3640587872, 1714860257, 2165169792, 2681827939, 2355158027, 2177126668, 2620362279, 1239318751, 2547591542, 3095642623, 3850913306, 3837857309, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 2474219150, 1860162308, 3188420952, 4096107471, 1468724721, 591343686, 2333640472, 1491269419, 1261542025, 3931364690]);
+const OLDQ = new Set([2678083903, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 80734868, 2912782864, 1038534194, 3441833507, 3823769314, 1730443257, 3049470632, 2767812432, 3679677048, 3405802804, 3666997513, 1411279875, 196296626, 189703012, 442684102, 2451807817, 1422224996, 411782570, 2597160978, 1453321118, 556170162, 1791770786, 2078375809, 1338204791, 1739082901, 3721709611, 2360252904, 3179855907, 1603616701, 3640587872, 1714860257, 2165169792, 2681827939, 2355158027, 2177126668, 2620362279, 1239318751, 2547591542, 3095642623, 3850913306, 3837857309, 4053101588, 1026690284, 1544607809, 3006573069, 2231215005, 2474219150, 1860162308, 3188420952, 4096107471, 1468724721, 591343686, 2333640472, 1491269419, 1261542025, 3931364690]);
 const hashQ = t => [...t].reduce((x, c) => (Math.imul(x, 33) + c.charCodeAt(0)) >>> 0, 5381);
 /* Fun facts som visas under svaret. Nyckeln är frågan, eller svaret för låtar och flaggor. Egna skrivs i fältet Fun fact när man redigerar. */
 const FACT = Object.fromEntries(`Vilken svartvit kortfilm visas i svensk tv varje nyårsafton? = Betjänten snubblar om och om igen över samma tigerhuvud.
