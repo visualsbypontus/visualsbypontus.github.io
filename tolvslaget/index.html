@@ -995,7 +995,7 @@ const x1000 = (q, c) => MORK.test(q?.q || '') ? ['tid', .62, 42] : ['dagen', .62
 function musGoal() {  // vilken låt, hur starkt och varifrån
   const v = S.view, c = S.clue, a = S.act, q = cur(), l = S.act?.k === 'dans' && S.act.step === 'dans' ? 1 : {av: 0, svag: .5, lagom: 1}[S.mus] ?? 1; let g = ['mys', .55, 0];
   if (v === 'board') g = ['mys', .47, 0];  // cirka -21 LUFS, låtfrågorna ligger på -17
-  if (v === 'clue' && isSong(q) && c.phase !== 'double') g = ['mys', 0, 0]; else if (v === 'clue') g = c.bx && c.phase !== 'answer' && !q?.yt ? x1000(q, c) : c.phase === 'double' ? ['dans', .5, 29.7] : (c.team && c.phase === 'clue' && !(c.dd && !S.timer.end)) || (q?.yt && (!q.r || c.phase === 'answer')) ? ['mys', 0, 0] : ['mys', .24, 0];
+  if (v === 'clue' && isSong(q) && c.phase !== 'double') g = ['mys', 0, 0]; else if (v === 'clue') g = c.bx && c.phase !== 'answer' && !q?.yt ? x1000(q, c) : c.phase === 'double' ? ['dans', .5, 29.7] : (q?.yt && (!q.r || c.phase === 'answer')) ? ['mys', 0, 0] : ['mys', .24, 0];
   if (v === 'final') g = S.final.phase === 'cat' ? ['seger', .42, 0] : S.final.phase === 'clue' ? ['dans', .26, 59.9] : ['mys', .3, 0];
   if (v === 'end') g = ['seger', .8, 4.2];
   if (v === 'act') g = a.k === 'intro' ? ['seger', .75, 0] : a.k === 'halvlek' ? ['seger', .5, 4.2] : a.k === 'dans' ? (a.step === 'dans' ? ['dans', 1, 7.4] : a.step === 'stopp' ? ['dans', 0, 0] : ['mys', .45, 0])
@@ -1009,6 +1009,7 @@ const LOUD = {right: 2200, wrong: 1800, double: 2600, bonus: 2600, lead: 2600, r
 const ducked = () => Date.now() < Mus.duck || !!$('meme').firstChild;
 const Mus = {duck: 0, t: 0, on: {}, now: '', hard: 0,
   tick() { if (JUDGE || !ac) return; const g = musGoal(), key = g.k + g.at; if (key !== this.now && g.v > 0) { this.now = key; const e = this.on[g.k] ||= Object.assign(new Audio(SRC[g.k]), {loop: !LOOP[g.k], volume: 0, onended() { this.currentTime = LOOP[g.k]; this.play().catch(() => {}); }}); try { if (g.at || e.paused) e.currentTime = g.at; } catch {} e.play().catch(() => { this.now = ''; }); }
+    else if (g.v > 0 && this.on[g.k]?.paused && !(performance.now() - this.sen < 1000)) { this.sen = performance.now(); this.on[g.k].play().catch(() => {}); }  // om webbläsaren har pausat låten
     const n = performance.now(), f = 1 - Math.exp(-Math.min(400, n - this.t) / 170); this.t = n;
     for (const [k, e] of Object.entries(this.on)) { const want = k === g.k ? Math.min(1, g.v * TRACKS[k] * 1.6) : 0, d = want - e.volume; e.volume = Math.abs(d) < .004 || (!want && (S.act?.step === 'stopp' || (/stress|tid/.test(k) && S.act?.step === 'klar'))) ? want : e.volume + d * f; if (!want && e.volume === 0 && k !== g.k && !e.paused) e.pause(); } } };
 setInterval(() => Mus.tick(), 25);
