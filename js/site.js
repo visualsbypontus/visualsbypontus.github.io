@@ -217,9 +217,9 @@ if (photos.length) {
 const nav = $('.nav'), logo = $('.hd'), ground = $('.gnd'), [edge, beyond] = ground.children;
 const lines = $$('.st').map((el) => ({ el, words: null }));
 const parts = $$('.s').map((el) => ({ el, light: el.classList.contains('w') }));
-/* the page of the camera takes its time: a dark part waits for the text above it, and arrives early where pictures lead up to it */
-const slow = !!$('.dt');
-const PACE = slow ? [['.dt', 0.95, 0.1]] : [];
+/* the pages of the projects take their time: a dark part waits for the text above it, and arrives early where pictures lead up to it */
+const slow = !!$('.fa');
+const PACE = [['.dt, .bl, .rd', 0.64, 0], ['.tb, main:has(> .tb:last-child) + .con', 0.76, 0.1]];
 const seams = parts.filter((p, i) => i && p.light !== parts[i - 1].light);
 let queued = 0, lastY = 0, lastTime = 0, lastTone = -1, lastLogo = -1;
 
@@ -403,10 +403,6 @@ function showNear(section, dot) {
   }
   $$('.near', section).forEach((n) => n.classList.toggle('on', n === picture));
   section.classList.toggle('close', !!picture);
-}
-function nextPart(button) {
-  const section = button.closest('.dt'), dots = $$('.dot', section);
-  showPart(section, (dots.findIndex((d) => d.getAttribute('aria-pressed') === 'true') + 1) % dots.length);
 }
 /* the wireframe film starts in the very pose of the render, so the line can sweep one over into the other */
 const mesh = $('.dt video');
