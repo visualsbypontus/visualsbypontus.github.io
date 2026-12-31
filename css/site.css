@@ -921,70 +921,63 @@ button.ul::after {
   margin-left: .12em;
 }
 .sk {
-  padding-block: calc(var(--sp) + 3.5vw) calc(var(--sp) + 22svh);
-  min-height: 112svh;
+  padding-block: calc(var(--sp) + 4svh) calc(var(--sp) + 16svh);
 }
-.dx {
-  position: relative;
-  isolation: isolate;
-}
-.dx .pic {
-  position: absolute;
-  left: 12vw;
-  top: -3.5vw;
-  width: 24vw;
-  z-index: 0;
-}
-.dx .pic .fw {
-  aspect-ratio: 4/5;
-}
-.dx .pic img {
-  filter: grayscale(1) brightness(.72);
-}
-.dx h2 {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(50px, 12.4vw, 260px);
+.sk .bh {
+  font-size: clamp(44px, 13.4vw, 330px);
   font-weight: 500;
   letter-spacing: -.065em;
-  line-height: .88;
+  line-height: 1;
   text-align: center;
-  color: var(--k);
+  white-space: nowrap;
+  margin-bottom: -.44em;
 }
-.dx .on1 {
-  color: #fff;
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  clip-path: polygon(12vw -3.5vw, 36vw -3.5vw, 36vw 26.5vw, 12vw 26.5vw);
-  opacity: 0;
-  transition: opacity .22s .04s ease;
+.bl {
+  position: relative;
 }
-.dx:has(.fr.on) .on1,
-.pg:not(.live) .on1 {
-  opacity: 1;
+.bl .fw {
+  aspect-ratio: 2.03/1;
 }
-.dx {
-  padding-bottom: 2.6vw;
+.bl video {
+  object-position: 50% 100%;
 }
-.dx .pic video {
-  filter: grayscale(1) brightness(.72);
+.bl video {
+  filter: grayscale(1) brightness(.7);
   transition: filter 1.2s ease;
 }
-.sk:has(.snd.on) .pic video {
-  filter: brightness(.85);
+.sk:has(.snd.on) video {
+  filter: brightness(.88);
+}
+.bo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  pointer-events: none;
+}
+.sk .bo .bh {
+  margin-top: -.56em;
 }
 .wvf {
-  position: relative;
-  height: clamp(84px, 9vw, 170px);
-  margin-top: clamp(30px, 3.4vw, 80px);
+  position: absolute;
+  inset: auto 2.6% 0;
+  height: clamp(92px, 10.5vw, 230px);
+  transform: translateY(50%);
   cursor: pointer;
 }
+.wvf > div,
 .wvf svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.wvf > div:first-child {
+  color: #fff;
+  clip-path: inset(0 0 50%);
+}
+.wvf > div:last-child {
+  clip-path: inset(50% 0 0);
 }
 .wvf path {
   fill: none;
@@ -993,34 +986,38 @@ button.ul::after {
   vector-effect: non-scaling-stroke;
 }
 .wvf svg:first-child {
-  opacity: .2;
+  opacity: .32;
 }
 .wvf svg:last-child {
   clip-path: inset(0 calc(100% - var(--p,0%)) 0 0);
 }
+.bo,
+.wvf > div:first-child {
+  opacity: 0;
+  transition: opacity .3s ease .1s;
+}
+.bl:has(.fr.on) :is(.bo, .wvf > div:first-child),
+.pg:not(.live) :is(.bo, .wvf > div:first-child) {
+  opacity: 1;
+}
 .lis {
   display: grid;
-  grid-template-columns: 49% 1fr;
+  grid-template-columns: 1fr 1fr;
   column-gap: 2.4vw;
   align-items: start;
-  margin-top: clamp(20px, 2vw, 44px);
+  margin-top: calc(clamp(46px, 5.25vw, 115px) + clamp(18px, 2vw, 44px));
+}
+.lc {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 40px);
+}
+.lc b {
+  font-weight: inherit;
 }
 .lis .b {
   max-width: 32em;
   padding-top: 10px;
-}
-.sk .ls {
-  margin-top: clamp(44px, 4vw, 90px);
-  display: grid;
-  grid-template-columns: 49% 1fr;
-  column-gap: 2.4vw;
-  row-gap: clamp(26px, 2.6vw, 54px);
-  font-size: clamp(25px, 2.4vw, 46px);
-  line-height: 1.24;
-  letter-spacing: -.03em;
-}
-.ls dt {
-  text-align: right;
 }
 .con {
   padding-top: var(--sp);
@@ -2333,40 +2330,29 @@ button.ul::after {
     font-size: 14vw;
   }
   .sk {
-    padding-block: calc(var(--sp) + 12vw) calc(var(--sp) + 22svh);
+    padding-block: calc(var(--sp) + 6svh) calc(var(--sp) + 16svh);
   }
-  .dx .pic {
-    left: 0;
-    top: -12vw;
-    width: 52vw;
+  .sk .bh {
+    font-size: 14.3vw;
   }
-  .dx .on1 {
-    clip-path: polygon(0 -12vw, 52vw -12vw, 52vw 53vw, 0 53vw);
+  .bl .fw {
+    aspect-ratio: 4/5;
+  }
+  .wvf {
+    inset-inline: 4%;
+  }
+  .wvf path {
+    stroke-width: 1.1;
   }
   .lis {
     grid-template-columns: 1fr;
     row-gap: 10px;
   }
-  .wvf path {
-    stroke-width: 1.1;
-  }
   .lis .b {
     order: -1;
   }
-  .dx h2 {
-    font-size: 16.4vw;
-    text-align: left;
-    padding-top: 14vw;
-  }
-  .sk .ls {
-    grid-template-columns: 1fr;
-    row-gap: 4px;
-    margin-top: 20px;
-    font-size: 26px;
-  }
-  .ls dt {
-    text-align: left;
-    margin-top: 26px;
+  .lc {
+    justify-content: space-between;
   }
   .st {
     text-wrap: balance;

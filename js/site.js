@@ -354,9 +354,11 @@ function toggleSound(button) {
 const wave = $('.wvf');
 if (wave) {
   const film = $('[data-film]');
+  const now = $('[data-now]'), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   let turn = 0;
   const draw = () => {
     wave.style.setProperty('--p', `${(film.currentTime / (film.duration || 1)) * 100}%`);
+    now.textContent = clock(film.currentTime);
     turn = film.paused ? 0 : requestAnimationFrame(draw);
   };
   film.addEventListener('playing', () => { if (!turn) draw(); });
