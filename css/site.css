@@ -668,6 +668,15 @@ button.ul::after {
 .rt .se {
   font-size: 1.1em;
 }
+.rt .op {
+  display: block;
+  margin-top: .45em;
+  font-size: max(15px, .68em);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  font-weight: 500;
+  text-shadow: 0 0 .5em #060606cc, 0 0 1.6em #060606;
+}
 .rb {
   position: absolute;
   z-index: 2;
@@ -923,7 +932,7 @@ button.ul::after {
 .s:has(+ .sk),
 .s:has(+ .tb),
 .s.tb,
-.s:has(+ .rd) {
+.s.w:has(+ .rd) {
   padding-bottom: calc(var(--sp) + 14svh);
 }
 .sk {
@@ -1371,8 +1380,12 @@ button.ul::after {
   gap: 1em;
   max-width: 33em;
 }
-.ov .c2 .sm {
-  margin-bottom: .4em;
+.ov .c2 h3 {
+  font-size: clamp(25px, 2.3vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -.038em;
+  font-weight: 500;
+  margin-bottom: .1em;
 }
 .tb {
   padding-block: var(--sp);
@@ -1633,6 +1646,15 @@ button.ul::after {
 }
 .fg .r5 {
   grid-column: 8/13;
+}
+.stg {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.stg .fw {
+  aspect-ratio: 1/1;
 }
 .fg .sq .fw {
   aspect-ratio: 4/5;
@@ -2051,8 +2073,12 @@ button.ul::after {
 .failed .no {
   display: block;
 }
-.failed [data-turn] {
+.failed [data-turn],
+.failed canvas {
   display: none;
+}
+.d3.failed .po {
+  opacity: 1;
 }
 .wait {
   position: absolute;
@@ -2539,6 +2565,13 @@ button.ul::after {
   }
   .fg .ht .fw {
     aspect-ratio: 4/3;
+  }
+  .stg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .stg .fw {
+    aspect-ratio: 5/4;
   }
   .fl .r5 {
     width: auto;

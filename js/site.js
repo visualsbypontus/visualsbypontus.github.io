@@ -511,23 +511,34 @@ async function prepareModel(host) {
     await near;
     const { createViewer } = await code;
     viewer = await createViewer(model, file, { calm, isPaused: () => paused, progress: waiting.progress });
+    /* a phone short of memory can take the picture away. The still steps in until it is back */
+    model.addEventListener('webglcontextlost', () => host.classList.add('failed'));
+    model.addEventListener('webglcontextrestored', () => host.classList.remove('failed'));
     waiting.done();
     viewer.enter(calm.matches ? null : waiting.opened);
   } catch (error) {
     console.warn('3D model not available, keeping the still.', error);
     waiting.fail();
     host.classList.add('failed');
+    $('.po', host).removeAttribute('aria-hidden');
   }
 }
+/* a file that has stood still for 25 seconds is given up, so nobody waits for a model that will not come */
 async function fetchModel(src, progress) {
-  const answer = await fetch(src, { priority: 'low' });
+  const stop = new AbortController();
+  let timer;
+  const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(new Error('the file stood still')), 25000); };
+  alive();
+  const answer = await fetch(src, { priority: 'low', signal: stop.signal });
   if (!answer.ok) throw new Error(`${answer.status} ${src}`);
   const total = +answer.headers.get('content-length') || 9e6, pieces = [];
   let got = 0;
   for (const reader = answer.body.getReader(); ;) {
     const { done, value } = await reader.read();
+    alive();
     if (done) break;
     pieces.push(value); got += value.length; progress(Math.min(1, got / total));
   }
+  clearTimeout(timer);
   return new Blob(pieces).arrayBuffer();
 }
