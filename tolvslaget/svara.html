@@ -70,7 +70,7 @@ function ping() { pub({k: 'ping', c: Date.now()}); }
 [600, 1400, 2400].forEach(t => setTimeout(ping, t)); setInterval(() => { best += 5; ping(); draw(); }, 8000);
 function draw() {
   const on = cs.some(c => c.connected), T = G?.teams || [], me = T.find(t => t.i === team);
-  if (!joined) { const k = JSON.stringify([T.map(t => [t.i, t.n]), team]); if (k !== prev) { prev = k; $('teams').replaceChildren(...T.map(t => { const b = document.createElement('button'); b.textContent = t.n; b.className = t.i === team ? 'on' : ''; b.setAttribute('aria-pressed', t.i === team); b.onclick = () => { team = t.i; draw(); }; return b; })); }
+  if (!joined) { const k = JSON.stringify([T.map(t => [t.i, t.n]), team, on, !!G]); if (k !== prev) { prev = k; $('teams').replaceChildren(...T.map(t => { const b = document.createElement('button'); b.textContent = t.n; b.className = t.i === team ? 'on' : ''; b.setAttribute('aria-pressed', t.i === team); b.onclick = () => { team = t.i; draw(); }; return b; })); if (!T.length) $('teams').textContent = on || G ? 'Lagen är inte inskrivna än. De dyker upp här så fort de står på tv:n.' : 'Ansluter till spelet'; }
     $('go').disabled = !(me && name.trim() && on); if (room && window.mqtt) $('jm').textContent = !on ? 'Ansluter' : !G ? 'Letar efter spelet. Kolla att det är igång på tv:n.' : ''; return; }
   if (G && !me) { joined = false; prev = ''; $('play').hidden = true; $('join').hidden = false; return draw(); }
   if (me) { $('chg').textContent = name; const s = document.createElement('span'); s.textContent = me.n + ', byt'; $('chg').append(s); $('sc').textContent = String(me.s).replace('-', '\u2212'); }
